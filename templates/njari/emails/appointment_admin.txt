@@ -1,0 +1,9 @@
+{% load i18n %}
+{{ title }}
+
+{% trans "A new consultation request has been submitted and is awaiting payment review." %}
+
+{% for label, value in rows %}{{ label }}: {{ value }}
+{% endfor %}
+{% trans "Please verify payment before confirming the appointment. If payment is completed manually, mark the appointment as confirmed and paid in Django admin." %}
+{% trans "Follow up with the client if payment remains pending or the selected slot needs adjustment." %}

@@ -1,0 +1,11 @@
+{% load i18n %}
+{{ title }}
+
+{% trans "A new inquiry was submitted through the website." %}
+
+{% for label, value in rows %}{{ label }}: {{ value }}
+{% endfor %}
+{% trans "Client message" %}:
+{{ inquiry.message }}
+
+{% trans "Recommended follow-up: reply to the client within 24 business hours and update the inquiry status in Django admin." %}

@@ -1,0 +1,135 @@
+{% extends 'njari/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ service.localized_title }} - Njari Immigration{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container">
+        <h1 class="mb-3">
+            <i class="bi bi-{{ service.icon }}"></i> {{ service.localized_title }}
+        </h1>
+        <p class="lead">{% trans "Detailed information about this service" %}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="mb-4 text-primary-red">{{ service.localized_title }}</h2>
+                        <p class="lead">{{ service.localized_description }}</p>
+                        
+                        <h4 class="mt-5 mb-3 text-primary-red">{% trans "Service Details" %}</h4>
+                        <p>
+                            {% trans "This comprehensive service includes everything you need to achieve your immigration goals. Our expert consultants will work closely with you to ensure a smooth process." %}
+                        </p>
+                        
+                        <h4 class="mt-4 mb-3 text-primary-red">{% trans "What's Included" %}</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>{% trans "Expert Consultation" %}</strong></li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>{% trans "Document Review" %}</strong></li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>{% trans "Process Guidance" %}</strong></li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>{% trans "Ongoing Support" %}</strong></li>
+                        </ul>
+
+                        <h4 class="mt-4 mb-3 text-primary-red">{% trans "How to Get Started" %}</h4>
+                        <ol>
+                            <li>{% trans "Book a consultation to discuss your needs" %}</li>
+                            <li>{% trans "Our consultants assess your situation" %}</li>
+                            <li>{% trans "Receive personalized guidance and action plan" %}</li>
+                            <li>{% trans "Get professional support throughout your journey" %}</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Service Category -->
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0">{% trans "Service Details" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p><strong>{% trans "Category:" %}</strong></p>
+                        <p>{{ service.get_category_display }}</p>
+                    </div>
+                </div>
+
+                <!-- Other Services -->
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0">{% trans "Our Other Services" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <ul class="list-unstyled">
+                            {% for serv in all_services %}
+                                {% if serv.id != service.id %}
+                                <li class="mb-2">
+                                    <a href="{% url 'njari:service_detail' serv.pk %}" class="text-decoration-none">
+                                        <i class="bi bi-{{ serv.icon }}"></i> {{ serv.localized_title }}
+                                    </a>
+                                </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="card shadow-light border-0 mb-4" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white; border: none;">
+                    <div class="card-body p-4 text-center">
+                        <h5 class="card-title">{% trans "Interested in this Service?" %}</h5>
+                        <p>{% trans "Let's discuss how we can help you achieve your immigration goals." %}</p>
+                        <a href="{% url 'njari:appointment_booking' %}" class="btn btn-light btn-sm w-100">
+                            <i class="bi bi-calendar3"></i> {% trans "Book Consultation" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Services -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 text-primary-red">
+            <i class="bi bi-diagram-3"></i> {% trans "Related Services" %}
+        </h2>
+        <div class="row">
+            {% for serv in all_services %}
+                {% if serv.id != service.id %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-light border-0 h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-{{ serv.icon }}" style="font-size: 2rem; color: var(--primary-red);"></i>
+                            <h5 class="card-title mt-3">{{ serv.localized_title }}</h5>
+                            <p class="card-text text-muted">{{ serv.localized_description|truncatewords:15 }}</p>
+                            <a href="{% url 'njari:service_detail' serv.pk %}" class="btn btn-sm btn-primary">
+                                {% trans "Learn More" %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4">{% trans "Ready to Get Started?" %}</h2>
+        <p class="lead mb-4">{% trans "Our expert consultants are ready to help you" %}</p>
+        <a href="{% url 'njari:appointment_booking' %}" class="btn btn-light btn-lg">
+            <i class="bi bi-calendar3"></i> {% trans "Book Your Consultation" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

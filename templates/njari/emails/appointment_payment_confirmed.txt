@@ -1,0 +1,15 @@
+{% load i18n %}
+{{ title }}
+
+{% trans "Hello" %} {{ appointment.client_name }},
+
+{% trans "Your payment has been verified and your consultation with Njari Immigration is confirmed." %}
+
+{% trans "Please keep this message for your records. Our team will send any meeting link or preparation instructions before the appointment." %}
+
+{% for label, value in rows %}{{ label }}: {{ value }}
+{% endfor %}
+
+{% trans "Our team will contact you with any meeting link, preparation notes, or documents needed before the consultation." %}
+{% trans "Before the consultation" %}: {% trans "Prepare any immigration documents, refusal letters, application drafts, or questions you would like reviewed." %}
+{% trans "Thank you for choosing Njari Immigration." %}

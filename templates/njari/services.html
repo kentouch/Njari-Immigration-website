@@ -1,0 +1,154 @@
+{% extends 'njari/base.html' %}
+{% load math_extras i18n %}
+
+{% block title %}{% trans "Our Services" %} - Njari Immigration{% endblock %}
+
+{% block extra_css %}
+<style>
+    .service-description-summary,
+    .service-description-full {
+        line-height: 1.7;
+    }
+
+    .service-description-full {
+        border-top: 1px solid #f1d4da;
+        margin-top: 1rem;
+        padding-top: 1rem;
+    }
+
+    .service-details-toggle[aria-expanded="true"] .show-label,
+    .service-details-toggle[aria-expanded="false"] .hide-label {
+        display: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container">
+        <h1 class="mb-3"><i class="bi bi-briefcase"></i> {% trans "Our Services" %}</h1>
+        <p class="lead">{% trans "Comprehensive immigration assistance tailored to your needs" %}</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'njari:appointment_booking' %}" class="btn btn-light btn-sm">
+                <i class="bi bi-calendar3"></i> {% trans "Book Appointment" %}
+            </a>
+            <a href="{% url 'njari:contact_inquiry' %}" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-chat-dots"></i> {% trans "Ask a Question" %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <!--<div class="card shadow-light border-0 mb-5" data-aos="fade-up">
+            <div class="card-body p-4">
+                <h2 class="text-primary-red mb-3">{% trans "Core Services at NJARI IMMIGRATION INC." %}</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="mb-0">
+                            <li>{% trans "Immigration and Canadian citizenship consultancy" %}</li>
+                            <li>{% trans "Case preparation and file strategy" %}</li>
+                            <li>{% trans "Profile building and pathway evaluation" %}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="mb-0">
+                            <li>{% trans "Documentary correctness and compatibility checks" %}</li>
+                            <li>{% trans "Professional consultation sessions" %}</li>
+                            <li>{% trans "End-to-end guidance from preparation to submission" %}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+
+        <div class="row">
+            {% for service in services %}
+            <div class="col-lg-6 mb-5" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|mul:100 }}">
+                <div class="card shadow-light border-0 h-100">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="bi bi-{{ service.icon }}" style="font-size: 3rem; color: var(--primary-red);"></i>
+                        </div>
+                        <h3 class="card-title text-primary-red mb-3">{{ service.localized_title }}</h3>
+                        <p class="card-text text-muted mb-3 service-description-summary">{{ service.localized_description|truncatechars:220 }}</p>
+                        <div class="collapse service-description-full text-muted" id="service-details-{{ service.pk }}">
+                            <p class="mb-0">{{ service.localized_description }}</p>
+                        </div>
+                        <div class="d-flex align-items-center flex-wrap gap-2 mt-4">
+                            <span class="badge badge-primary-red me-2">{{ service.get_category_display }}</span>
+                            <button class="btn btn-sm btn-outline-primary service-details-toggle ms-sm-auto" type="button" data-bs-toggle="collapse" data-bs-target="#service-details-{{ service.pk }}" aria-expanded="false" aria-controls="service-details-{{ service.pk }}">
+                                <span class="show-label">{% trans "View Details" %}</span>
+                                <span class="hide-label">{% trans "Hide Details" %}</span>
+                                <i class="bi bi-chevron-down ms-1"></i>
+                            </button>
+                            <a href="{% url 'njari:contact_inquiry' %}" class="btn btn-sm btn-primary ms-auto">
+                                {% trans "Inquire Now" %} <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <p class="text-center text-muted">{% trans "Our services are coming soon." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 text-primary-red">
+            <i class="bi bi-star"></i> {% trans "Why Choose Njari Immigration?" %}
+        </h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-light border-0 text-center h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-award" style="font-size: 2.5rem; color: var(--primary-red);"></i>
+                        <h5 class="card-title mt-3">{% trans "Expert Team" %}</h5>
+                        <p class="card-text text-muted">
+                            {% trans "Our team has years of experience in Canadian immigration law and processes." %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-light border-0 text-center h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-graph-up" style="font-size: 2.5rem; color: var(--primary-red);"></i>
+                        <h5 class="card-title mt-3">{% trans "High Success Rate" %}</h5>
+                        <p class="card-text text-muted">
+                            {% trans "We pride ourselves on our excellent track record of successful applications." %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-light border-0 text-center h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-headset" style="font-size: 2.5rem; color: var(--primary-red);"></i>
+                        <h5 class="card-title mt-3">{% trans "24/7 Support" %}</h5>
+                        <p class="card-text text-muted">
+                            {% trans "We're here to support you throughout your entire immigration journey." %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4">{% trans "Ready to Explore Our Services?" %}</h2>
+        <p class="lead mb-4">{% trans "Let's schedule your consultation and start your journey to Canada" %}</p>
+        <a href="{% url 'njari:appointment_booking' %}" class="btn btn-light btn-lg">
+            <i class="bi bi-calendar3"></i> {% trans "Book Your Consultation" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

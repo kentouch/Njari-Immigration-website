@@ -1,0 +1,12 @@
+{% load i18n %}
+{{ title }}
+
+{% trans "A consultation payment has been verified." %}
+
+{% trans "Client" %}: {{ appointment.client_name }}
+{% trans "Email" %}: {{ appointment.client_email }}
+{% for label, value in rows %}{{ label }}: {{ value }}
+{% endfor %}
+
+{% trans "Please prepare the confirmed consultation and send any meeting instructions needed." %}
+{% trans "Confirm that the meeting link, preparation notes, and internal appointment status are up to date." %}

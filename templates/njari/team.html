@@ -1,0 +1,42 @@
+{% extends 'njari/base.html' %}
+{% load math_extras i18n %}
+{% block title %}{% trans "Our Team" %} - Njari Immigration{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container">
+        <h1 class="mb-3"><i class="bi bi-people"></i> {% trans "Our Team" %}</h1>
+        <p class="lead">{% trans "Meet the professionals behind Njari Immigration" %}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if members %}
+        <div class="row g-4">
+            {% for m in members %}
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|mul:80 }}">
+                <div class="card shadow-light h-100 text-center p-3">
+                    {% if m.photo %}
+                    <img src="{{ m.photo.url }}" alt="{{ m.name }}" class="team-photo" loading="lazy">
+                    {% else %}
+                    <div class="team-photo-fallback">
+                        <i class="bi bi-person text-primary-red" style="font-size:2rem;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ m.name }}</h5>
+                        <p class="text-muted small">{{ m.localized_role }}</p>
+                        <p class="card-text">{{ m.localized_bio|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center">{% trans "Our team details will be available soon." %}</div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

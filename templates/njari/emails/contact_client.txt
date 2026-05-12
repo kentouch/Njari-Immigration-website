@@ -1,0 +1,14 @@
+{% load i18n %}
+{{ title }}
+
+{% trans "Hello" %} {{ inquiry.name }},
+
+{% trans "Thank you for contacting Njari Immigration. We have received your message and will respond shortly." %}
+
+{% trans "Reference" %}: #NJARI{{ inquiry.pk|stringformat:"05d" }}
+{% trans "Subject" %}: {{ inquiry.subject }}
+{% trans "Response time" %}: {% trans "Within 24 business hours" %}
+
+{% trans "If your matter is urgent, contact us by phone at +1 514 210 3279 | +1 418 520 6776." %}
+
+{% trans "You may reply directly to this email if you need to add information to your inquiry." %}

@@ -1,0 +1,26 @@
+{% extends "njari/emails/base.html" %}
+{% load i18n %}
+{% block body %}
+<p style="margin-top:0;">{% trans "Hello" %} {{ appointment.client_name }},</p>
+<p>{% trans "Thank you for requesting a consultation with Njari Immigration. Your selected slot is being held while payment is pending." %}</p>
+<p>{% trans "Please review the details below and complete payment from the secure link so our team can confirm the appointment." %}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:20px 0;">
+  {% for label, value in rows %}
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:40%;">{{ label }}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ value }}</strong></td>
+  </tr>
+  {% endfor %}
+</table>
+{% if payment_link %}
+<p style="margin:24px 0;">
+  <a href="{{ payment_link }}" style="background:#A62838;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:6px;display:inline-block;font-weight:600;">{% trans "Pay securely" %}</a>
+</p>
+{% endif %}
+<p>{% trans "Once payment is received, our team will confirm your appointment by email." %}</p>
+<div style="background:#f8f9fa;border-left:4px solid #A62838;padding:14px 16px;margin:18px 0;line-height:1.6;">
+  <strong>{% trans "Next step" %}:</strong>
+  {% trans "Keep your payment reference available. It helps us locate your request quickly if you need support." %}
+</div>
+<p style="margin-bottom:0;">{% trans "You may reply directly to this email if you have questions." %}</p>
+{% endblock %}

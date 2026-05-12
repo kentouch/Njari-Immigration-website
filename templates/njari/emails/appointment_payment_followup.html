@@ -1,0 +1,25 @@
+{% extends "njari/emails/base.html" %}
+{% load i18n %}
+{% block body %}
+<p style="margin-top:0;">{% trans "Hello" %} {{ appointment.client_name }},</p>
+<p>{% trans "Your consultation request has been saved. Please complete the secure payment so we can confirm your selected appointment slot." %}</p>
+<p>{% trans "If the payment page was closed or interrupted, use the button below to continue from the same appointment request." %}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:20px 0;">
+  {% for label, value in rows %}
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:40%;">{{ label }}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ value }}</strong></td>
+  </tr>
+  {% endfor %}
+</table>
+{% if payment_link %}
+<p style="margin:24px 0;">
+  <a href="{{ payment_link }}" style="background:#A62838;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:6px;display:inline-block;font-weight:600;">{% trans "Complete secure payment" %}</a>
+</p>
+{% endif %}
+<p>{% trans "Your appointment remains pending until payment is verified." %}</p>
+<div style="background:#fff7f8;border:1px solid #f1d4da;padding:14px 16px;margin:18px 0;line-height:1.6;border-radius:6px;">
+  {% trans "For assistance, reply to this email or contact us by phone at +1 514 210 3279 | +1 418 520 6776." %}
+</div>
+<p style="margin-bottom:0;">{% trans "If you already completed payment, no extra action is needed." %}</p>
+{% endblock %}

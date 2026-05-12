@@ -1,0 +1,16 @@
+{% extends "njari/emails/base.html" %}
+{% load i18n %}
+{% block body %}
+<p style="margin-top:0;">{% trans "A new inquiry was submitted through the website." %}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:20px 0;">
+  {% for label, value in rows %}
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:28%;">{{ label }}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ value }}</strong></td>
+  </tr>
+  {% endfor %}
+</table>
+<p style="margin:0 0 8px;font-weight:600;">{% trans "Client message" %}</p>
+<div style="background:#f8f9fa;border-left:4px solid #A62838;padding:14px 16px;line-height:1.6;">{{ inquiry.message|linebreaksbr }}</div>
+<p style="margin:18px 0 0;color:#6c757d;font-size:14px;">{% trans "Recommended follow-up: reply to the client within 24 business hours and update the inquiry status in Django admin." %}</p>
+{% endblock %}

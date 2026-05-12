@@ -1,0 +1,217 @@
+{% extends 'njari/base.html' %}
+{% load math_extras i18n static %}
+
+{% block title %}{% trans "Home" %} - Njari Immigration{% endblock %}
+
+{% block extra_css %}
+<style>
+    .home-service-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+    }
+
+    .home-service-card p {
+        display: -webkit-box;
+        /**webkit-line-clamp: 4; **/
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 7.2rem;
+    }
+
+    .home-service-card .service-link {
+        margin-top: auto;
+    }
+
+    .decision-band {
+        background: #fff;
+        border-top: 1px solid #eef0f2;
+        border-bottom: 1px solid #eef0f2;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero" style="background: linear-gradient(135deg, rgba(166, 40, 56, 0.58) 0%, rgba(201, 75, 89, 0.48) 100%), url('{% static 'images/toronto-street-view.jpg' %}') center/cover no-repeat;">
+    <div class="container" data-aos="fade-up">
+        <p class="text-uppercase fw-semibold mb-2" style="letter-spacing: 0.08em;">{% trans "Cabinet de consultance en immigration et en citoyenneté canadienne" %}</p>
+        <h1>{% trans "NJARI IMMIGRATION Inc." %}</h1>
+        <p>{% trans "Jean Njari, Regulated Canadian Immigration Consultant (RCIC-CISR), member of the College of Immigration and Citizenship Consultants, membership number R731293." %}</p>
+        <a href="{% url 'njari:services' %}" class="btn btn-light">
+            <i class="bi bi-arrow-right"></i> {% trans "Explore Our Services" %}
+        </a>
+        <a href="{% url 'njari:appointment_booking' %}" class="btn btn-primary">
+            <i class="bi bi-calendar3"></i> {% trans "Book Appointment" %}
+        </a>
+    </div>
+</section>
+
+<section class="py-4 bg-light border-top border-bottom">
+    <div class="container">
+        <div class="row g-3 text-center">
+            <div class="col-md-4">
+                <div class="small text-muted text-uppercase">{% trans "Firm" %}</div>
+                <div><strong>{% trans "Canadian immigration and citizenship consultancy" %}</strong></div>
+            </div>
+            <div class="col-md-4">
+                <div class="small text-muted text-uppercase">{% trans "Canada Registration" %}</div>
+                <div><strong>1554587-1</strong></div>
+            </div>
+            <div class="col-md-4">
+                <div class="small text-muted text-uppercase">{% trans "Lead Consultant" %}</div>
+                <div><strong>{% trans "Jean Njari (RCIC-CISR R731293)" %}</strong></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7" data-aos="fade-right">
+                <h2 class="section-title text-start mb-4 pb-3">{% trans "NJARI IMMIGRATION Inc." %}</h2>
+                <p class="lead text-muted">
+                    {% trans "Whether it is an immigration law firm or an immigration consulting firm, the immigration professional must be legally authorized to represent clients." %}
+                </p>
+                <p class="mb-0">
+                    {% trans "Except where expressly authorized by Canadian immigration and refugee protection law, only Canadian immigration consultants who are members of the College of Immigration and Citizenship Consultants, Canadian lawyers, and notaries of the Chambre des notaires du Québec may represent consumers of Canadian immigration services and receive payment for those services." %}
+                </p>
+            </div>
+            <div class="col-lg-5" data-aos="fade-left">
+                <div class="card shadow-light border-0 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="text-primary-red mb-3">{% trans "For NJARI IMMIGRATION Inc." %}</h5>
+                        <div class="d-flex align-items-start gap-3">
+                            <i class="bi bi-award text-primary-red" style="font-size: 2rem;"></i>
+                            <div>
+                                <h6 class="mb-1">Jean Njari</h6>
+                                <p class="mb-1 fw-semibold">{% trans "Founder and Chief Executive Officer" %}</p>
+                                <p class="text-muted small mb-0">{% trans "Regulated Canadian Immigration Consultant (RCIC-CISR), membership number R731293." %}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">{% trans "Services Offered" %}</h2>
+        <p class="section-subtitle" data-aos="fade-up">{% trans "Choose the pathway that matches your situation, then book a consultation for a professional eligibility review and action plan." %}</p>
+        
+        <div class="row">
+            {% for service in services %}
+            <div class="col-lg-6 col-md-12 mb-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|mul:100 }}">
+                <div class="service-card home-service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-{{ service.icon }}"></i>
+                    </div>
+                    <h3>{{ service.localized_title }}</h3>
+                    <p>{{ service.localized_description|truncatechars:260 }}</p>
+                    <a href="{% url 'njari:service_detail' service.pk %}" class="service-link">
+                        {% trans "Learn More" %} <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <p class="text-center text-muted">{% trans "Services will be available soon." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="decision-band py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h2 class="text-primary-red mb-2">{% trans "Ready for a professional review of your file?" %}</h2>
+                <p class="lead mb-0 text-muted">{% trans "A paid consultation helps us assess your eligibility, identify risks, and recommend the most suitable next step before you invest in a full application." %}</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'njari:appointment_booking' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-calendar3"></i> {% trans "Book Consultation" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="paths">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">{% trans "What Clients Say" %}</h2>
+        <p class="section-subtitle" data-aos="fade-up">{% trans "A few stories from those we've helped" %}</p>
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                {% if testimonies %}
+                    <div class="row">
+                        {% for t in testimonies|slice:":3" %}
+                        <div class="col-md-4 mb-3" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|mul:80 }}">
+                            <div class="card h-100 shadow-light p-3 text-center">
+                                    <div class="card-body">
+                                        <h6 class="mb-1">{{ t.author_name }}</h6>
+                                    <small class="text-muted">{{ t.localized_author_role }}</small>
+                                    <p class="mt-2 small">{{ t.localized_message|truncatechars:150 }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-center text-muted">{% trans "No client stories to show yet." %}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'njari:testimonies' %}" class="btn btn-primary">
+                {% trans "Read More Testimonials" %} <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="card shadow-light border-0">
+            <div class="card-body p-4 p-lg-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-4 text-center" data-aos="fade-right">
+                        <img
+                            src="https://njari-immigration.ca/wp-content/uploads/2024/02/Jean_Pic-removebg-preview.png"
+                            alt="{% trans 'Jean Njari portrait' %}"
+                            class="img-fluid"
+                            style="max-height: 360px; object-fit: contain;"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="col-lg-8" data-aos="fade-left">
+                        <h2 class="text-primary-red mb-2">{% trans "Brief Biography of the Consultant" %}</h2>
+                        <h5 class="mb-3">Jean Njari</h5>
+                        <p class="mb-2">
+                            {% trans "Jean Njari is a Regulated Canadian Immigration Consultant (RCIC-CISR), member of the College of Immigration and Citizenship Consultants, membership number R731293." %}
+                        </p>
+                        <p class="mb-0">
+                            {% trans "Jean Njari holds a Bachelor's degree in Philosophy from the Grand Seminary of Bujumbura and a Law degree from the University of Burundi. He pursued graduate studies in Migration and Refugee Law at the University of Dar es Salaam before specializing in Canadian Immigration and Citizenship Law at the Faculty of Law of the University of Montreal, Canada." %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%);">
+    <div class="container text-center text-white">
+        <h2 class="mb-4">{% trans "Ready to Start Your Journey?" %}</h2>
+        <p class="lead mb-4">{% trans "Let our experts guide you through every step of your immigration process" %}</p>
+        <a href="{% url 'njari:appointment_booking' %}" class="btn btn-light btn-lg">
+            <i class="bi bi-calendar3"></i> {% trans "Book Your Consultation Today" %}
+        </a>
+    </div>
+</section>
+
+{% endblock %}

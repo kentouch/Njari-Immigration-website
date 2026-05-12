@@ -1,0 +1,840 @@
+{% load math_extras i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% trans 'Njari Immigration - Your trusted immigration consultancy partner' %}">
+    <meta name="keywords" content="{% trans 'immigration, Canada, consultancy, visa, work permit' %}">
+    <title>{% block title %}{% trans "Njari Immigration - Your Journey to Canada Starts Here" %}{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #A62838;
+            --secondary-red: #C94B59;
+            --white: #FFFFFF;
+            --light-grey: #F8F9FA;
+            --dark-grey: #212529;
+            --accent-gold: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-grey);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER AND NAVIGATION ===== */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: var(--white);
+            padding: 4px;
+        }
+
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+        }
+
+        .navbar-main {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .navbar-nav.main-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.15rem;
+        }
+
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin: 0 0.2rem;
+            padding: 0.45rem 0.7rem !important;
+            border-radius: 999px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-gold) !important;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--accent-gold) !important;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-link .link-icon {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-red) 0%, rgba(166, 40, 56, 0.78) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z" fill="%23ffffff" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .btn {
+            margin: 0.5rem;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-light {
+            background: var(--white);
+            color: var(--primary-red);
+        }
+
+        .btn-light:hover {
+            background: var(--accent-gold);
+            color: var(--dark-grey);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .language-switcher .lang-btn {
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: var(--white);
+            background: transparent;
+            border-radius: 999px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: all 0.2s ease;
+        }
+
+        .language-switcher .lang-btn:hover,
+        .language-switcher .lang-btn.active {
+            background: var(--white);
+            color: var(--primary-red);
+            border-color: var(--white);
+        }
+
+        .navbar-tools {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+
+        /* ===== MAIN SECTIONS ===== */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary-red), transparent);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6C757D;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        #services {
+            background: var(--light-grey);
+        }
+
+        .service-card {
+            background: var(--white);
+            border: none;
+            border-radius: 10px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(166, 40, 56, 0.18);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #6C757D;
+            line-height: 1.8;
+        }
+
+        .service-link {
+            color: var(--primary-red);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-link:hover {
+            color: var(--secondary-red);
+            transform: translateX(5px);
+        }
+
+        /* ===== IMMIGRATION PATHS SECTION ===== */
+        #paths {
+            background: var(--white);
+        }
+
+        .path-card {
+            background: var(--light-grey);
+            border-left: 5px solid var(--primary-red);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .path-card:hover {
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transform: translateX(5px);
+        }
+
+        .path-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-red);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        .path-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .path-description {
+            color: #6C757D;
+            margin-bottom: 0.5rem;
+        }
+
+        .duration-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--dark-grey);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== APPOINTMENT SECTION ===== */
+        #appointment {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%);
+            color: var(--white);
+        }
+
+        #appointment .section-title,
+        #appointment .section-subtitle {
+            color: var(--white);
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #E9ECEF;
+            border-radius: 5px;
+            padding: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 0.2rem rgba(166, 40, 56, 0.22);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-grey);
+            margin-bottom: 0.5rem;
+        }
+
+        #appointment .form-label {
+            color: var(--white);
+        }
+
+        /* ===== FAQ SECTION ===== */
+        #faq {
+            background: var(--light-grey);
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light-grey);
+            font-weight: 600;
+            color: var(--primary-red);
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--white);
+            padding-left: 2rem;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            display: none;
+            color: #6C757D;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-grey);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-section h5 {
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #B0B0B0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: #B0B0B0;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            background: var(--primary-red);
+            color: var(--white);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-gold);
+            color: var(--dark-grey);
+            transform: translateY(-3px);
+        }
+
+        /* ===== ALERTS ===== */
+        .alert {
+            border-radius: 5px;
+            border: none;
+            padding: 1.25rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        .alert-info {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+
+            .navbar-main {
+                align-items: stretch;
+                gap: 0.6rem;
+                padding-top: 0.6rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .navbar-nav.main-links {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+
+            .nav-link {
+                width: 100%;
+                justify-content: flex-start;
+                margin: 0;
+            }
+
+            .navbar-tools {
+                margin-left: 0;
+                justify-content: flex-start;
+                padding-top: 0.4rem;
+            }
+
+            .service-card, .path-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .text-primary-red {
+            color: var(--primary-red);
+        }
+
+        .bg-primary-red {
+            background: var(--primary-red);
+        }
+
+        .border-top-primary {
+            border-top: 3px solid var(--primary-red);
+        }
+
+        .shadow-light {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .badge-primary-red {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+
+        .card {
+            overflow: hidden;
+        }
+
+        .card-img-top {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.45s ease, filter 0.45s ease;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.04);
+            filter: saturate(1.08) contrast(1.04);
+        }
+
+        .team-photo {
+            width: clamp(112px, 18vw, 152px);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .team-photo-fallback {
+            width: clamp(112px, 18vw, 152px);
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            background: var(--light-grey);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border: 2px solid #E9ECEF;
+        }
+
+        .testimony-photo {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            object-position: center;
+            border: 2px solid #F1F3F5;
+        }
+
+        @media (max-width: 768px) {
+            .card-img-top {
+                aspect-ratio: 4 / 3;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'njari:home' %}">
+                <img src="{% static 'branding/njari-logo.png' %}" alt="{% trans 'Njari Immigration logo' %}" class="brand-logo">
+                {% trans "Njari Immigration" %}
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="{% trans 'Toggle navigation' %}">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse navbar-main" id="navbarNav">
+                <ul class="navbar-nav main-links">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'njari:home' %}">
+                            <i class="bi bi-house-door link-icon"></i> {% trans "Home" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}" href="{% url 'njari:services' %}">
+                            <i class="bi bi-briefcase link-icon"></i> {% trans "Services" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'testimonies' %}active{% endif %}" href="{% url 'njari:testimonies' %}">
+                            <i class="bi bi-chat-quote link-icon"></i> {% trans "Testimonies" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'team' %}active{% endif %}" href="{% url 'njari:team' %}">
+                            <i class="bi bi-people link-icon"></i> {% trans "Team" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'contact_inquiry' %}active{% endif %}" href="{% url 'njari:contact_inquiry' %}">
+                            <i class="bi bi-envelope link-icon"></i> {% trans "Contact" %}
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-tools">
+                    <form method="post" action="{% url 'set_language' %}" class="language-switcher">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                        <button
+                            type="submit"
+                            name="language"
+                            value="fr"
+                            class="lang-btn {% if request.LANGUAGE_CODE|slice:':2' == 'fr' %}active{% endif %}"
+                            aria-label="{% trans 'Switch language to French' %}"
+                        >
+                            <i class="bi bi-globe-europe-africa"></i> FR
+                        </button>
+                        <button
+                            type="submit"
+                            name="language"
+                            value="en"
+                            class="lang-btn {% if request.LANGUAGE_CODE|slice:':2' == 'en' %}active{% endif %}"
+                            aria-label="{% trans 'Switch language to English' %}"
+                        >
+                            <i class="bi bi-translate"></i> EN
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5><i class="bi bi-compass"></i> {% trans "Njari Immigration" %}</h5>
+                    <p>{% trans "Your trusted partner in navigating Canada's immigration process with professional guidance and support." %}</p>
+                    <h6 class="mt-3 mb-2 text-white">{% trans "Follow Njari Immigration" %}</h6>
+                    <div class="social-icons">
+                        <a href="https://www.youtube.com/@CanadaVisaexpert-r9r" title="{% trans 'YouTube' %}" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+                        <a href="https://www.facebook.com/profile.php/?id=61565159916361" title="{% trans 'Facebook' %}" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.tiktok.com/@njariimmigration.i" title="{% trans 'TikTok' %}" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>{% trans "Quick Links" %}</h5>
+                    <ul>
+                        <li><a href="{% url 'njari:home' %}">{% trans "Home" %}</a></li>
+                        <li><a href="{% url 'njari:services' %}">{% trans "Our Services" %}</a></li>
+                        <li><a href="{% url 'njari:appointment_booking' %}">{% trans "Book Appointment" %}</a></li>
+                        <li><a href="{% url 'njari:contact_inquiry' %}">{% trans "Contact Us" %}</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>{% trans "Helpful Links" %}</h5>
+                    <ul>
+                        <li><a href="{% url 'njari:about' %}">{% trans "About Us" %}</a></li>
+                        <li><a href="{% url 'njari:team' %}">{% trans "Team" %}</a></li>
+                        <li><a href="{% url 'njari:testimonies' %}">{% trans "Client Stories" %}</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>{% trans "Contact Info" %}</h5>
+                    <p><i class="bi bi-telephone"></i> +1 514 210 3279 | +1 418 520 6776</p>
+                    <p><i class="bi bi-envelope"></i> jean@njari-immigration.ca</p>
+                    <p><i class="bi bi-envelope"></i> info@njari-immigration.ca</p>
+                    <p><i class="bi bi-geo-alt"></i> 3210 Avenue Francis-Hugues, Laval (Montreal), Quebec, H7L 5A3</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 {% trans "Njari Immigration. All rights reserved. | Privacy Policy | Terms of Service" %}</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                this.parentElement.classList.toggle('active');
+            });
+        });
+
+        // Improve mobile navigation flow by collapsing after selecting a link.
+        const navCollapse = document.getElementById('navbarNav');
+        const navToggle = document.querySelector('.navbar-toggler');
+        if (navCollapse && navToggle) {
+            navCollapse.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 992 && navCollapse.classList.contains('show')) {
+                        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapse);
+                        bsCollapse.hide();
+                    }
+                });
+            });
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

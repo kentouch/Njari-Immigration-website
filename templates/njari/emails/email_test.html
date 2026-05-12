@@ -1,0 +1,17 @@
+{% extends "njari/emails/base.html" %}
+{% load i18n %}
+{% block body %}
+<p style="margin-top:0;">{% trans "Hello," %}</p>
+<p>{% trans "This is a test message from the Njari Immigration website email system." %}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:20px 0;">
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:36%;">{% trans "Recipient" %}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ recipient }}</strong></td>
+  </tr>
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:36%;">{% trans "Backend" %}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ backend }}</strong></td>
+  </tr>
+</table>
+<p style="margin-bottom:0;">{% trans "If you received this message, outgoing email is active." %}</p>
+{% endblock %}

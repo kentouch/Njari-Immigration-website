@@ -1,0 +1,423 @@
+{% extends 'njari/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Book an Appointment" %} - Njari Immigration{% endblock %}
+
+{% block extra_css %}
+<style>
+    .slot-calendar {
+        display: grid;
+        gap: 1rem;
+        max-height: min(68vh, 720px);
+        overflow-y: auto;
+        padding-right: 0.25rem;
+    }
+
+    .slot-day {
+        border: 1px solid #E9ECEF;
+        border-radius: 8px;
+        padding: 1rem;
+        background: #fff;
+    }
+
+    .slot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+        gap: 0.5rem;
+    }
+
+    .slot-option {
+        position: relative;
+    }
+
+    .slot-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .slot-option span {
+        display: flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #CED4DA;
+        border-radius: 6px;
+        font-weight: 600;
+        color: var(--dark-grey);
+        background: #fff;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .slot-option input:focus + span,
+    .slot-option span:hover {
+        border-color: var(--primary-red);
+    }
+
+    .slot-option input:checked + span {
+        background: var(--primary-red);
+        border-color: var(--primary-red);
+        color: #fff;
+    }
+
+    .payment-summary {
+        border: 1px solid #F1D4DA;
+        background: #FFF7F8;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    .selected-slot-summary {
+        border: 1px dashed var(--primary-red);
+        background: #fff;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container">
+        <h1 class="mb-3"><i class="bi bi-calendar3"></i> {% trans "Book Your Consultation" %}</h1>
+        <p class="lead">{% trans "Select an available consultation slot. Payment is required before the appointment is confirmed." %}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Booking Form -->
+            <div class="col-lg-8">
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-form-check"></i> {% trans "Appointment Details" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                            {% endif %}
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="id_client_name" class="form-label">
+                                            <i class="bi bi-person"></i> {% trans "Full Name" %} *
+                                        </label>
+                                        {{ form.client_name }}
+                                        {% if form.client_name.errors %}
+                                        <div class="text-danger mt-1 small">
+                                            {{ form.client_name.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="id_client_email" class="form-label">
+                                            <i class="bi bi-envelope"></i> {% trans "Email Address" %} *
+                                        </label>
+                                        {{ form.client_email }}
+                                        {% if form.client_email.errors %}
+                                        <div class="text-danger mt-1 small">
+                                            {{ form.client_email.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="id_client_phone" class="form-label">
+                                            <i class="bi bi-telephone"></i> {% trans "Phone Number" %} *
+                                        </label>
+                                        {{ form.client_phone }}
+                                        {% if form.client_phone.errors %}
+                                        <div class="text-danger mt-1 small">
+                                            {{ form.client_phone.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="id_consultation_type" class="form-label">
+                                            <i class="bi bi-briefcase"></i> {% trans "Consultation Type" %} *
+                                        </label>
+                                        {{ form.consultation_type }}
+                                        {% if form.consultation_type.errors %}
+                                        <div class="text-danger mt-1 small">
+                                            {{ form.consultation_type.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{ form.appointment_date }}
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="bi bi-calendar-event"></i> {% trans "Choose an Available Slot" %} *
+                                </label>
+                                {% if slots_by_date %}
+                                <div class="selected-slot-summary d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                                    <div>
+                                        <strong id="selectedSlotLabel">{% trans "No consultation slot selected yet." %}</strong>
+                                        <small class="text-muted d-block">{% trans "Open the calendar to choose one of the available consultation times." %}</small>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#slotPickerModal">
+                                        <i class="bi bi-calendar-week"></i> {% trans "Open Calendar" %}
+                                    </button>
+                                </div>
+                                {% else %}
+                                <div class="alert alert-info mb-0">
+                                    {% trans "No free consultation slots are available right now. Please contact us and we will help you schedule manually." %}
+                                </div>
+                                {% endif %}
+                                <small class="text-muted d-block mt-2">
+                                    <i class="bi bi-info-circle"></i>
+                                    {% trans "Slots are shown for the next three weeks and update automatically when another appointment is pending or confirmed." %}
+                                </small>
+                                {% if form.appointment_date.errors %}
+                                <div class="text-danger mt-1 small">
+                                    {{ form.appointment_date.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="id_notes" class="form-label">
+                                    <i class="bi bi-chat-left-text"></i> {% trans "Additional Notes (Optional)" %}
+                                </label>
+                                {{ form.notes }}
+                                <small class="text-muted d-block mt-2">
+                                    {% trans "Tell us about your immigration goals or any specific questions" %}
+                                </small>
+                                {% if form.notes.errors %}
+                                <div class="text-danger mt-1 small">
+                                    {{ form.notes.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-check my-3">
+                                <input class="form-check-input" type="checkbox" id="confirmCheck" required>
+                                <label class="form-check-label" for="confirmCheck">
+                                    {% trans "I agree that Njari Immigration can contact me at the provided phone and email" %}
+                                </label>
+                            </div>
+
+                            <div class="payment-summary mb-3">
+                                <div class="d-flex justify-content-between align-items-center gap-3">
+                                    <div>
+                                        <strong>{% trans "Consultation payment" %}</strong>
+                                        <small class="d-block text-muted">{% trans "Your slot is held as pending payment. We confirm it after payment is received." %}</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="h5 mb-0 text-primary-red">{{ payment.amount }} {{ payment.currency }}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100" {% if not slots_by_date %}disabled{% endif %}>
+                                <i class="bi bi-credit-card"></i> {% trans "Continue to Payment" %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Availability Info -->
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-clock"></i> {% trans "Our Availability" %}</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="availability-list">
+                            {% for availability in availabilities %}
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                <div>
+                                    <strong>{{ availability.get_day_of_week_display }}</strong>
+                                </div>
+                                <div class="text-end text-primary-red">
+                                    <small>{{ availability.start_time|time:"H:i" }} - {{ availability.end_time|time:"H:i" }}</small>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p class="text-muted text-center">{% trans "Availability information coming soon" %}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultation Types -->
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-list-check"></i> {% trans "Consultation Types" %}</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <strong>{% trans "General Consultation" %}</strong>
+                                <small class="d-block text-muted">{% trans "An informed overview of your immigration options and first eligibility considerations." %}</small>
+                            </li>
+                            <li class="mb-3">
+                                <strong>{% trans "Profile Review" %}</strong>
+                                <small class="d-block text-muted">{% trans "A focused review of your background, goals, and possible application pathways." %}</small>
+                            </li>
+                            <li class="mb-3">
+                                <strong>{% trans "Document Check" %}</strong>
+                                <small class="d-block text-muted">{% trans "Professional guidance on document completeness, consistency, and presentation." %}</small>
+                            </li>
+                            <li>
+                                <strong>{% trans "Settlement Planning" %}</strong>
+                                <small class="d-block text-muted">{% trans "Practical planning for arrival, integration, and early settlement needs." %}</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Help -->
+                <div class="card shadow-light border-0">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-question-circle"></i> {% trans "Need Help?" %}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small mb-3">
+                            {% trans "Need help before booking? Reach out to our team or send your question directly." %}
+                        </p>
+                        <a href="{% url 'njari:services' %}" class="btn btn-sm btn-outline-primary w-100 mb-2">
+                            {% trans "Explore Services" %}
+                        </a>
+                        <a href="{% url 'njari:contact_inquiry' %}" class="btn btn-sm btn-primary w-100">
+                            {% trans "Ask a Question" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 text-primary-red">
+            <i class="bi bi-diagram-3"></i> {% trans "How It Works" %}
+        </h2>
+        <div class="row">
+            <div class="col-md-3 text-center mb-4">
+                <div style="background: var(--primary-red); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">
+                    1
+                </div>
+                <h5>{% trans "Fill Form" %}</h5>
+                <p class="text-muted small">{% trans "Choose a free slot and share your contact details." %}</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div style="background: var(--primary-red); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">
+                    2
+                </div>
+                <h5>{% trans "Payment Reference" %}</h5>
+                <p class="text-muted small">{% trans "Review your request and continue to secure payment." %}</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div style="background: var(--primary-red); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">
+                    3
+                </div>
+                <h5>{% trans "Confirmation" %}</h5>
+                <p class="text-muted small">{% trans "We confirm the appointment after payment is verified." %}</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div style="background: var(--primary-red); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">
+                    4
+                </div>
+                <h5>{% trans "Consultation" %}</h5>
+                <p class="text-muted small">{% trans "Meet with a consultant and receive tailored next steps." %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if slots_by_date %}
+<div class="modal fade" id="slotPickerModal" tabindex="-1" aria-labelledby="slotPickerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="slotPickerModalLabel">
+                    <i class="bi bi-calendar-week"></i> {% trans "Select a Consultation Slot" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <div class="slot-calendar">
+                    {% for day in slots_by_date %}
+                    <div class="slot-day">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <strong>{{ day.date|date:"l, M d" }}</strong>
+                            <small class="text-muted">{% trans "Free slots" %}</small>
+                        </div>
+                        <div class="slot-grid">
+                            {% for slot in day.slots %}
+                            <label class="slot-option">
+                                <input
+                                    type="radio"
+                                    name="selected_slot"
+                                    value="{{ slot|date:'Y-m-d' }}T{{ slot|time:'H:i' }}"
+                                    data-label="{{ day.date|date:'l, M d' }} at {{ slot|time:'H:i' }}"
+                                >
+                                <span>{{ slot|time:"H:i" }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="confirmSlotButton" disabled>
+                    {% trans "Use Selected Slot" %}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const slotInputs = document.querySelectorAll('input[name="selected_slot"]');
+    const appointmentDateInput = document.getElementById('id_appointment_date');
+    const selectedSlotLabel = document.getElementById('selectedSlotLabel');
+    const confirmSlotButton = document.getElementById('confirmSlotButton');
+
+    slotInputs.forEach(input => {
+        input.addEventListener('change', () => {
+            if (appointmentDateInput) {
+                appointmentDateInput.value = input.value;
+            }
+            if (selectedSlotLabel) {
+                selectedSlotLabel.textContent = input.dataset.label || input.value;
+            }
+            if (confirmSlotButton) {
+                confirmSlotButton.disabled = false;
+            }
+        });
+
+        if (input.checked && appointmentDateInput) {
+            appointmentDateInput.value = input.value;
+        }
+    });
+</script>
+{% endblock %}

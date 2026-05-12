@@ -1,0 +1,205 @@
+{% extends 'njari/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Contact Us" %} - Njari Immigration{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container">
+        <h1 class="mb-3"><i class="bi bi-chat-left-dots"></i> {% trans "Get in Touch" %}</h1>
+        <p class="lead">{% trans "We're here to help answer your questions" %}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-pencil-square"></i> {% trans "Send Us a Message" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                            {% endif %}
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="id_name" class="form-label">
+                                            <i class="bi bi-person"></i> {% trans "Full Name" %} *
+                                        </label>
+                                        {{ form.name }}
+                                        {% if form.name.errors %}
+                                        <div class="text-danger mt-1 small">
+                                            {{ form.name.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="id_email" class="form-label">
+                                            <i class="bi bi-envelope"></i> {% trans "Email Address" %} *
+                                        </label>
+                                        {{ form.email }}
+                                        {% if form.email.errors %}
+                                        <div class="text-danger mt-1 small">
+                                            {{ form.email.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="id_phone" class="form-label">
+                                            <i class="bi bi-telephone"></i> {% trans "Phone Number (Optional)" %}
+                                        </label>
+                                        {{ form.phone }}
+                                        {% if form.phone.errors %}
+                                        <div class="text-danger mt-1 small">
+                                            {{ form.phone.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="id_inquiry_type" class="form-label">
+                                            <i class="bi bi-list-ul"></i> {% trans "Inquiry Type" %} *
+                                        </label>
+                                        {{ form.inquiry_type }}
+                                        {% if form.inquiry_type.errors %}
+                                        <div class="text-danger mt-1 small">
+                                            {{ form.inquiry_type.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="id_subject" class="form-label">
+                                    <i class="bi bi-chat-left-text"></i> {% trans "Subject" %} *
+                                </label>
+                                {{ form.subject }}
+                                {% if form.subject.errors %}
+                                <div class="text-danger mt-1 small">
+                                    {{ form.subject.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="id_message" class="form-label">
+                                    <i class="bi bi-chat-dots"></i> {% trans "Message" %} *
+                                </label>
+                                {{ form.message }}
+                                <small class="text-muted d-block mt-2">
+                                    {% trans "Provide as much detail as possible so we can assist you better" %}
+                                </small>
+                                {% if form.message.errors %}
+                                <div class="text-danger mt-1 small">
+                                    {{ form.message.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="privacyCheck" required>
+                                <label class="form-check-label" for="privacyCheck">
+                                    {% trans "I agree to receive a response to my inquiry" %}
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="bi bi-send"></i> {% trans "Send Inquiry" %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-info-circle"></i> {% trans "Contact Information" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <h6><i class="bi bi-building text-primary-red"></i> {% trans "Company Identity" %}</h6>
+                            <p class="mb-1"><strong>NJARI IMMIGRATION INC.</strong></p>
+                            <small class="text-muted d-block">{% trans "Corporations Canada Registration:" %} 1554587-1</small>
+                            <small class="text-muted d-block">{% trans "RCIC-CISR:" %} R731293</small>
+                        </div>
+                        <div class="mb-4">
+                            <h6><i class="bi bi-telephone text-primary-red"></i> {% trans "Phone" %}</h6>
+                            <p class="mb-0"><strong>+1 514 210 3279</strong></p>
+                            <p class="mb-0"><strong>+1 418 520 6776</strong></p>
+                            <small class="text-muted">{% trans "Available 9 AM - 5 PM EST" %}</small>
+                        </div>
+                        <div class="mb-4">
+                            <h6><i class="bi bi-envelope text-primary-red"></i> {% trans "Email" %}</h6>
+                            <p class="mb-0"><strong>jean@njari-immigration.ca</strong></p>
+                            <p class="mb-0"><strong>info@njari-immigration.ca</strong></p>
+                            <small class="text-muted">{% trans "Response within 24 hours" %}</small>
+                        </div>
+                        <div class="mb-4">
+                            <h6><i class="bi bi-geo-alt text-primary-red"></i> {% trans "Office Location" %}</h6>
+                            <p class="mb-0"><strong>3210 Avenue Francis-Hugues, Laval (Montreal), Quebec, H7L 5A3</strong></p>
+                            <small class="text-muted">{% trans "Monday - Friday, 9 AM - 5 PM" %}</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-question-circle"></i> {% trans "Burundi Office" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="mb-2"><strong>{% trans "Email:" %}</strong> edouard@njari-immigration.ca</p>
+                        <p class="mb-2"><strong>{% trans "Email:" %}</strong> denise@njari-immigration.ca</p>
+                        <p class="mb-2"><strong>{% trans "WhatsApp:" %}</strong> +257 61 626 073</p>
+                        <p class="mb-2"><strong>{% trans "WhatsApp:" %}</strong> +257 61 427 481</p>
+                        <p class="mb-1"><strong>{% trans "Bujumbura Address:" %}</strong></p>
+                        <p class="small text-muted mb-2">{% trans "Avenue Kunkiko No. 11, Rohero II, Bujumbura" %}</p>
+                        <p class="mb-1"><strong>{% trans "Ngozi Address:" %}</strong></p>
+                        <p class="small text-muted mb-0">{% trans "RN 6, Building SOCABU, Ground floor, Office 9" %}</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-light border-0">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-clock"></i> {% trans "Service Hours" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                            <strong>{% trans "Monday - Friday" %}</strong>
+                            <span>9:00 AM - 5:00 PM</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                            <strong>{% trans "Saturday" %}</strong>
+                            <span>10:00 AM - 2:00 PM</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>{% trans "Sunday" %}</strong>
+                            <span>{% trans "Closed" %}</span>
+                        </div>
+                        <small class="text-muted">{% trans "All times in EST" %}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

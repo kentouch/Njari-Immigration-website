@@ -1,0 +1,17 @@
+{% extends "njari/emails/base.html" %}
+{% load i18n %}
+{% block body %}
+<p style="margin-top:0;">{% trans "A new consultation request has been submitted and is awaiting payment review." %}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:20px 0;">
+  {% for label, value in rows %}
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:36%;">{{ label }}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ value }}</strong></td>
+  </tr>
+  {% endfor %}
+</table>
+<div style="background:#f8f9fa;border-left:4px solid #A62838;padding:14px 16px;margin:18px 0;line-height:1.6;">
+  {% trans "Please verify payment before confirming the appointment. If payment is completed manually, mark the appointment as confirmed and paid in Django admin." %}
+</div>
+<p style="margin-bottom:0;">{% trans "Follow up with the client if payment remains pending or the selected slot needs adjustment." %}</p>
+{% endblock %}

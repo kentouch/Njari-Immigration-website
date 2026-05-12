@@ -1,0 +1,57 @@
+{% extends 'njari/base.html' %}
+{% load math_extras i18n %}
+{% block title %}{% trans "Client Testimonies" %} - Njari Immigration{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container">
+        <h1 class="mb-3"><i class="bi bi-chat-square-text"></i> {% trans "What Our Clients Say" %}</h1>
+        <p class="lead">{% trans "Real stories from clients who trusted Njari Immigration" %}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if testimonies %}
+        <div class="row g-4">
+            {% for t in testimonies %}
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1|mul:60 }}">
+                <div class="card shadow-light h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start gap-3">
+                            {% if t.photo %}
+                            <img src="{{ t.photo.url }}" alt="{{ t.author_name }}" class="rounded-circle testimony-photo" loading="lazy">
+                            {% else %}
+                            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center" style="width:72px;height:72px;">
+                                <i class="bi bi-person text-primary-red" style="font-size: 1.5rem;"></i>
+                            </div>
+                            {% endif %}
+                            <div>
+                                <h5 class="mb-1">{{ t.author_name }}</h5>
+                                <small class="text-muted">{{ t.localized_author_role }}</small>
+                                <div class="mt-2">{% trans "Rating" %}: {{ t.rating }} / 5</div>
+                            </div>
+                        </div>
+                        <p class="mt-3 mb-0">{{ t.localized_message|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center">{% trans "No testimonials available yet. Check back soon!" %}</div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4">{% trans "Ready to Start Your Immigration Journey?" %}</h2>
+        <p class="lead mb-4">{% trans "Let our experts assess your eligibility and create a personalized pathway plan" %}</p>
+        <a href="{% url 'njari:appointment_booking' %}" class="btn btn-light btn-lg">
+            <i class="bi bi-calendar3"></i> {% trans "Book Your Consultation" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

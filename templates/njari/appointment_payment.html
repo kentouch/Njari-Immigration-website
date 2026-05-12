@@ -1,0 +1,174 @@
+{% extends 'njari/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Secure Payment" %} - Njari Immigration{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-action-panel {
+        position: sticky;
+        top: 96px;
+    }
+
+    .checkout-total {
+        background: #fff7f8;
+        border: 1px solid #f1d4da;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    @media (max-width: 991.98px) {
+        .payment-action-panel {
+            position: static;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container">
+        <h1 class="mb-3"><i class="bi bi-credit-card"></i> {% trans "Complete Your Consultation Payment" %}</h1>
+        <p class="lead">{% trans "Review your appointment details, then continue to secure payment to confirm your booking." %}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-receipt"></i> {% trans "Order Summary" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">{% trans "Client" %}</small>
+                                <strong>{{ appointment.client_name }}</strong>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">{% trans "Email" %}</small>
+                                <strong>{{ appointment.client_email }}</strong>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">{% trans "Consultation Type" %}</small>
+                                <strong>{{ appointment.get_consultation_type_display }}</strong>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">{% trans "Date & Time" %}</small>
+                                <strong>{{ appointment.appointment_date|date:"M d, Y" }} · {{ appointment.appointment_date|time:"H:i" }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-light border-0">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-shield-check"></i> {% trans "Payment Details" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 border-bottom pb-3 mb-3">
+                            <div>
+                                <strong>{% trans "Consultation fee" %}</strong>
+                                <small class="text-muted d-block">{% trans "One paid consultation with Njari Immigration." %}</small>
+                            </div>
+                            <div class="text-md-end">
+                                <span class="h4 text-primary-red mb-0">{{ payment.amount }} {{ payment.currency }}</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+                            <div>
+                                <strong>{% trans "Payment reference" %}</strong>
+                                <small class="text-muted d-block">{% trans "Keep this reference for follow-up." %}</small>
+                            </div>
+                            <div class="text-md-end">
+                                <span class="font-monospace h6">{{ appointment.payment_reference }}</span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-4 mb-0">
+                            <i class="bi bi-info-circle"></i>
+                            {% if flutterwave_enabled %}
+                                {% trans "Use the secure payment button on this page to continue to Flutterwave." %}
+                            {% elif flutterwave_config_message %}
+                                {{ flutterwave_config_message }}
+                            {% else %}
+                                {% trans "Online payment is currently disabled. Our team can assist using your payment reference." %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="payment-action-panel">
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-header bg-primary-red text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-lock"></i> {% trans "Payment Action" %}</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="checkout-total mb-3">
+                            <small class="text-muted d-block">{% trans "Total due today" %}</small>
+                            <strong class="h3 text-primary-red">{{ payment.amount }} {{ payment.currency }}</strong>
+                        </div>
+                        <form method="post">
+                            {% csrf_token %}
+                            {% if flutterwave_enabled %}
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="bi bi-lock"></i> {% trans "Pay Now" %}
+                            </button>
+                            <small class="text-muted d-block text-center mt-2">{% trans "You will be redirected to Flutterwave to complete payment securely." %}</small>
+                            {% else %}
+                            <button type="submit" class="btn btn-outline-primary btn-lg w-100">
+                                <i class="bi bi-envelope"></i> {% trans "Request Payment Support" %}
+                            </button>
+                            <small class="text-muted d-block text-center mt-2">
+                                {% if flutterwave_config_message %}
+                                    {{ flutterwave_config_message }}
+                                {% else %}
+                                    {% trans "Online payment is currently disabled. Our team can assist using your payment reference." %}
+                                {% endif %}
+                            </small>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card shadow-light border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="text-primary-red mb-3">{% trans "Checkout Steps" %}</h5>
+                        <div class="d-flex gap-3 mb-3">
+                            <span class="badge bg-success rounded-circle d-inline-flex align-items-center justify-content-center" style="width:32px;height:32px;">1</span>
+                            <div>
+                                <strong>{% trans "Appointment details" %}</strong>
+                                <small class="text-muted d-block">{% trans "Your consultation slot is reserved pending payment." %}</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mb-3">
+                            <span class="badge badge-primary-red rounded-circle d-inline-flex align-items-center justify-content-center" style="width:32px;height:32px;">2</span>
+                            <div>
+                                <strong>{% trans "Secure payment" %}</strong>
+                                <small class="text-muted d-block">{% trans "Complete payment to confirm the booking." %}</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span class="badge bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center" style="width:32px;height:32px;">3</span>
+                            <div>
+                                <strong>{% trans "Confirmation" %}</strong>
+                                <small class="text-muted d-block">{% trans "You receive confirmation after payment verification." %}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{% url 'njari:appointment_booking' %}" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-arrow-left"></i> {% trans "Change Appointment Details" %}
+                </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

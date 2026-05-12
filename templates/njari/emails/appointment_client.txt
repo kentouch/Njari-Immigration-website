@@ -1,0 +1,18 @@
+{% load i18n %}
+{{ title }}
+
+{% trans "Hello" %} {{ appointment.client_name }},
+
+{% trans "Thank you for requesting a consultation with Njari Immigration. Your selected slot is being held while payment is pending." %}
+
+{% trans "Please review the details below and complete payment from the secure link so our team can confirm the appointment." %}
+
+{% for label, value in rows %}{{ label }}: {{ value }}
+{% endfor %}
+{% if payment_link %}{% trans "Payment link" %}: {{ payment_link }}
+{% endif %}
+{% trans "Once payment is received, our team will confirm your appointment by email." %}
+
+{% trans "Next step" %}: {% trans "Keep your payment reference available. It helps us locate your request quickly if you need support." %}
+
+{% trans "You can reply directly to this email if you have questions." %}

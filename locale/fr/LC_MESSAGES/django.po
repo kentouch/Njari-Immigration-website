@@ -1,0 +1,2858 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Njari Immigration 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-10 20:31+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: French <fr@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: .\ConsultancyProject\settings.py:149
+msgid "French"
+msgstr "Français"
+
+#: .\ConsultancyProject\settings.py:150
+msgid "English"
+msgstr "Anglais"
+
+#: .\ConsultancyProject\settings.py:206
+msgid ""
+"Secure online payment is processed through Flutterwave when payment keys are "
+"configured."
+msgstr ""
+"Le paiement sécurisé en ligne est traité par Flutterwave lorsque les clés de "
+"paiement sont configurées."
+
+#: .\njari\forms.py:17 .\njari\forms.py:111
+#: .\templates\njari\appointment_booking.html:111
+#: .\templates\njari\contact_inquiry.html:36
+msgid "Full Name"
+msgstr "Nom complet"
+
+#: .\njari\forms.py:22 .\njari\forms.py:116
+#: .\templates\njari\appointment_booking.html:124
+#: .\templates\njari\contact_inquiry.html:49
+msgid "Email Address"
+msgstr "Adresse courriel"
+
+#: .\njari\forms.py:41
+msgid "Any additional notes or questions..."
+msgstr "Notes ou questions supplémentaires..."
+
+#: .\njari\forms.py:52
+msgid "Please select a date and time at least 1 hour in the future."
+msgstr ""
+"Veuillez sélectionner une date et une heure au moins 1 heure à l’avance."
+
+#: .\njari\forms.py:63
+msgid "Please select a time between 9 AM and 5 PM."
+msgstr "Veuillez sélectionner une heure entre 9 h et 17 h."
+
+#: .\njari\forms.py:75
+msgid "We are not available on this day. Please select another date."
+msgstr ""
+"Nous ne sommes pas disponibles ce jour-là. Veuillez sélectionner une autre "
+"date."
+
+#: .\njari\forms.py:84
+msgid "Please select one of the available consultation slots."
+msgstr "Veuillez sélectionner l’un des créneaux de consultation disponibles."
+
+#: .\njari\forms.py:96
+msgid ""
+"This consultation slot has just been booked. Please choose another available "
+"time."
+msgstr ""
+"Ce créneau de consultation vient d’être réservé. Veuillez choisir une autre "
+"heure disponible."
+
+#: .\njari\forms.py:128 .\njari\views.py:581
+#: .\templates\njari\contact_confirmation.html:60
+#: .\templates\njari\contact_inquiry.html:92
+#: .\templates\njari\emails\contact_client.html:12
+#: .\templates\njari\emails\contact_client.txt:9
+msgid "Subject"
+msgstr "Sujet"
+
+#: .\njari\forms.py:133
+msgid "Your message..."
+msgstr "Votre message..."
+
+#: .\njari\models.py:11
+msgid "Profile Verification"
+msgstr "Vérification du profil"
+
+#: .\njari\models.py:12
+msgid "Document Proofreading"
+msgstr "Relecture de documents"
+
+#: .\njari\models.py:13
+msgid "Application Planning"
+msgstr "Planification stratégique de la demande"
+
+#: .\njari\models.py:14
+msgid "Settlement Assistance"
+msgstr "Accompagnement à l’installation"
+
+#: .\njari\models.py:18
+msgid "Optional French title"
+msgstr "Titre français facultatif"
+
+#: .\njari\models.py:21
+msgid "Optional French description"
+msgstr "Description française facultative"
+
+#: .\njari\models.py:25
+msgid "Bootstrap icon name (e.g., check-circle, file-text, map, home)"
+msgstr "Nom de l’icône Bootstrap (ex. check-circle, file-text, map, home)"
+
+#: .\njari\models.py:27
+msgid "Display order"
+msgstr "Ordre d’affichage"
+
+#: .\njari\models.py:34 .\njari\models.py:179 .\templates\njari\base.html:697
+msgid "Services"
+msgstr "Services"
+
+#: .\njari\models.py:55
+msgid "Pending Confirmation"
+msgstr "Confirmation en attente"
+
+#: .\njari\models.py:56
+msgid "Pending Payment"
+msgstr "Paiement en attente"
+
+#: .\njari\models.py:57
+msgid "Confirmed"
+msgstr "Confirmé"
+
+#: .\njari\models.py:58
+msgid "Completed"
+msgstr "Terminé"
+
+#: .\njari\models.py:59
+msgid "Cancelled"
+msgstr "Annulé"
+
+#: .\njari\models.py:63 .\templates\njari\appointment_booking.html:271
+msgid "General Consultation"
+msgstr "Consultation générale"
+
+#: .\njari\models.py:64 .\templates\njari\appointment_booking.html:275
+msgid "Profile Review"
+msgstr "Évaluation du profil"
+
+#: .\njari\models.py:65 .\templates\njari\appointment_booking.html:279
+msgid "Document Check"
+msgstr "Vérification de documents"
+
+#: .\njari\models.py:66 .\templates\njari\appointment_booking.html:283
+msgid "Settlement Planning"
+msgstr "Planification d’installation"
+
+#: .\njari\models.py:113
+msgid "Optional French author role"
+msgstr "Titre français facultatif"
+
+#: .\njari\models.py:115
+msgid "Optional French testimonial"
+msgstr "Description française facultative"
+
+#: .\njari\models.py:144
+msgid "Optional French role"
+msgstr "Rôle en français facultatif"
+
+#: .\njari\models.py:146
+msgid "Optional French bio"
+msgstr "Biographie en français facultative"
+
+#: .\njari\models.py:173
+msgid "Optional French question"
+msgstr "Description française facultative"
+
+#: .\njari\models.py:175
+msgid "Optional French answer"
+msgstr "Titre français facultatif"
+
+#: .\njari\models.py:180
+msgid "Process"
+msgstr "Processus"
+
+#: .\njari\models.py:181
+msgid "Documents"
+msgstr "Documents"
+
+#: .\njari\models.py:182
+msgid "Fees & Payment"
+msgstr "Frais et paiement"
+
+#: .\njari\models.py:183
+msgid "Timeline"
+msgstr "Calendrier"
+
+#: .\njari\models.py:194
+msgid "FAQs"
+msgstr "FAQ"
+
+#: .\njari\models.py:215
+msgid "General Inquiry"
+msgstr "Demande générale"
+
+#: .\njari\models.py:216
+msgid "Service Question"
+msgstr "Services"
+
+#: .\njari\models.py:217
+msgid "Appointment Request"
+msgstr "Demande de rendez-vous"
+
+#: .\njari\models.py:218
+msgid "Feedback"
+msgstr "Retour"
+
+#: .\njari\models.py:222
+msgid "New"
+msgstr "Nouveau"
+
+#: .\njari\models.py:223
+msgid "Read"
+msgstr "Lu"
+
+#: .\njari\models.py:224
+msgid "Responded"
+msgstr "Répondu"
+
+#: .\njari\models.py:225
+msgid "Archived"
+msgstr "Archivé"
+
+#: .\njari\models.py:241
+msgid "Contact Inquiries"
+msgstr "Demandes de contact"
+
+#: .\njari\models.py:250
+msgid "Monday"
+msgstr "Lundi"
+
+#: .\njari\models.py:251
+msgid "Tuesday"
+msgstr "Mardi"
+
+#: .\njari\models.py:252
+msgid "Wednesday"
+msgstr "Mercredi"
+
+#: .\njari\models.py:253
+msgid "Thursday"
+msgstr "Jeudi"
+
+#: .\njari\models.py:254
+msgid "Friday"
+msgstr "Vendredi"
+
+#: .\njari\models.py:255 .\templates\njari\contact_inquiry.html:190
+msgid "Saturday"
+msgstr "Samedi"
+
+#: .\njari\models.py:256 .\templates\njari\contact_inquiry.html:194
+msgid "Sunday"
+msgstr "Dimanche"
+
+#: .\njari\models.py:266
+msgid "Availabilities"
+msgstr "Disponibilités"
+
+#: .\njari\views.py:30
+msgid "Payment instructions will be confirmed by email."
+msgstr "Les instructions de paiement seront confirmées par courriel."
+
+#: .\njari\views.py:59
+msgid "Online payment is currently disabled."
+msgstr "Le paiement en ligne est actuellement désactivé."
+
+#: .\njari\views.py:62
+msgid ""
+"Flutterwave is enabled, but the configured keys are placeholders. Please add "
+"real Flutterwave test or live keys before starting checkout."
+msgstr ""
+"Flutterwave est activé, mais les clés configurées sont des valeurs de test "
+"non valides. Veuillez ajouter de vraies clés Flutterwave de test ou de "
+"production avant de lancer le paiement."
+
+#: .\njari\views.py:120 .\templates\njari\appointment_booking.html:221
+msgid "Consultation payment"
+msgstr "Paiement de la consultation"
+
+#: .\njari\views.py:210
+msgid "Appointment"
+msgstr "Rendez-vous"
+
+#: .\njari\views.py:211 .\njari\views.py:291
+#: .\templates\njari\appointment_booking.html:330
+#: .\templates\njari\appointment_confirmation.html:50
+msgid "Payment Reference"
+msgstr "Référence de paiement"
+
+#: .\njari\views.py:212
+msgid "Consultation Fee"
+msgstr "Frais de consultation"
+
+#: .\njari\views.py:286 .\njari\views.py:577
+#: .\templates\njari\appointment_confirmation.html:83
+#: .\templates\njari\contact_confirmation.html:34
+msgid "Name"
+msgstr "Nom complet"
+
+#: .\njari\views.py:287 .\njari\views.py:578
+#: .\templates\njari\appointment_confirmation.html:87
+#: .\templates\njari\appointment_payment.html:51
+#: .\templates\njari\contact_confirmation.html:38
+#: .\templates\njari\contact_inquiry.html:151
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.html:11
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.txt:7
+msgid "Email"
+msgstr "E-mail"
+
+#: .\njari\views.py:288 .\njari\views.py:579
+#: .\templates\njari\appointment_confirmation.html:94
+#: .\templates\njari\contact_confirmation.html:45
+#: .\templates\njari\contact_inquiry.html:145
+msgid "Phone"
+msgstr "Téléphone"
+
+#: .\njari\views.py:289 .\templates\njari\appointment_booking.html:153
+#: .\templates\njari\appointment_confirmation.html:109
+#: .\templates\njari\appointment_payment.html:55
+msgid "Consultation Type"
+msgstr "Type de consultation"
+
+#: .\njari\views.py:290 .\templates\njari\appointment_confirmation.html:120
+#: .\templates\njari\appointment_payment.html:59
+msgid "Date & Time"
+msgstr "Date et heure"
+
+#: .\njari\views.py:292 .\templates\njari\appointment_confirmation.html:46
+msgid "Amount Due"
+msgstr "Montant dû"
+
+#: .\njari\views.py:293 .\templates\njari\appointment_confirmation.html:98
+msgid "Status"
+msgstr "Statut"
+
+#: .\njari\views.py:293
+msgid "Pending payment"
+msgstr "Paiement en attente"
+
+#: .\njari\views.py:298
+#, python-format
+msgid "New appointment request from %(name)s"
+msgstr "Nouvelle demande de rendez-vous de %(name)s"
+
+#: .\njari\views.py:300
+msgid "New appointment request"
+msgstr "Nouvelle demande de rendez-vous"
+
+#: .\njari\views.py:308
+msgid "Appointment received - payment required"
+msgstr "Rendez-vous reçu - paiement requis"
+
+#: .\njari\views.py:311
+msgid "Appointment received"
+msgstr "Rendez-vous reçu"
+
+#: .\njari\views.py:326
+msgid "Secure payment link for your Njari consultation"
+msgstr "Lien de paiement sécurisé pour votre consultation Njari"
+
+#: .\njari\views.py:329
+msgid "Secure payment link"
+msgstr "Lien de paiement sécurisé"
+
+#: .\njari\views.py:345
+msgid "Your Njari consultation is confirmed"
+msgstr "Votre consultation avec Njari est confirmée"
+
+#: .\njari\views.py:348
+msgid "Appointment confirmed"
+msgstr "Rendez-vous confirmé"
+
+#: .\njari\views.py:359
+#, python-format
+msgid "Payment received for %(name)s"
+msgstr "Paiement reçu pour %(name)s"
+
+#: .\njari\views.py:362
+msgid "Payment received"
+msgstr "Paiement reçu"
+
+#: .\njari\views.py:436
+msgid ""
+"Appointment saved, but email delivery failed. Please verify SMTP settings."
+msgstr ""
+"Le rendez-vous a été enregistré, mais l’envoi du courriel a échoué. Veuillez "
+"vérifier les paramètres SMTP."
+
+#: .\njari\views.py:471
+msgid ""
+"We could not start secure payment. Please try again or contact us with your "
+"payment reference."
+msgstr ""
+"Nous n’avons pas pu lancer le paiement sécurisé. Veuillez réessayer ou nous "
+"contacter avec votre référence de paiement."
+
+#: .\njari\views.py:475
+msgid ""
+"Online payment is not enabled yet. Please use the payment reference shown "
+"below when contacting our team."
+msgstr ""
+"Le paiement en ligne n’est pas encore activé. Veuillez utiliser la référence "
+"de paiement ci-dessous lorsque vous contactez notre équipe."
+
+#: .\njari\views.py:511
+msgid ""
+"Payment callback was missing a payment reference. Please contact us if you "
+"completed payment."
+msgstr ""
+"Le retour de paiement ne contenait pas de référence. Veuillez nous contacter "
+"si vous avez effectué le paiement."
+
+#: .\njari\views.py:551
+msgid ""
+"We could not verify the payment automatically. Please contact us with your "
+"payment reference."
+msgstr ""
+"Nous n’avons pas pu vérifier le paiement automatiquement. Veuillez nous "
+"contacter avec votre référence de paiement."
+
+#: .\njari\views.py:575
+#, python-format
+msgid "New contact inquiry: %(subject)s"
+msgstr "Nouvelle demande de contact : %(subject)s"
+
+#: .\njari\views.py:579 .\templates\njari\contact_confirmation.html:49
+msgid "Not provided"
+msgstr "Non fourni"
+
+#: .\njari\views.py:580 .\templates\njari\contact_confirmation.html:53
+#: .\templates\njari\contact_inquiry.html:78
+msgid "Inquiry Type"
+msgstr "Type de demande"
+
+#: .\njari\views.py:586
+msgid "New contact inquiry"
+msgstr "Nouvelle demande de contact"
+
+#: .\njari\views.py:591
+msgid "We received your inquiry"
+msgstr "Nous avons reçu votre demande"
+
+#: .\njari\views.py:595
+msgid "Inquiry received"
+msgstr "Demande reçue"
+
+#: .\njari\views.py:603
+msgid "Inquiry saved, but email delivery failed. Please verify SMTP settings."
+msgstr ""
+"La demande a été enregistrée, mais l’envoi du courriel a échoué. Veuillez "
+"vérifier les paramètres SMTP."
+
+#: .\templates\njari\about.html:3 .\templates\njari\base.html:785
+msgid "About Us"
+msgstr "À propos de nous"
+
+#: .\templates\njari\about.html:8
+msgid "About Njari Immigration"
+msgstr "À propos de Njari Immigration"
+
+#: .\templates\njari\about.html:9
+msgid "Experts in helping you achieve your Canadian dream"
+msgstr "Des experts pour vous aider à réaliser votre rêve canadien"
+
+#: .\templates\njari\about.html:19
+msgid "Cabinet Identity"
+msgstr "Identité du cabinet"
+
+#: .\templates\njari\about.html:20
+msgid "is an immigration and Canadian citizenship consultancy firm."
+msgstr ""
+"est un cabinet de consultance en immigration et citoyenneté canadienne."
+
+#: .\templates\njari\about.html:21
+msgid "Canada registration (Corporations Canada):"
+msgstr "Enregistrement au Canada (Corporations Canada) :"
+
+#: .\templates\njari\about.html:22
+msgid "Burundi registration (ADB, Tax ID):"
+msgstr "Enregistrement au Burundi (ADB, identifiant fiscal) :"
+
+#: .\templates\njari\about.html:23
+msgid "Cabinet leadership:"
+msgstr "Direction du cabinet :"
+
+#: .\templates\njari\about.html:23
+msgid ""
+"Regulated Canadian Immigration Consultant (RCIC-CISR), member of the College "
+"of Immigration and Citizenship Consultants, No."
+msgstr ""
+"Consultant réglementé en immigration canadienne (CRIC-CISR), membre du "
+"Collège des consultants en immigration et en citoyenneté, no"
+
+#: .\templates\njari\about.html:27
+msgid "Our Mission"
+msgstr "Notre mission"
+
+#: .\templates\njari\about.html:29
+msgid ""
+"At Njari Immigration, we believe that everyone deserves access to "
+"professional, reliable immigration guidance. Our mission is to make the "
+"Canadian immigration process transparent, understandable, and achievable for "
+"qualified individuals and families around the world."
+msgstr ""
+"Chez Njari Immigration, nous croyons que chacun mérite un accompagnement "
+"professionnel et fiable en immigration. Notre mission est de rendre le "
+"processus d'immigration canadienne transparent, compréhensible et accessible "
+"aux personnes et familles admissibles partout dans le monde."
+
+#: .\templates\njari\about.html:34
+msgid "Who We Are"
+msgstr "Qui nous sommes"
+
+#: .\templates\njari\about.html:36
+msgid ""
+"Njari Immigration is a team of experienced immigration consultants dedicated "
+"to helping you navigate one of life's most important decisions. With years "
+"of experience in Canadian immigration law and procedures, we provide "
+"personalized guidance tailored to your unique circumstances."
+msgstr ""
+"Njari Immigration est une équipe de consultants en immigration expérimentés, "
+"engagée à vous accompagner dans l'une des décisions les plus importantes de "
+"votre vie. Grâce à notre expérience du droit et des procédures d'immigration "
+"canadienne, nous offrons des conseils personnalisés adaptés à votre "
+"situation."
+
+#: .\templates\njari\about.html:39
+msgid ""
+"Our consultants stay up-to-date with the latest immigration regulations, "
+"processing times, and policy changes to ensure you receive accurate, current "
+"information."
+msgstr ""
+"Nos consultants suivent l’évolution des règlements, des délais de traitement "
+"et des politiques d'immigration afin de vous fournir une information exacte "
+"et actuelle."
+
+#: .\templates\njari\about.html:44
+msgid "Our Values"
+msgstr "Nos valeurs"
+
+#: .\templates\njari\about.html:50
+msgid "Excellence"
+msgstr "Excellence"
+
+#: .\templates\njari\about.html:52
+msgid "We strive for excellence in every consultation and service we provide."
+msgstr "Nous visons l’excellence dans chaque consultation et chaque service."
+
+#: .\templates\njari\about.html:61
+msgid "Integrity"
+msgstr "Intégrité"
+
+#: .\templates\njari\about.html:63
+msgid "We conduct our business with honesty and transparent communication."
+msgstr "Nous travaillons avec honnêteté et communication transparente."
+
+#: .\templates\njari\about.html:72
+msgid "People-First"
+msgstr "L’humain d’abord"
+
+#: .\templates\njari\about.html:74
+msgid "Your success and satisfaction are at the heart of everything we do."
+msgstr ""
+"Votre réussite et votre satisfaction sont au cœur de tout ce que nous "
+"faisons."
+
+#: .\templates\njari\about.html:83
+msgid "Innovation"
+msgstr "Innovation"
+
+#: .\templates\njari\about.html:85
+msgid "We use the latest tools and methods to serve you better."
+msgstr ""
+"Nous utilisons les outils et méthodes les plus récents pour mieux vous "
+"servir."
+
+#: .\templates\njari\about.html:94
+msgid "Why Choose Us?"
+msgstr "Pourquoi nous choisir ?"
+
+#: .\templates\njari\about.html:98
+msgid "Expert Knowledge"
+msgstr "Expertise approfondie"
+
+#: .\templates\njari\about.html:99
+msgid ""
+"Years of experience with Canadian immigration procedures and requirements"
+msgstr ""
+"Des années d’expérience des procédures et exigences d’immigration canadienne"
+
+#: .\templates\njari\about.html:103
+msgid "Personalized Service"
+msgstr "Service personnalisé"
+
+#: .\templates\njari\about.html:104
+msgid "Customized solutions for your specific immigration goals"
+msgstr "Des solutions adaptées à vos objectifs d’immigration"
+
+#: .\templates\njari\about.html:108
+msgid "Transparent Communication"
+msgstr "Communication transparente"
+
+#: .\templates\njari\about.html:109
+msgid "Clear, honest guidance every step of the way"
+msgstr "Des conseils clairs et honnêtes à chaque étape"
+
+#: .\templates\njari\about.html:113
+msgid "Proven Track Record"
+msgstr "Résultats prouvés"
+
+#: .\templates\njari\about.html:114
+msgid "High success rate with satisfied clients worldwide"
+msgstr ""
+"Taux de réussite élevé avec des clients satisfaits partout dans le monde"
+
+#: .\templates\njari\about.html:118 .\templates\njari\service_detail.html:36
+msgid "Ongoing Support"
+msgstr "Accompagnement continu"
+
+#: .\templates\njari\about.html:119
+msgid "We're here for you from application to settlement"
+msgstr "Nous sommes avec vous de la demande à l’installation"
+
+#: .\templates\njari\about.html:125 .\templates\njari\team.html:3
+#: .\templates\njari\team.html:8
+msgid "Our Team"
+msgstr "Équipe"
+
+#: .\templates\njari\about.html:127
+msgid ""
+"Our team consists of certified immigration consultants with extensive "
+"knowledge of Canadian federal and provincial immigration programs. We are "
+"committed to staying current with the ever-changing immigration landscape to "
+"provide you with the most up-to-date guidance."
+msgstr ""
+"Notre équipe est composée de consultants certifiés possédant une "
+"connaissance approfondie des programmes fédéraux et provinciaux "
+"d'immigration canadienne. Nous restons à jour dans un environnement en "
+"constante évolution afin de vous offrir les conseils les plus actuels."
+
+#: .\templates\njari\about.html:132 .\templates\njari\contact_inquiry.html:9
+msgid "Get in Touch"
+msgstr "Contactez-nous"
+
+#: .\templates\njari\about.html:134
+msgid ""
+"Ready to start your immigration journey? Contact us today to schedule a free "
+"consultation."
+msgstr ""
+"Prêt à commencer votre parcours d’immigration ? Contactez-nous dès "
+"aujourd’hui pour planifier une consultation gratuite."
+
+#: .\templates\njari\about.html:138 .\templates\njari\home.html:136
+#: .\templates\njari\service_detail.html:89
+msgid "Book Consultation"
+msgstr "Réserver votre consultation"
+
+#: .\templates\njari\about.html:141
+msgid "Send Message"
+msgstr "Envoyer un message"
+
+#: .\templates\njari\about.html:152
+msgid "Your Journey Starts Here"
+msgstr "Votre parcours commence ici"
+
+#: .\templates\njari\about.html:153
+msgid "Let us help you achieve your Canadian immigration goals"
+msgstr ""
+"Laissez-nous vous aider à atteindre vos objectifs d’immigration au Canada"
+
+#: .\templates\njari\about.html:155
+msgid "Schedule Your Free Consultation"
+msgstr "Planifier votre consultation gratuite"
+
+#: .\templates\njari\appointment_booking.html:4
+#: .\templates\njari\contact_confirmation.html:141
+msgid "Book an Appointment"
+msgstr "Réserver une consultation"
+
+#: .\templates\njari\appointment_booking.html:83
+#: .\templates\njari\service_detail.html:131
+#: .\templates\njari\services.html:150 .\templates\njari\testimonies.html:53
+msgid "Book Your Consultation"
+msgstr "Réservez votre consultation"
+
+#: .\templates\njari\appointment_booking.html:84
+msgid ""
+"Select an available consultation slot. Payment is required before the "
+"appointment is confirmed."
+msgstr ""
+"Sélectionnez un créneau de consultation disponible. Le paiement est requis "
+"avant la confirmation du rendez-vous."
+
+#: .\templates\njari\appointment_booking.html:95
+#: .\templates\njari\appointment_confirmation.html:78
+msgid "Appointment Details"
+msgstr "Détails du rendez-vous"
+
+#: .\templates\njari\appointment_booking.html:140
+msgid "Phone Number"
+msgstr "Numéro de téléphone"
+
+#: .\templates\njari\appointment_booking.html:168
+msgid "Choose an Available Slot"
+msgstr "Choisir un créneau disponible"
+
+#: .\templates\njari\appointment_booking.html:173
+msgid "No consultation slot selected yet."
+msgstr "Aucun créneau de consultation sélectionné."
+
+#: .\templates\njari\appointment_booking.html:174
+msgid "Open the calendar to choose one of the available consultation times."
+msgstr "Ouvrez le calendrier pour choisir l’un des créneaux disponibles."
+
+#: .\templates\njari\appointment_booking.html:177
+msgid "Open Calendar"
+msgstr "Ouvrir le calendrier"
+
+#: .\templates\njari\appointment_booking.html:182
+msgid ""
+"No free consultation slots are available right now. Please contact us and we "
+"will help you schedule manually."
+msgstr ""
+"Aucun créneau de consultation n’est disponible pour le moment. Contactez-"
+"nous et nous vous aiderons à planifier un rendez-vous manuellement."
+
+#: .\templates\njari\appointment_booking.html:187
+msgid ""
+"Slots are shown for the next three weeks and update automatically when "
+"another appointment is pending or confirmed."
+msgstr ""
+"Les créneaux affichés couvrent les trois prochaines semaines et se mettent à "
+"jour automatiquement lorsqu’un autre rendez-vous est en attente ou confirmé."
+
+#: .\templates\njari\appointment_booking.html:198
+msgid "Additional Notes (Optional)"
+msgstr "Notes supplémentaires (facultatif)"
+
+#: .\templates\njari\appointment_booking.html:202
+msgid "Tell us about your immigration goals or any specific questions"
+msgstr ""
+"Parlez-nous de vos objectifs d’immigration ou de toute question spécifique."
+
+#: .\templates\njari\appointment_booking.html:214
+msgid ""
+"I agree that Njari Immigration can contact me at the provided phone and email"
+msgstr ""
+"J’accepte que Njari Immigration me contacte au numéro de téléphone et à "
+"l’adresse courriel fournis"
+
+#: .\templates\njari\appointment_booking.html:222
+msgid ""
+"Your slot is held as pending payment. We confirm it after payment is "
+"received."
+msgstr ""
+"Votre créneau est conservé avec le statut paiement en attente. Nous le "
+"confirmons après réception du paiement."
+
+#: .\templates\njari\appointment_booking.html:231
+msgid "Continue to Payment"
+msgstr "Continuer vers le paiement"
+
+#: .\templates\njari\appointment_booking.html:243
+msgid "Our Availability"
+msgstr "Nos disponibilités"
+
+#: .\templates\njari\appointment_booking.html:257
+msgid "Availability information coming soon"
+msgstr "Informations de disponibilité bientôt disponibles"
+
+#: .\templates\njari\appointment_booking.html:266
+msgid "Consultation Types"
+msgstr "Types de consultation"
+
+#: .\templates\njari\appointment_booking.html:272
+msgid ""
+"An informed overview of your immigration options and first eligibility "
+"considerations."
+msgstr ""
+"Un aperçu clair de vos options d’immigration et des premiers critères "
+"d’admissibilité."
+
+#: .\templates\njari\appointment_booking.html:276
+msgid ""
+"A focused review of your background, goals, and possible application "
+"pathways."
+msgstr ""
+"Une analyse ciblée de votre parcours, de vos objectifs et des voies de "
+"demande possibles."
+
+#: .\templates\njari\appointment_booking.html:280
+msgid ""
+"Professional guidance on document completeness, consistency, and "
+"presentation."
+msgstr ""
+"Des conseils professionnels sur l’exhaustivité, la cohérence et la "
+"présentation de vos documents."
+
+#: .\templates\njari\appointment_booking.html:284
+msgid ""
+"Practical planning for arrival, integration, and early settlement needs."
+msgstr ""
+"Une planification pratique pour l’arrivée, l’intégration et les premiers "
+"besoins d’installation."
+
+#: .\templates\njari\appointment_booking.html:293
+msgid "Need Help?"
+msgstr "Besoin d’aide ?"
+
+#: .\templates\njari\appointment_booking.html:297
+msgid ""
+"Need help before booking? Reach out to our team or send your question "
+"directly."
+msgstr ""
+"Besoin d'aide avant de réserver ? Contactez notre équipe ou envoyez-nous "
+"votre question."
+
+#: .\templates\njari\appointment_booking.html:300
+#: .\templates\njari\appointment_confirmation.html:211
+msgid "Explore Services"
+msgstr "Découvrir les services"
+
+#: .\templates\njari\appointment_booking.html:303
+#: .\templates\njari\services.html:36
+msgid "Ask a Question"
+msgstr "Poser une question"
+
+#: .\templates\njari\appointment_booking.html:316
+msgid "How It Works"
+msgstr "Comment ça marche"
+
+#: .\templates\njari\appointment_booking.html:323
+msgid "Fill Form"
+msgstr "Remplir le formulaire"
+
+#: .\templates\njari\appointment_booking.html:324
+msgid "Choose a free slot and share your contact details."
+msgstr "Choisissez un créneau libre et indiquez vos coordonnées."
+
+#: .\templates\njari\appointment_booking.html:331
+msgid "Review your request and continue to secure payment."
+msgstr "Vérifiez votre demande et continuez vers le paiement sécurisé."
+
+#: .\templates\njari\appointment_booking.html:337
+#: .\templates\njari\appointment_payment.html:159
+msgid "Confirmation"
+msgstr "Confirmation"
+
+#: .\templates\njari\appointment_booking.html:338
+msgid "We confirm the appointment after payment is verified."
+msgstr "Nous confirmons le rendez-vous après vérification du paiement."
+
+#: .\templates\njari\appointment_booking.html:344
+#: .\templates\njari\appointment_confirmation.html:196
+msgid "Consultation"
+msgstr "Consultation"
+
+#: .\templates\njari\appointment_booking.html:345
+msgid "Meet with a consultant and receive tailored next steps."
+msgstr "Rencontrez un consultant et recevez des recommandations adaptées."
+
+#: .\templates\njari\appointment_booking.html:357
+msgid "Select a Consultation Slot"
+msgstr "Sélectionner un créneau de consultation"
+
+#: .\templates\njari\appointment_booking.html:359
+msgid "Close"
+msgstr "Ferme"
+
+#: .\templates\njari\appointment_booking.html:367
+msgid "Free slots"
+msgstr "Créneaux libres"
+
+#: .\templates\njari\appointment_booking.html:387
+msgid "Cancel"
+msgstr "Annule"
+
+#: .\templates\njari\appointment_booking.html:389
+msgid "Use Selected Slot"
+msgstr "Utiliser ce creneau"
+
+#: .\templates\njari\appointment_confirmation.html:4
+#: .\templates\njari\appointment_confirmation.html:9
+msgid "Appointment Confirmation"
+msgstr "Confirmation du rendez-vous"
+
+#: .\templates\njari\appointment_confirmation.html:12
+msgid "Your payment has been verified and your consultation is confirmed."
+msgstr "Votre paiement a ete verifie et votre consultation est confirmee."
+
+#: .\templates\njari\appointment_confirmation.html:14
+msgid ""
+"Your consultation request has been received and is pending payment "
+"confirmation."
+msgstr ""
+"Votre demande de consultation a été reçue et reste en attente de "
+"confirmation du paiement."
+
+#: .\templates\njari\appointment_confirmation.html:29
+msgid "Your appointment is confirmed."
+msgstr "Votre rendez-vous est confirmé."
+
+#: .\templates\njari\appointment_confirmation.html:30
+msgid ""
+"Our team will contact you with any meeting details or preparation "
+"instructions."
+msgstr ""
+"Notre équipe vous contactera avec les détails de rencontre ou les "
+"instructions de préparation."
+
+#: .\templates\njari\appointment_confirmation.html:33
+msgid "Payment is required to confirm your appointment."
+msgstr "Le paiement est requis pour confirmer votre rendez-vous."
+
+#: .\templates\njari\appointment_confirmation.html:34
+msgid ""
+"Please continue to payment so our team can confirm this consultation request."
+msgstr ""
+"Veuillez utiliser la référence de paiement ci-dessous afin que notre équipe "
+"puisse associer votre paiement à cette demande de consultation."
+
+#: .\templates\njari\appointment_confirmation.html:41
+msgid "Payment Request"
+msgstr "Demande de paiement"
+
+#: .\templates\njari\appointment_confirmation.html:54
+msgid "Payment Email"
+msgstr "Courriel de paiement"
+
+#: .\templates\njari\appointment_confirmation.html:60
+msgid "Payment received and verified."
+msgstr "Paiement reçu et vérifié."
+
+#: .\templates\njari\appointment_confirmation.html:68
+msgid "Continue Payment"
+msgstr "Continuer le paiement"
+
+#: .\templates\njari\appointment_confirmation.html:113
+msgid "Duration"
+msgstr "Durée"
+
+#: .\templates\njari\appointment_confirmation.html:114
+msgid "minutes"
+msgstr "minutes"
+
+#: .\templates\njari\appointment_confirmation.html:131
+msgid "Request Number"
+msgstr "Numéro de demande"
+
+#: .\templates\njari\appointment_confirmation.html:140
+msgid "Additional Notes"
+msgstr "Notes Supplémentaires (Optionnel)"
+
+#: .\templates\njari\appointment_confirmation.html:150
+msgid "What's Next?"
+msgstr "Quelle est la suite ?"
+
+#: .\templates\njari\appointment_confirmation.html:160
+msgid "Payment Review"
+msgstr "Vérification du paiement"
+
+#: .\templates\njari\appointment_confirmation.html:161
+msgid ""
+"Complete payment using your reference. Our team will review it before "
+"confirming the consultation."
+msgstr ""
+"Effectuez le paiement en utilisant votre référence. Notre équipe le "
+"vérifiera avant de confirmer la consultation."
+
+#: .\templates\njari\appointment_confirmation.html:172
+msgid "Confirmation Email"
+msgstr "E-mail de confirmation"
+
+#: .\templates\njari\appointment_confirmation.html:173
+msgid ""
+"Once payment is verified, we will email the confirmed appointment details "
+"and meeting instructions."
+msgstr ""
+"Une fois le paiement vérifié, nous vous enverrons par courriel les détails "
+"du rendez-vous confirmé et les instructions de rencontre."
+
+#: .\templates\njari\appointment_confirmation.html:184
+msgid "Prepare Your Documents"
+msgstr "Preparez vos documents"
+
+#: .\templates\njari\appointment_confirmation.html:185
+msgid ""
+"Gather documents connected to your immigration goals so the consultation can "
+"be focused and useful."
+msgstr ""
+"Rassemblez les documents liés à vos objectifs d’immigration afin que la "
+"consultation soit ciblée et utile."
+
+#: .\templates\njari\appointment_confirmation.html:197
+msgid ""
+"Join at the confirmed time and receive practical recommendations for your "
+"next steps."
+msgstr ""
+"Présentez-vous à l’heure confirmée et recevez des recommandations pratiques "
+"pour vos prochaines étapes."
+
+#: .\templates\njari\appointment_confirmation.html:212
+msgid "Review related services while preparing for your consultation."
+msgstr ""
+"Consultez les services pertinents pendant la préparation de votre "
+"consultation."
+
+#: .\templates\njari\appointment_confirmation.html:214
+msgid "View Services"
+msgstr "Voir les services"
+
+#: .\templates\njari\appointment_confirmation.html:223
+msgid "Need Personalized Help?"
+msgstr "Besoin d’un accompagnement personnalisé ?"
+
+#: .\templates\njari\appointment_confirmation.html:224
+msgid "Reach out directly and our team will guide your next steps."
+msgstr ""
+"Contactez-nous directement et notre équipe vous guidera pour les prochaines "
+"étapes."
+
+#: .\templates\njari\appointment_confirmation.html:226
+msgid "Meet Our Team"
+msgstr "Rencontrez notre équipe"
+
+#: .\templates\njari\appointment_confirmation.html:235
+msgid "Questions Before Your Appointment?"
+msgstr "Des questions avant votre rendez-vous ?"
+
+#: .\templates\njari\appointment_confirmation.html:237
+msgid ""
+"If you need to reschedule or have urgent questions, please contact us at"
+msgstr ""
+"Si vous devez reporter le rendez-vous ou si vous avez des questions "
+"urgentes, contactez-nous à"
+
+#: .\templates\njari\appointment_confirmation.html:238
+msgid "or call"
+msgstr "ou appelez"
+
+#: .\templates\njari\appointment_confirmation.html:245
+#: .\templates\njari\contact_confirmation.html:138
+msgid "Back to Home"
+msgstr "Retour à l’accueil"
+
+#: .\templates\njari\appointment_confirmation.html:248
+msgid "Read Client Testimonies"
+msgstr "Lire les témoignages clients"
+
+#: .\templates\njari\appointment_payment.html:4
+msgid "Secure Payment"
+msgstr "Paiement sécurisé"
+
+#: .\templates\njari\appointment_payment.html:31
+msgid "Complete Your Consultation Payment"
+msgstr "Effectuer le paiement de votre consultation"
+
+#: .\templates\njari\appointment_payment.html:32
+msgid ""
+"Review your appointment details, then continue to secure payment to confirm "
+"your booking."
+msgstr ""
+"Vérifiez les détails de votre rendez-vous, puis passez au paiement sécurisé "
+"pour confirmer votre réservation."
+
+#: .\templates\njari\appointment_payment.html:42
+msgid "Order Summary"
+msgstr "Résumé de la commande"
+
+#: .\templates\njari\appointment_payment.html:47
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.html:7
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.txt:6
+msgid "Client"
+msgstr "Client"
+
+#: .\templates\njari\appointment_payment.html:68
+msgid "Payment Details"
+msgstr "Détails du paiement"
+
+#: .\templates\njari\appointment_payment.html:73
+msgid "Consultation fee"
+msgstr "Frais de consultation"
+
+#: .\templates\njari\appointment_payment.html:74
+msgid "One paid consultation with Njari Immigration."
+msgstr "Une consultation payante avec Njari Immigration."
+
+#: .\templates\njari\appointment_payment.html:83
+msgid "Payment reference"
+msgstr "Référence de paiement"
+
+#: .\templates\njari\appointment_payment.html:84
+msgid "Keep this reference for follow-up."
+msgstr "Conservez cette référence pour le suivi."
+
+#: .\templates\njari\appointment_payment.html:94
+msgid "Use the secure payment button on this page to continue to Flutterwave."
+msgstr ""
+"Utilisez le bouton de paiement sécurisé sur cette page pour continuer vers "
+"Flutterwave."
+
+#: .\templates\njari\appointment_payment.html:98
+#: .\templates\njari\appointment_payment.html:131
+msgid ""
+"Online payment is currently disabled. Our team can assist using your payment "
+"reference."
+msgstr ""
+"Le paiement en ligne est actuellement désactivé. Notre équipe peut vous "
+"assister à l’aide de votre référence de paiement."
+
+#: .\templates\njari\appointment_payment.html:109
+msgid "Payment Action"
+msgstr "Action de paiement"
+
+#: .\templates\njari\appointment_payment.html:113
+msgid "Total due today"
+msgstr "Total à payer aujourd’hui"
+
+#: .\templates\njari\appointment_payment.html:120
+msgid "Pay Now"
+msgstr "Payer maintenant"
+
+#: .\templates\njari\appointment_payment.html:122
+msgid "You will be redirected to Flutterwave to complete payment securely."
+msgstr ""
+"Vous serez redirigé vers Flutterwave pour effectuer le paiement en toute "
+"sécurité."
+
+#: .\templates\njari\appointment_payment.html:125
+msgid "Request Payment Support"
+msgstr "Demander une assistance pour le paiement"
+
+#: .\templates\njari\appointment_payment.html:141
+msgid "Checkout Steps"
+msgstr "Étapes du paiement"
+
+#: .\templates\njari\appointment_payment.html:145
+msgid "Appointment details"
+msgstr "Détails du rendez-vous"
+
+#: .\templates\njari\appointment_payment.html:146
+msgid "Your consultation slot is reserved pending payment."
+msgstr "Votre créneau de consultation est réservé en attente du paiement."
+
+#: .\templates\njari\appointment_payment.html:152
+msgid "Secure payment"
+msgstr "Paiement sécurisé"
+
+#: .\templates\njari\appointment_payment.html:153
+msgid "Complete payment to confirm the booking."
+msgstr "Effectuez le paiement pour confirmer la réservation."
+
+#: .\templates\njari\appointment_payment.html:160
+msgid "You receive confirmation after payment verification."
+msgstr "Nous confirmons le rendez-vous après vérification du paiement."
+
+#: .\templates\njari\appointment_payment.html:167
+msgid "Change Appointment Details"
+msgstr "Modifier les détails du rendez-vous"
+
+#: .\templates\njari\base.html:7
+msgid "Njari Immigration - Your trusted immigration consultancy partner"
+msgstr ""
+"Njari Immigration - Votre partenaire de confiance en conseil en immigration"
+
+#: .\templates\njari\base.html:8
+msgid "immigration, Canada, consultancy, visa, work permit"
+msgstr "immigration, Canada, conseil, visa, permis de travail"
+
+#: .\templates\njari\base.html:9
+msgid "Njari Immigration - Your Journey to Canada Starts Here"
+msgstr "Votre Voyage au Canada Commence Ici"
+
+#: .\templates\njari\base.html:682
+msgid "Njari Immigration logo"
+msgstr "Logo de Njari Immigration"
+
+#: .\templates\njari\base.html:683 .\templates\njari\base.html:764
+msgid "Njari Immigration"
+msgstr "Njari Immigration"
+
+#: .\templates\njari\base.html:685
+msgid "Toggle navigation"
+msgstr "Ouvrir ou fermer la navigation"
+
+#: .\templates\njari\base.html:692 .\templates\njari\base.html:776
+#: .\templates\njari\home.html:4
+msgid "Home"
+msgstr "Accueil"
+
+#: .\templates\njari\base.html:702
+msgid "Testimonies"
+msgstr "Témoignages"
+
+#: .\templates\njari\base.html:707 .\templates\njari\base.html:786
+msgid "Team"
+msgstr "Équipe"
+
+#: .\templates\njari\base.html:712
+msgid "Contact"
+msgstr "Contact"
+
+#: .\templates\njari\base.html:725
+msgid "Switch language to French"
+msgstr "Passer en français"
+
+#: .\templates\njari\base.html:734
+msgid "Switch language to English"
+msgstr "Passer en anglais"
+
+#: .\templates\njari\base.html:765
+msgid ""
+"Your trusted partner in navigating Canada's immigration process with "
+"professional guidance and support."
+msgstr ""
+"Votre partenaire de confiance pour vous guider dans le processus "
+"d'immigration au Canada."
+
+#: .\templates\njari\base.html:766
+msgid "Follow Njari Immigration"
+msgstr "Suivez Njari Immigration"
+
+#: .\templates\njari\base.html:768
+msgid "YouTube"
+msgstr "YouTube"
+
+#: .\templates\njari\base.html:769
+msgid "Facebook"
+msgstr "Facebook"
+
+#: .\templates\njari\base.html:770
+msgid "TikTok"
+msgstr "TikTok"
+
+#: .\templates\njari\base.html:774
+msgid "Quick Links"
+msgstr "Liens rapides"
+
+#: .\templates\njari\base.html:777 .\templates\njari\services.html:4
+#: .\templates\njari\services.html:29
+msgid "Our Services"
+msgstr "Nos services"
+
+#: .\templates\njari\base.html:778 .\templates\njari\home.html:44
+#: .\templates\njari\services.html:33
+msgid "Book Appointment"
+msgstr "Réserver un rendez-vous"
+
+#: .\templates\njari\base.html:779 .\templates\njari\contact_inquiry.html:4
+msgid "Contact Us"
+msgstr "Nous contacter"
+
+#: .\templates\njari\base.html:783
+msgid "Helpful Links"
+msgstr "Liens utiles"
+
+#: .\templates\njari\base.html:787
+msgid "Client Stories"
+msgstr "Lire des témoignages clients"
+
+#: .\templates\njari\base.html:791
+msgid "Contact Info"
+msgstr "Contact"
+
+#: .\templates\njari\base.html:799
+msgid ""
+"Njari Immigration. All rights reserved. | Privacy Policy | Terms of Service"
+msgstr ""
+"Njari Immigration. Tous droits reserves. | Politique de confidentialite | "
+"Conditions d'utilisation"
+
+#: .\templates\njari\contact_confirmation.html:4
+#: .\templates\njari\contact_confirmation.html:9
+#: .\templates\njari\contact_confirmation.html:94
+msgid "Message Received"
+msgstr "Message reçu"
+
+#: .\templates\njari\contact_confirmation.html:10
+msgid "Thank you for reaching out to us!"
+msgstr "Merci de nous avoir contactés !"
+
+#: .\templates\njari\contact_confirmation.html:22
+msgid "Your inquiry has been received!"
+msgstr "Votre demande a bien été reçue !"
+
+#: .\templates\njari\contact_confirmation.html:29
+msgid "Inquiry Details"
+msgstr "Détails de la demande"
+
+#: .\templates\njari\contact_confirmation.html:67
+msgid "Your Message"
+msgstr "Votre message"
+
+#: .\templates\njari\contact_confirmation.html:76
+msgid "Reference Number:"
+msgstr "Numéro de référence :"
+
+#: .\templates\njari\contact_confirmation.html:84
+msgid "What Happens Next?"
+msgstr "Que se passe-t-il ensuite ?"
+
+#: .\templates\njari\contact_confirmation.html:95
+msgid "Your inquiry has been successfully submitted."
+msgstr "Votre demande a été envoyée avec succès."
+
+#: .\templates\njari\contact_confirmation.html:106
+msgid "Review & Response"
+msgstr "Analyse et réponse"
+
+#: .\templates\njari\contact_confirmation.html:107
+msgid "Our team will review your inquiry within 24 business hours."
+msgstr "Notre équipe examinera votre demande sous 24 heures ouvrables."
+
+#: .\templates\njari\contact_confirmation.html:118
+msgid "Follow Up"
+msgstr "Suivi"
+
+#: .\templates\njari\contact_confirmation.html:119
+msgid "We'll contact you via email or phone with our response."
+msgstr ""
+"Nous vous contacterons par courriel ou par téléphone avec notre réponse."
+
+#: .\templates\njari\contact_confirmation.html:129
+msgid "Need Immediate Assistance?"
+msgstr "Besoin d’aide immédiate ?"
+
+#: .\templates\njari\contact_confirmation.html:131
+msgid "You can reach us at"
+msgstr "Vous pouvez nous joindre au"
+
+#: .\templates\njari\contact_confirmation.html:131
+msgid "or"
+msgstr "ou"
+
+#: .\templates\njari\contact_inquiry.html:10
+msgid "We're here to help answer your questions"
+msgstr "Nous sommes là pour répondre à vos questions"
+
+#: .\templates\njari\contact_inquiry.html:20
+msgid "Send Us a Message"
+msgstr "Envoyez-nous un message"
+
+#: .\templates\njari\contact_inquiry.html:65
+msgid "Phone Number (Optional)"
+msgstr "Numéro de Téléphone"
+
+#: .\templates\njari\contact_inquiry.html:104
+msgid "Message"
+msgstr "Message"
+
+#: .\templates\njari\contact_inquiry.html:108
+msgid "Provide as much detail as possible so we can assist you better"
+msgstr ""
+"Fournissez le plus de détails possible afin que nous puissions mieux vous "
+"aider"
+
+#: .\templates\njari\contact_inquiry.html:120
+msgid "I agree to receive a response to my inquiry"
+msgstr "J’accepte de recevoir une réponse à ma demande"
+
+#: .\templates\njari\contact_inquiry.html:125
+msgid "Send Inquiry"
+msgstr "Envoyer la demande"
+
+#: .\templates\njari\contact_inquiry.html:135
+msgid "Contact Information"
+msgstr "Coordonnees"
+
+#: .\templates\njari\contact_inquiry.html:139
+msgid "Company Identity"
+msgstr "Identite du cabinet"
+
+#: .\templates\njari\contact_inquiry.html:141
+msgid "Corporations Canada Registration:"
+msgstr "Enregistrement Corporations Canada :"
+
+#: .\templates\njari\contact_inquiry.html:142
+msgid "RCIC-CISR:"
+msgstr "CRIC-CISR :"
+
+#: .\templates\njari\contact_inquiry.html:148
+msgid "Available 9 AM - 5 PM EST"
+msgstr "Disponible de 9 h à 17 h HNE"
+
+#: .\templates\njari\contact_inquiry.html:154
+msgid "Response within 24 hours"
+msgstr "Réponse sous 24 heures"
+
+#: .\templates\njari\contact_inquiry.html:157
+msgid "Office Location"
+msgstr "Adresse du bureau"
+
+#: .\templates\njari\contact_inquiry.html:159
+msgid "Monday - Friday, 9 AM - 5 PM"
+msgstr "Lundi - Vendredi, 9h - 17h"
+
+#: .\templates\njari\contact_inquiry.html:166
+msgid "Burundi Office"
+msgstr "Bureau du Burundi"
+
+#: .\templates\njari\contact_inquiry.html:169
+#: .\templates\njari\contact_inquiry.html:170
+msgid "Email:"
+msgstr "E-mail :"
+
+#: .\templates\njari\contact_inquiry.html:171
+#: .\templates\njari\contact_inquiry.html:172
+msgid "WhatsApp:"
+msgstr "WhatsApp :"
+
+#: .\templates\njari\contact_inquiry.html:173
+msgid "Bujumbura Address:"
+msgstr "Adresse E-mail"
+
+#: .\templates\njari\contact_inquiry.html:174
+msgid "Avenue Kunkiko No. 11, Rohero II, Bujumbura"
+msgstr "Avenue Kunkiko no 11, Rohero II, Bujumbura"
+
+#: .\templates\njari\contact_inquiry.html:175
+msgid "Ngozi Address:"
+msgstr "Adresse E-mail"
+
+#: .\templates\njari\contact_inquiry.html:176
+msgid "RN 6, Building SOCABU, Ground floor, Office 9"
+msgstr "RN 6, Immeuble SOCABU, rez-de-chaussee, bureau 9"
+
+#: .\templates\njari\contact_inquiry.html:182
+msgid "Service Hours"
+msgstr "Services"
+
+#: .\templates\njari\contact_inquiry.html:186
+msgid "Monday - Friday"
+msgstr "Lundi - Vendredi"
+
+#: .\templates\njari\contact_inquiry.html:195
+msgid "Closed"
+msgstr "Ferme"
+
+#: .\templates\njari\contact_inquiry.html:197
+msgid "All times in EST"
+msgstr "Toutes les heures sont en EST"
+
+#: .\templates\njari\emails\appointment_admin.html:4
+#: .\templates\njari\emails\appointment_admin.txt:4
+msgid ""
+"A new consultation request has been submitted and is awaiting payment review."
+msgstr ""
+"Votre demande de consultation a été reçue et reste en attente de "
+"confirmation du paiement."
+
+#: .\templates\njari\emails\appointment_admin.html:14
+#: .\templates\njari\emails\appointment_admin.txt:8
+msgid ""
+"Please verify payment before confirming the appointment. If payment is "
+"completed manually, mark the appointment as confirmed and paid in Django "
+"admin."
+msgstr ""
+
+#: .\templates\njari\emails\appointment_admin.html:16
+#: .\templates\njari\emails\appointment_admin.txt:9
+msgid ""
+"Follow up with the client if payment remains pending or the selected slot "
+"needs adjustment."
+msgstr ""
+
+#: .\templates\njari\emails\appointment_client.html:4
+#: .\templates\njari\emails\appointment_client.txt:4
+#: .\templates\njari\emails\appointment_payment_confirmed.html:4
+#: .\templates\njari\emails\appointment_payment_confirmed.txt:4
+#: .\templates\njari\emails\appointment_payment_followup.html:4
+#: .\templates\njari\emails\appointment_payment_followup.txt:4
+#: .\templates\njari\emails\contact_client.html:4
+#: .\templates\njari\emails\contact_client.txt:4
+msgid "Hello"
+msgstr "Bonjour"
+
+#: .\templates\njari\emails\appointment_client.html:5
+#: .\templates\njari\emails\appointment_client.txt:6
+msgid ""
+"Thank you for requesting a consultation with Njari Immigration. Your "
+"selected slot is being held while payment is pending."
+msgstr ""
+"Merci d’avoir demandé une consultation avec Njari Immigration. Le créneau "
+"choisi est réservé pendant que le paiement est en attente."
+
+#: .\templates\njari\emails\appointment_client.html:6
+#: .\templates\njari\emails\appointment_client.txt:8
+msgid ""
+"Please review the details below and complete payment from the secure link so "
+"our team can confirm the appointment."
+msgstr ""
+"Veuillez vérifier les détails ci-dessous et effectuer le paiement à partir "
+"du lien sécurisé afin que notre équipe puisse confirmer le rendez-vous."
+
+#: .\templates\njari\emails\appointment_client.html:17
+msgid "Pay securely"
+msgstr "Payer de façon sécurisée"
+
+#: .\templates\njari\emails\appointment_client.html:20
+#: .\templates\njari\emails\appointment_client.txt:14
+msgid ""
+"Once payment is received, our team will confirm your appointment by email."
+msgstr ""
+"Dès réception du paiement, notre équipe confirmera votre rendez-vous par "
+"courriel."
+
+#: .\templates\njari\emails\appointment_client.html:22
+#: .\templates\njari\emails\appointment_client.txt:16
+msgid "Next step"
+msgstr "Prochaine étape"
+
+#: .\templates\njari\emails\appointment_client.html:23
+#: .\templates\njari\emails\appointment_client.txt:16
+msgid ""
+"Keep your payment reference available. It helps us locate your request "
+"quickly if you need support."
+msgstr ""
+"Gardez votre référence de paiement à portée de main. Elle nous aide à "
+"retrouver rapidement votre demande si vous avez besoin d’assistance."
+
+#: .\templates\njari\emails\appointment_client.html:25
+msgid "You may reply directly to this email if you have questions."
+msgstr ""
+"Vous pouvez répondre directement à ce courriel si vous avez des questions."
+
+#: .\templates\njari\emails\appointment_client.txt:12
+#: .\templates\njari\emails\appointment_payment_followup.txt:12
+msgid "Payment link"
+msgstr "Lien de paiement"
+
+#: .\templates\njari\emails\appointment_client.txt:18
+msgid "You can reply directly to this email if you have questions."
+msgstr ""
+"Vous pouvez répondre directement à ce courriel si vous avez des questions."
+
+#: .\templates\njari\emails\appointment_payment_confirmed.html:5
+#: .\templates\njari\emails\appointment_payment_confirmed.txt:6
+msgid ""
+"Your payment has been verified and your consultation with Njari Immigration "
+"is confirmed."
+msgstr ""
+"Votre paiement a été vérifié et votre consultation avec Njari Immigration "
+"est confirmée."
+
+#: .\templates\njari\emails\appointment_payment_confirmed.html:6
+#: .\templates\njari\emails\appointment_payment_confirmed.txt:8
+msgid ""
+"Please keep this message for your records. Our team will send any meeting "
+"link or preparation instructions before the appointment."
+msgstr ""
+"Veuillez conserver ce message pour vos dossiers. Notre équipe vous enverra "
+"tout lien de rencontre ou toute consigne de préparation avant le rendez-vous."
+
+#: .\templates\njari\emails\appointment_payment_confirmed.html:15
+#: .\templates\njari\emails\appointment_payment_confirmed.txt:13
+msgid ""
+"Our team will contact you with any meeting link, preparation notes, or "
+"documents needed before the consultation."
+msgstr ""
+"Notre équipe vous contactera avec le lien de rencontre, les consignes de "
+"préparation ou les documents requis avant la consultation."
+
+#: .\templates\njari\emails\appointment_payment_confirmed.html:17
+#: .\templates\njari\emails\appointment_payment_confirmed.txt:14
+msgid "Before the consultation"
+msgstr "Avant la consultation"
+
+#: .\templates\njari\emails\appointment_payment_confirmed.html:18
+#: .\templates\njari\emails\appointment_payment_confirmed.txt:14
+msgid ""
+"Prepare any immigration documents, refusal letters, application drafts, or "
+"questions you would like reviewed."
+msgstr ""
+"Préparez les documents d’immigration, lettres de refus, brouillons de "
+"demande ou questions que vous souhaitez faire examiner."
+
+#: .\templates\njari\emails\appointment_payment_confirmed.html:20
+#: .\templates\njari\emails\appointment_payment_confirmed.txt:15
+msgid "Thank you for choosing Njari Immigration."
+msgstr "Merci d’avoir choisi Njari Immigration."
+
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.html:4
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.txt:4
+msgid "A consultation payment has been verified."
+msgstr "Un paiement de consultation a été vérifié."
+
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.html:22
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.txt:11
+msgid ""
+"Please prepare the confirmed consultation and send any meeting instructions "
+"needed."
+msgstr ""
+"Veuillez préparer la consultation confirmée et envoyer les consignes de "
+"rencontre nécessaires."
+
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.html:24
+#: .\templates\njari\emails\appointment_payment_confirmed_admin.txt:12
+msgid ""
+"Confirm that the meeting link, preparation notes, and internal appointment "
+"status are up to date."
+msgstr ""
+"Confirmez que le lien de rencontre, les notes de préparation et le statut "
+"interne du rendez-vous sont à jour."
+
+#: .\templates\njari\emails\appointment_payment_followup.html:5
+#: .\templates\njari\emails\appointment_payment_followup.txt:6
+msgid ""
+"Your consultation request has been saved. Please complete the secure payment "
+"so we can confirm your selected appointment slot."
+msgstr ""
+"Votre demande de consultation a été enregistrée. Veuillez effectuer le "
+"paiement sécurisé afin que nous puissions confirmer le créneau choisi."
+
+#: .\templates\njari\emails\appointment_payment_followup.html:6
+msgid ""
+"If the payment page was closed or interrupted, use the button below to "
+"continue from the same appointment request."
+msgstr ""
+"Si la page de paiement a été fermée ou interrompue, utilisez le bouton ci-"
+"dessous pour reprendre à partir de la même demande de rendez-vous."
+
+#: .\templates\njari\emails\appointment_payment_followup.html:17
+msgid "Complete secure payment"
+msgstr "Effectuer le paiement sécurisé"
+
+#: .\templates\njari\emails\appointment_payment_followup.html:20
+#: .\templates\njari\emails\appointment_payment_followup.txt:15
+msgid "Your appointment remains pending until payment is verified."
+msgstr ""
+"Votre rendez-vous reste en attente jusqu’à la vérification du paiement."
+
+#: .\templates\njari\emails\appointment_payment_followup.html:22
+#: .\templates\njari\emails\appointment_payment_followup.txt:16
+msgid ""
+"For assistance, reply to this email or contact us by phone at +1 514 210 "
+"3279 | +1 418 520 6776."
+msgstr ""
+"Pour obtenir de l’assistance, répondez à ce courriel ou contactez-nous par "
+"téléphone au +1 514 210 3279 | +1 418 520 6776."
+
+#: .\templates\njari\emails\appointment_payment_followup.html:24
+#: .\templates\njari\emails\appointment_payment_followup.txt:17
+msgid "If you already completed payment, no extra action is needed."
+msgstr ""
+"Si vous avez déjà effectué le paiement, aucune autre action n’est requise."
+
+#: .\templates\njari\emails\appointment_payment_followup.txt:8
+msgid ""
+"If the payment page was closed or interrupted, use the payment link below to "
+"continue from the same appointment request."
+msgstr ""
+"Si la page de paiement a été fermée ou interrompue, utilisez le lien de "
+"paiement ci-dessous pour reprendre à partir de la même demande de rendez-"
+"vous."
+
+#: .\templates\njari\emails\base.html:34
+msgid ""
+"This message was sent about your Njari Immigration request. You can reply "
+"directly to this email."
+msgstr ""
+"Ce message concerne votre demande auprès de Njari Immigration. Vous pouvez "
+"répondre directement à ce courriel."
+
+#: .\templates\njari\emails\contact_admin.html:4
+#: .\templates\njari\emails\contact_admin.txt:4
+msgid "A new inquiry was submitted through the website."
+msgstr "Une nouvelle demande a été envoyée depuis le site web."
+
+#: .\templates\njari\emails\contact_admin.html:13
+#: .\templates\njari\emails\contact_admin.txt:8
+msgid "Client message"
+msgstr "Message du client"
+
+#: .\templates\njari\emails\contact_admin.html:15
+#: .\templates\njari\emails\contact_admin.txt:11
+msgid ""
+"Recommended follow-up: reply to the client within 24 business hours and "
+"update the inquiry status in Django admin."
+msgstr ""
+"Suivi recommandé : répondez au client sous 24 heures ouvrables et mettez à "
+"jour le statut de la demande dans l’administration Django."
+
+#: .\templates\njari\emails\contact_client.html:5
+#: .\templates\njari\emails\contact_client.txt:6
+msgid ""
+"Thank you for contacting Njari Immigration. We have received your message "
+"and will respond shortly."
+msgstr ""
+"Merci d’avoir contacté Njari Immigration. Nous avons bien reçu votre message "
+"et nous vous répondrons sous peu."
+
+#: .\templates\njari\emails\contact_client.html:8
+#: .\templates\njari\emails\contact_client.txt:8
+msgid "Reference"
+msgstr "Référence"
+
+#: .\templates\njari\emails\contact_client.html:16
+#: .\templates\njari\emails\contact_client.txt:10
+msgid "Response time"
+msgstr "Délai de réponse"
+
+#: .\templates\njari\emails\contact_client.html:17
+#: .\templates\njari\emails\contact_client.txt:10
+msgid "Within 24 business hours"
+msgstr "Sous 24 heures ouvrables"
+
+#: .\templates\njari\emails\contact_client.html:21
+#: .\templates\njari\emails\contact_client.txt:12
+msgid ""
+"If your matter is urgent, contact us by phone at +1 514 210 3279 | +1 418 "
+"520 6776."
+msgstr ""
+"Si votre demande est urgente, contactez-nous par téléphone au +1 514 210 "
+"3279 | +1 418 520 6776."
+
+#: .\templates\njari\emails\contact_client.html:23
+#: .\templates\njari\emails\contact_client.txt:14
+msgid ""
+"You may reply directly to this email if you need to add information to your "
+"inquiry."
+msgstr ""
+"Vous pouvez répondre directement à ce courriel si vous devez ajouter des "
+"informations à votre demande."
+
+#: .\templates\njari\emails\email_test.html:4
+msgid "Hello,"
+msgstr "Bonjour,"
+
+#: .\templates\njari\emails\email_test.html:5
+#: .\templates\njari\emails\email_test.txt:6
+msgid "This is a test message from the Njari Immigration website email system."
+msgstr "Ceci est un message de test du système courriel du site Njari Immigration."
+
+#: .\templates\njari\emails\email_test.html:8
+#: .\templates\njari\emails\email_test.txt:8
+msgid "Recipient"
+msgstr "Destinataire"
+
+#: .\templates\njari\emails\email_test.html:12
+#: .\templates\njari\emails\email_test.txt:9
+msgid "Backend"
+msgstr "Moteur d’envoi"
+
+#: .\templates\njari\emails\email_test.html:16
+#: .\templates\njari\emails\email_test.txt:11
+msgid "If you received this message, outgoing email is active."
+msgstr "Si vous avez reçu ce message, l’envoi de courriels est actif."
+
+#: .\templates\njari\home.html:37
+msgid "Cabinet de consultance en immigration et en citoyenneté canadienne"
+msgstr "Cabinet de consultance en immigration et en citoyenneté canadienne"
+
+#: .\templates\njari\home.html:38 .\templates\njari\home.html:72
+msgid "NJARI IMMIGRATION Inc."
+msgstr "NJARI IMMIGRATION Inc."
+
+#: .\templates\njari\home.html:39
+msgid ""
+"Jean Njari, Regulated Canadian Immigration Consultant (RCIC-CISR), member of "
+"the College of Immigration and Citizenship Consultants, membership number "
+"R731293."
+msgstr ""
+"Jean Njari, consultant réglementé en immigration canadienne (CRIC-CISR), "
+"membre du Collège des consultants en immigration et en citoyenneté, numéro "
+"de membre R731293."
+
+#: .\templates\njari\home.html:41
+msgid "Explore Our Services"
+msgstr "Découvrir nos services"
+
+#: .\templates\njari\home.html:53
+msgid "Firm"
+msgstr "Cabinet"
+
+#: .\templates\njari\home.html:54
+msgid "Canadian immigration and citizenship consultancy"
+msgstr "Consultance en immigration et citoyenneté canadienne"
+
+#: .\templates\njari\home.html:57
+msgid "Canada Registration"
+msgstr "Enregistrement au Canada"
+
+#: .\templates\njari\home.html:61
+msgid "Lead Consultant"
+msgstr "Consultant principal"
+
+#: .\templates\njari\home.html:62
+msgid "Jean Njari (RCIC-CISR R731293)"
+msgstr "Jean Njari (CRIC-CISR R731293)"
+
+#: .\templates\njari\home.html:74
+msgid ""
+"Whether it is an immigration law firm or an immigration consulting firm, the "
+"immigration professional must be legally authorized to represent clients."
+msgstr ""
+"Qu'il s'agisse d'un cabinet d'avocats en immigration ou d'un cabinet de "
+"consultants en immigration, le professionnel en immigration doit être "
+"légalement autorisé à représenter les clients."
+
+#: .\templates\njari\home.html:77
+msgid ""
+"Except where expressly authorized by Canadian immigration and refugee "
+"protection law, only Canadian immigration consultants who are members of the "
+"College of Immigration and Citizenship Consultants, Canadian lawyers, and "
+"notaries of the Chambre des notaires du Québec may represent consumers of "
+"Canadian immigration services and receive payment for those services."
+msgstr ""
+"Sauf autorisation expresse prévue par la loi canadienne sur l'immigration et "
+"la protection des réfugiés, seuls les consultants en immigration canadienne "
+"membres du Collège des consultants en immigration et en citoyenneté, les "
+"avocats canadiens et les notaires de la Chambre des notaires du Québec "
+"peuvent représenter les consommateurs de services d'immigration canadienne "
+"et recevoir une rémunération pour ces services."
+
+#: .\templates\njari\home.html:83
+msgid "For NJARI IMMIGRATION Inc."
+msgstr "Pour NJARI IMMIGRATION inc."
+
+#: .\templates\njari\home.html:88
+msgid "Founder and Chief Executive Officer"
+msgstr "Fondateur et directeur général"
+
+#: .\templates\njari\home.html:89
+msgid ""
+"Regulated Canadian Immigration Consultant (RCIC-CISR), membership number "
+"R731293."
+msgstr ""
+"Consultant réglementé en immigration canadienne (CRIC-CISR), numéro de "
+"membre R731293."
+
+#: .\templates\njari\home.html:101
+msgid "Services Offered"
+msgstr "Services offerts"
+
+#: .\templates\njari\home.html:102
+msgid ""
+"Choose the pathway that matches your situation, then book a consultation for "
+"a professional eligibility review and action plan."
+msgstr ""
+"Choisissez le parcours qui correspond à votre situation, puis réservez une "
+"consultation pour une évaluation professionnelle de votre admissibilité et "
+"un plan d'action clair."
+
+#: .\templates\njari\home.html:114 .\templates\njari\service_detail.html:114
+msgid "Learn More"
+msgstr "En savoir plus"
+
+#: .\templates\njari\home.html:120
+msgid "Services will be available soon."
+msgstr "Les services seront bientôt disponibles."
+
+#: .\templates\njari\home.html:131
+msgid "Ready for a professional review of your file?"
+msgstr "Prêt pour une évaluation professionnelle de votre dossier ?"
+
+#: .\templates\njari\home.html:132
+msgid ""
+"A paid consultation helps us assess your eligibility, identify risks, and "
+"recommend the most suitable next step before you invest in a full "
+"application."
+msgstr ""
+"Une consultation payante nous permet d’évaluer votre admissibilité, "
+"d’identifier les risques et de recommander la prochaine étape la plus "
+"appropriée avant d’investir dans une demande complète."
+
+#: .\templates\njari\home.html:145
+msgid "What Clients Say"
+msgstr "Ce que disent nos clients"
+
+#: .\templates\njari\home.html:146
+msgid "A few stories from those we've helped"
+msgstr "Quelques témoignages de personnes que nous avons aidées"
+
+#: .\templates\njari\home.html:164
+msgid "No client stories to show yet."
+msgstr "Aucun témoignage client à afficher pour le moment."
+
+#: .\templates\njari\home.html:171
+msgid "Read More Testimonials"
+msgstr "Lire plus de témoignages"
+
+#: .\templates\njari\home.html:185
+msgid "Jean Njari portrait"
+msgstr "Portrait de Jean Njari"
+
+#: .\templates\njari\home.html:192
+msgid "Brief Biography of the Consultant"
+msgstr "Brève biographie du consultant"
+
+#: .\templates\njari\home.html:195
+msgid ""
+"Jean Njari is a Regulated Canadian Immigration Consultant (RCIC-CISR), "
+"member of the College of Immigration and Citizenship Consultants, membership "
+"number R731293."
+msgstr ""
+"Jean Njari est consultant réglementé en immigration canadienne (CRIC-CISR), "
+"membre du Collège des consultants en immigration et en citoyenneté, numéro "
+"de membre R731293."
+
+#: .\templates\njari\home.html:198
+msgid ""
+"Jean Njari holds a Bachelor's degree in Philosophy from the Grand Seminary "
+"of Bujumbura and a Law degree from the University of Burundi. He pursued "
+"graduate studies in Migration and Refugee Law at the University of Dar es "
+"Salaam before specializing in Canadian Immigration and Citizenship Law at "
+"the Faculty of Law of the University of Montreal, Canada."
+msgstr ""
+"Jean Njari est titulaire d'un baccalaureat en philosophie du Grand Seminaire "
+"de Bujumbura et d'un diplome en droit de l'Universite du Burundi. Il a "
+"poursuivi des etudes superieures en droit des migrations et des refugies a "
+"l'Universite de Dar es Salaam avant de se specialiser en droit canadien de "
+"l'immigration et de la citoyennete a la Faculte de droit de l'Universite de "
+"Montreal, Canada."
+
+#: .\templates\njari\home.html:209
+msgid "Ready to Start Your Journey?"
+msgstr "Prêt à commencer votre parcours ?"
+
+#: .\templates\njari\home.html:210
+msgid ""
+"Let our experts guide you through every step of your immigration process"
+msgstr "Laissez nos experts vous guider à chaque étape de votre processus d’immigration"
+
+#: .\templates\njari\home.html:212
+msgid "Book Your Consultation Today"
+msgstr "Réservez votre consultation dès aujourd’hui"
+
+#: .\templates\njari\service_detail.html:12
+msgid "Detailed information about this service"
+msgstr "Informations detaillees sur ce service"
+
+#: .\templates\njari\service_detail.html:26
+#: .\templates\njari\service_detail.html:55
+msgid "Service Details"
+msgstr "Services"
+
+#: .\templates\njari\service_detail.html:28
+msgid ""
+"This comprehensive service includes everything you need to achieve your "
+"immigration goals. Our expert consultants will work closely with you to "
+"ensure a smooth process."
+msgstr ""
+"Ce service complet comprend tout ce dont vous avez besoin pour atteindre vos "
+"objectifs d'immigration. Nos consultants experts travailleront etroitement "
+"avec vous pour assurer un processus fluide."
+
+#: .\templates\njari\service_detail.html:31
+msgid "What's Included"
+msgstr "Ce qui est inclus"
+
+#: .\templates\njari\service_detail.html:33
+msgid "Expert Consultation"
+msgstr "Réserver Votre Consultation"
+
+#: .\templates\njari\service_detail.html:34
+msgid "Document Review"
+msgstr "Revision documentaire"
+
+#: .\templates\njari\service_detail.html:35
+msgid "Process Guidance"
+msgstr "Conseils sur le processus"
+
+#: .\templates\njari\service_detail.html:39
+msgid "How to Get Started"
+msgstr "Comment commencer"
+
+#: .\templates\njari\service_detail.html:41
+msgid "Book a consultation to discuss your needs"
+msgstr "Reservez une consultation pour discuter de vos besoins"
+
+#: .\templates\njari\service_detail.html:42
+msgid "Our consultants assess your situation"
+msgstr "Nos consultants evaluent votre situation"
+
+#: .\templates\njari\service_detail.html:43
+msgid "Receive personalized guidance and action plan"
+msgstr "Recevez des conseils personnalises et un plan d action"
+
+#: .\templates\njari\service_detail.html:44
+msgid "Get professional support throughout your journey"
+msgstr "Obtenez un accompagnement professionnel tout au long de votre parcours"
+
+#: .\templates\njari\service_detail.html:58
+msgid "Category:"
+msgstr "Categorie :"
+
+#: .\templates\njari\service_detail.html:66
+msgid "Our Other Services"
+msgstr "Nos Services"
+
+#: .\templates\njari\service_detail.html:86
+msgid "Interested in this Service?"
+msgstr "Interesse par ce service ?"
+
+#: .\templates\njari\service_detail.html:87
+msgid "Let's discuss how we can help you achieve your immigration goals."
+msgstr ""
+"Discutons de la facon dont nous pouvons vous aider a atteindre vos objectifs "
+"d immigration."
+
+#: .\templates\njari\service_detail.html:102
+msgid "Related Services"
+msgstr "Services"
+
+#: .\templates\njari\service_detail.html:128
+msgid "Ready to Get Started?"
+msgstr "Pret a commencer ?"
+
+#: .\templates\njari\service_detail.html:129
+msgid "Our expert consultants are ready to help you"
+msgstr "Nos consultants experts sont prets a vous aider"
+
+#: .\templates\njari\services.html:30
+msgid "Comprehensive immigration assistance tailored to your needs"
+msgstr "Un accompagnement complet en immigration, adapte a votre situation."
+
+#: .\templates\njari\services.html:46
+msgid "Core Services at NJARI IMMIGRATION INC."
+msgstr "Services principaux chez NJARI IMMIGRATION INC."
+
+#: .\templates\njari\services.html:50
+msgid "Immigration and Canadian citizenship consultancy"
+msgstr "Conseil en immigration et citoyennete canadienne"
+
+#: .\templates\njari\services.html:51
+msgid "Case preparation and file strategy"
+msgstr "Préparation de dossier et stratégie de traitement"
+
+#: .\templates\njari\services.html:52
+msgid "Profile building and pathway evaluation"
+msgstr "Construction de profil et evaluation des voies possibles"
+
+#: .\templates\njari\services.html:57
+msgid "Documentary correctness and compatibility checks"
+msgstr "Verification de la conformite et de la compatibilite des documents"
+
+#: .\templates\njari\services.html:58
+msgid "Professional consultation sessions"
+msgstr "Séances de consultation professionnelle"
+
+#: .\templates\njari\services.html:59
+msgid "End-to-end guidance from preparation to submission"
+msgstr "Accompagnement complet, de la préparation à la soumission"
+
+#: .\templates\njari\services.html:82
+msgid "View Details"
+msgstr "Voir les détails"
+
+#: .\templates\njari\services.html:83
+msgid "Hide Details"
+msgstr "Masquer les détails"
+
+#: .\templates\njari\services.html:87
+msgid "Inquire Now"
+msgstr "Demander des renseignements"
+
+#: .\templates\njari\services.html:95
+msgid "Our services are coming soon."
+msgstr "Nos services seront bientôt disponibles."
+
+#: .\templates\njari\services.html:105
+msgid "Why Choose Njari Immigration?"
+msgstr "Pourquoi choisir Njari Immigration ?"
+
+#: .\templates\njari\services.html:112
+msgid "Expert Team"
+msgstr "Équipe d’experts"
+
+#: .\templates\njari\services.html:114
+msgid ""
+"Our team has years of experience in Canadian immigration law and processes."
+msgstr ""
+"Notre équipe possède des années d'expérience en droit et processus "
+"d'immigration canadienne."
+
+#: .\templates\njari\services.html:123
+msgid "High Success Rate"
+msgstr "Excellent taux de réussite"
+
+#: .\templates\njari\services.html:125
+msgid ""
+"We pride ourselves on our excellent track record of successful applications."
+msgstr "Nous sommes fiers de notre solide historique de demandes réussies."
+
+#: .\templates\njari\services.html:134
+msgid "24/7 Support"
+msgstr "Accompagnement continu"
+
+#: .\templates\njari\services.html:136
+msgid "We're here to support you throughout your entire immigration journey."
+msgstr "Nous vous accompagnons à chaque étape de votre parcours d'immigration."
+
+#: .\templates\njari\services.html:147
+msgid "Ready to Explore Our Services?"
+msgstr "Prêt à découvrir nos services ?"
+
+#: .\templates\njari\services.html:148
+msgid "Let's schedule your consultation and start your journey to Canada"
+msgstr ""
+"Planifions votre consultation et lançons votre parcours vers le Canada."
+
+#: .\templates\njari\team.html:9
+msgid "Meet the professionals behind Njari Immigration"
+msgstr "Rencontrez les professionnels de Njari Immigration"
+
+#: .\templates\njari\team.html:37
+msgid "Our team details will be available soon."
+msgstr "Les détails de notre équipe seront bientôt disponibles."
+
+#: .\templates\njari\testimonies.html:3
+msgid "Client Testimonies"
+msgstr "Témoignages"
+
+#: .\templates\njari\testimonies.html:8
+msgid "What Our Clients Say"
+msgstr "Ce que disent nos clients"
+
+#: .\templates\njari\testimonies.html:9
+msgid "Real stories from clients who trusted Njari Immigration"
+msgstr ""
+"Des témoignages authentiques de clients qui ont fait confiance à Njari "
+"Immigration"
+
+#: .\templates\njari\testimonies.html:32
+msgid "Rating"
+msgstr "Note"
+
+#: .\templates\njari\testimonies.html:42
+msgid "No testimonials available yet. Check back soon!"
+msgstr "Aucun témoignage disponible pour le moment. Revenez bientôt !"
+
+#: .\templates\njari\testimonies.html:50
+msgid "Ready to Start Your Immigration Journey?"
+msgstr "Prêt à commencer votre parcours d'immigration ?"
+
+#: .\templates\njari\testimonies.html:51
+msgid ""
+"Let our experts assess your eligibility and create a personalized pathway "
+"plan"
+msgstr ""
+"Laissez nos experts evaluer votre admissibilite et creer un plan de parcours "
+"personnalise"
+
+#~ msgid "All Status"
+#~ msgstr "Tous les statuts"
+
+#~ msgid "All Types"
+#~ msgstr "Tous les types"
+
+#~ msgid "Work Immigration"
+#~ msgstr "Immigration de travail"
+
+#~ msgid "Study in Canada"
+#~ msgstr "Etudier au Canada"
+
+#~ msgid "Join Your Family"
+#~ msgstr "Rejoindre votre famille"
+
+#~ msgid "Business Immigration"
+#~ msgstr "Immigration d affaires"
+
+#~ msgid "Skilled Immigration"
+#~ msgstr "Immigration qualifiee"
+
+#~ msgid "Approximate processing time in months"
+#~ msgstr "Delai de traitement approximatif en mois"
+
+#~ msgid "Bootstrap icon name"
+#~ msgstr "Nom de l icone Bootstrap"
+
+#~ msgid "Immigration Paths"
+#~ msgstr "Parcours d immigration"
+
+#~ msgid "Passport"
+#~ msgstr "Passeport"
+
+#~ msgid "Visa Documents"
+#~ msgstr "Documents de visa"
+
+#~ msgid "Diploma/Degree"
+#~ msgstr "Diplome"
+
+#~ msgid "Job Offer Letter"
+#~ msgstr "Lettre d offre d emploi"
+
+#~ msgid "Police Certificate"
+#~ msgstr "Certificat de police"
+
+#~ msgid "Medical Exam"
+#~ msgstr "Examen medical"
+
+#~ msgid "Financial Documents"
+#~ msgstr "Documents financiers"
+
+#~ msgid "Other"
+#~ msgstr "Autre"
+
+#~ msgid "Frontend activities"
+#~ msgstr "Activites du site public"
+
+#~ msgid "Payment received. Your appointment is now confirmed."
+#~ msgstr "Paiement recu. Votre rendez-vous est maintenant confirme."
+
+#~ msgid "Thank you for your inquiry! A confirmation email has been sent."
+#~ msgstr "Merci pour votre demande ! Un e-mail de confirmation a ete envoye."
+
+#, python-format
+#~ msgid "Appointment status updated to %(status)s."
+#~ msgstr "Le statut du rendez-vous a ete mis a jour en %(status)s."
+
+#~ msgid "Response saved and inquiry marked as responded."
+#~ msgstr "Reponse enregistree et demande marquee comme repondue."
+
+#~ msgid "Please verify payment before confirming the appointment."
+#~ msgstr "Le paiement est requis pour confirmer votre rendez-vous."
+
+#~ msgid "Continue to Secure Payment"
+#~ msgstr "Continuer vers le paiement securise"
+
+#~ msgid "Thank you for your inquiry!"
+#~ msgstr "Merci d avoir reserve avec nous !"
+
+#~ msgid "Request Appointment and Payment Reference"
+#~ msgstr "Demander le rendez-vous et la référence de paiement"
+
+#~ msgid "Use your unique reference when completing payment."
+#~ msgstr "Utilisez votre référence unique lors du paiement."
+
+#~ msgid "Pay securely with Flutterwave"
+#~ msgstr "Payer securise avec Flutterwave"
+
+#~ msgid "Leadership Team"
+#~ msgstr "Equipe de direction"
+
+#~ msgid "The team that assists you throughout your immigration journey."
+#~ msgstr ""
+#~ "Nous vous accompagnons à chaque étape de votre parcours d'immigration."
+
+#~ msgid "Agent in charge of development and operations follow-up in Burundi"
+#~ msgstr "Agent charge du developpement et du suivi des operations au Burundi"
+
+#~ msgid "Advisor and agent in charge of Canada operations"
+#~ msgstr "Conseiller et agent charge des operations au Canada"
+
+#, python-format
+#~ msgid ""
+#~ "A new appointment was requested:\n"
+#~ "\n"
+#~ "Name: %(name)s\n"
+#~ "Email: %(email)s\n"
+#~ "Phone: %(phone)s\n"
+#~ "Type: %(consultation_type)s\n"
+#~ "Date: %(appointment_date)s\n"
+#~ "\n"
+#~ "Payment reference: %(payment_reference)s\n"
+#~ "Status: Pending payment\n"
+#~ "\n"
+#~ "Please verify payment before confirming this appointment."
+#~ msgstr ""
+#~ "Une nouvelle demande de rendez-vous a été reçue :\n"
+#~ "\n"
+#~ "Nom : %(name)s\n"
+#~ "Courriel : %(email)s\n"
+#~ "Téléphone : %(phone)s\n"
+#~ "Type : %(consultation_type)s\n"
+#~ "Date : %(appointment_date)s\n"
+#~ "\n"
+#~ "Référence de paiement : %(payment_reference)s\n"
+#~ "Statut : paiement en attente\n"
+#~ "\n"
+#~ "Veuillez vérifier le paiement avant de confirmer ce rendez-vous."
+
+#, python-format
+#~ msgid ""
+#~ "Hello %(name)s,\n"
+#~ "\n"
+#~ "Thank you for requesting a consultation with Njari Immigration. Your "
+#~ "selected slot is being held while payment is pending.\n"
+#~ "\n"
+#~ "Appointment: %(appointment_date)s\n"
+#~ "Payment reference: %(payment_reference)s\n"
+#~ "Consultation fee: %(amount)s %(currency)s\n"
+#~ "\n"
+#~ "Please include the payment reference with your payment. Once payment is "
+#~ "received, our team will confirm your appointment by email.\n"
+#~ "\n"
+#~ "If you have questions reply to this email.\n"
+#~ "\n"
+#~ "Best regards,\n"
+#~ "Njari Immigration"
+#~ msgstr ""
+#~ "Bonjour %(name)s,\n"
+#~ "\n"
+#~ "Merci d’avoir demandé une consultation avec Njari Immigration. Le créneau "
+#~ "sélectionné est réservé temporairement pendant que le paiement est en "
+#~ "attente.\n"
+#~ "\n"
+#~ "Rendez-vous : %(appointment_date)s\n"
+#~ "Référence de paiement : %(payment_reference)s\n"
+#~ "Frais de consultation : %(amount)s %(currency)s\n"
+#~ "\n"
+#~ "Veuillez indiquer la référence de paiement lors du règlement. Dès "
+#~ "réception du paiement, notre équipe confirmera votre rendez-vous par "
+#~ "courriel.\n"
+#~ "\n"
+#~ "Si vous avez des questions, répondez à ce courriel.\n"
+#~ "\n"
+#~ "Cordialement,\n"
+#~ "Njari Immigration"
+
+#, python-format
+#~ msgid ""
+#~ "Name: %(name)s\n"
+#~ "Email: %(email)s\n"
+#~ "Phone: %(phone)s\n"
+#~ "Type: %(inquiry_type)s\n"
+#~ "\n"
+#~ "Message:\n"
+#~ "%(message)s"
+#~ msgstr ""
+#~ "Nom : %(name)s\n"
+#~ "E-mail : %(email)s\n"
+#~ "Telephone : %(phone)s\n"
+#~ "Type : %(inquiry_type)s\n"
+#~ "\n"
+#~ "Message :\n"
+#~ "%(message)s"
+
+#~ msgid "X (Twitter)"
+#~ msgstr "Twitter"
+
+#~ msgid "LinkedIn"
+#~ msgstr "LinkedIn"
+
+#~ msgid "Instagram"
+#~ msgstr "Instagram"
+
+#~ msgid "Prepare your immigration documents"
+#~ msgstr "Preparez vos documents"
+
+#~ msgid "Read Client Stories"
+#~ msgstr "Lire des témoignages clients"
+
+#~ msgid "See how other clients navigated their immigration journey."
+#~ msgstr ""
+#~ "Découvrez comment d'autres clients ont avancé dans leur parcours "
+#~ "d'immigration."
+
+#~ msgid "View Stories"
+#~ msgstr "Voir les témoignages"
+
+#~ msgid "Plan your consultation appointment"
+#~ msgstr "Planifiez votre rendez-vous de consultation"
+
+#~ msgid "Reserve a slot and discuss your case in detail."
+#~ msgstr "Reservez un creneau et discutez de votre dossier en detail."
+
+#~ msgid "Book Now"
+#~ msgstr "Reserver maintenant"
+
+#~ msgid "Learn about our immigration advisors"
+#~ msgstr "Prêt à commencer votre parcours d'immigration ?"
+
+#~ msgid "Meet Advisors"
+#~ msgstr "Rencontrer les conseillers"
+
+#~ msgid "See the professionals who will support your process."
+#~ msgstr ""
+#~ "Obtenez un accompagnement professionnel tout au long de votre parcours"
+
+#~ msgid "View Team"
+#~ msgstr "Équipe"
+
+#~ msgid "Ask a Quick Question"
+#~ msgstr "Poser une question"
+
+#~ msgid ""
+#~ "Sponsorship and family reunification, study permits, visitor visas, "
+#~ "asylum claims, permanent residence, and Canadian citizenship applications."
+#~ msgstr ""
+#~ "Parrainage et reunification familiale, permis d'etudes, visas de "
+#~ "visiteur, demandes d'asile, residence permanente et demandes de "
+#~ "citoyennete canadienne."
+
+#~ msgid "Get What You Need Fast"
+#~ msgstr "Accédez rapidement à ce dont vous avez besoin"
+
+#~ msgid "Jump directly to the next step in under one minute."
+#~ msgstr "Passez directement à l'étape suivante en moins d'une minute."
+
+#~ msgid "Book immigration consultation"
+#~ msgstr "Réserver Votre Consultation"
+
+#~ msgid "Pick a date and secure a paid consultation with an expert."
+#~ msgstr ""
+#~ "Choisissez une date et réservez une consultation payante avec un expert."
+
+#~ msgid "Explore immigration services and options"
+#~ msgstr "Explorer les services et options d'immigration"
+
+#~ msgid "Review the support options that match your immigration goal."
+#~ msgstr ""
+#~ "Consultez les options d'accompagnement adaptées à votre objectif "
+#~ "d'immigration."
+
+#~ msgid "Contact immigration support team"
+#~ msgstr "Contacter l'equipe d'accompagnement en immigration"
+
+#~ msgid "Send your inquiry and get a response from our team."
+#~ msgstr "Envoyez votre demande et recevez une réponse de notre équipe."
+
+#~ msgid "Contact Team"
+#~ msgstr "Contact"
+
+#~ msgid "Frequently Asked Questions"
+#~ msgstr "Questions frequentes"
+
+#~ msgid "No FAQs available yet."
+#~ msgstr "Aucune FAQ disponible pour le moment."
+
+#~ msgid "Still Need Help? Contact Us"
+#~ msgstr "Encore besoin d'aide ? Contactez-nous"
+
+#~ msgid "Our Process"
+#~ msgstr "Notre methode d accompagnement"
+
+#~ msgid "Initial Consultation"
+#~ msgstr "Consultation initiale"
+
+#~ msgid ""
+#~ "We start with a thorough assessment of your immigration goals, "
+#~ "background, and eligibility. This helps us understand your unique "
+#~ "situation and recommend the best pathway forward."
+#~ msgstr ""
+#~ "Nous commencons par une evaluation approfondie de vos objectifs "
+#~ "d'immigration, de votre parcours et de votre admissibilite. Cela nous "
+#~ "aide a comprendre votre situation unique et a recommander la meilleure "
+#~ "voie."
+
+#~ msgid "Profile Development"
+#~ msgstr "Construction de votre profil"
+
+#~ msgid ""
+#~ "We work with you to develop a comprehensive immigration profile. This "
+#~ "includes reviewing your qualifications, education, work experience, and "
+#~ "other relevant information."
+#~ msgstr ""
+#~ "Nous travaillons avec vous pour developper un profil d'immigration "
+#~ "complet. Cela inclut l'examen de vos qualifications, de votre formation, "
+#~ "de votre experience professionnelle et d'autres informations pertinentes."
+
+#~ msgid ""
+#~ "We carefully review and proofread all your documents, ensuring they meet "
+#~ "Canadian standards and immigration requirements. We provide guidance on "
+#~ "any missing or required documents."
+#~ msgstr ""
+#~ "Nous examinons et relisons soigneusement tous vos documents afin de nous "
+#~ "assurer qu'ils respectent les normes canadiennes et les exigences "
+#~ "d'immigration. Nous vous conseillons sur les documents manquants ou "
+#~ "requis."
+
+#~ msgid ""
+#~ "We develop a customized action plan, highlighting critical timelines and "
+#~ "strategic steps for your specific pathway. You'll know exactly what to "
+#~ "expect and when."
+#~ msgstr ""
+#~ "Nous elaborons un plan d'action personnalise, avec les delais importants "
+#~ "et les etapes strategiques propres a votre parcours. Vous saurez "
+#~ "exactement a quoi vous attendre et quand."
+
+#~ msgid ""
+#~ "Once approved, we provide post-arrival support including orientation, "
+#~ "housing assistance, and guidance on adapting to life in Canada."
+#~ msgstr ""
+#~ "Une fois votre demande approuvee, nous offrons un soutien apres "
+#~ "l'arrivee, notamment l'orientation, l'aide au logement et des conseils "
+#~ "pour vous adapter a la vie au Canada."
+
+#~ msgid "Immigration consulting specialists"
+#~ msgstr "Specialistes du conseil en immigration"
+
+#~ msgid "Immigration process and planning support"
+#~ msgstr "Soutien au processus et a la planification d'immigration"
+
+#~ msgid "Client communication and support channels"
+#~ msgstr "Communication client et canaux de soutien"
+
+#~ msgid "Confidentiality"
+#~ msgstr "Confidentialité"
+
+#~ msgid ""
+#~ "Your personal information is kept secure and confidential at all times."
+#~ msgstr ""
+#~ "Vos informations personnelles restent protégées et traitées en toute "
+#~ "confidentialité en tout temps."
+
+#~ msgid "Quick Turnaround"
+#~ msgstr "Traitement rapide"
+
+#~ msgid ""
+#~ "We work efficiently to get your application processed as quickly as "
+#~ "possible."
+#~ msgstr ""
+#~ "Nous travaillons efficacement pour faire traiter votre demande le plus "
+#~ "rapidement possible."
+
+#~ msgid "Clear Communication"
+#~ msgstr "Communication claire"
+
+#~ msgid "We keep you informed every step of the way with regular updates."
+#~ msgstr ""
+#~ "Nous vous tenons informé à chaque étape avec des mises à jour régulières."
+
+#~ msgid "Making Your Canadian Immigration Process Easier and Efficient"
+#~ msgstr ""
+#~ "Rendre votre processus d'immigration canadienne plus simple et plus "
+#~ "efficace"
+
+#~ msgid ""
+#~ "At NJARI IMMIGRATION INC., we simplify your immigration process with "
+#~ "expert guidance, strategy, and personalized support."
+#~ msgstr ""
+#~ "Chez NJARI IMMIGRATION INC., nous simplifions votre processus "
+#~ "d'immigration grace a des conseils d'experts, une strategie claire et un "
+#~ "accompagnement personnalise."
+
+#~ msgid "Company"
+#~ msgstr "Entreprise"
+
+#~ msgid ""
+#~ "Immigration and citizenship consulting, case preparation, profile "
+#~ "building, documentary correctness checks, and consultation."
+#~ msgstr ""
+#~ "Conseil en immigration et citoyennete, preparation de dossiers, "
+#~ "construction de profil, verification documentaire et consultation."
+
+#~ msgid ""
+#~ "Schedule a paid 1-on-1 consultation with our immigration experts - "
+#~ "payment required to confirm"
+#~ msgstr ""
+#~ "Programmez une consultation 1 à 1 payante avec nos experts en immigration "
+#~ "— le paiement est requis pour confirmer"
+
+#~ msgid "Preferred Date & Time"
+#~ msgstr "Date et Heure Préférées"
+
+#~ msgid ""
+#~ "Please select a date at least 1 hour in the future, between 9 AM and 5 PM"
+#~ msgstr ""
+#~ "Veuillez sélectionner une date au moins 1 heure dans le futur, entre 9 h "
+#~ "et 17 h"
+
+#~ msgid "Confirm Appointment"
+#~ msgstr "Confirmer la Consultation"
+
+#~ msgid "Overview of your options and initial assessment"
+#~ msgstr "Vue d ensemble de vos options et evaluation initiale"
+
+#~ msgid "Individual assessment of your immigration profile"
+#~ msgstr "Evaluation individuelle de votre profil d immigration"
+
+#~ msgid "Review and guidance on required documents"
+#~ msgstr "Revue et conseils sur les documents requis"
+
+#~ msgid "Post-arrival orientation and settlement support"
+#~ msgstr "Orientation apres arrivee et soutien a l installation"
+
+#~ msgid "Complete your appointment details"
+#~ msgstr "Détails de la Consultation"
+
+#~ msgid "Receive confirmation via email"
+#~ msgstr "Recevez la confirmation par e-mail"
+
+#~ msgid "Meet with our expert consultant"
+#~ msgstr "Rencontrez notre consultant expert"
+
+#~ msgid "Receive personalized guidance"
+#~ msgstr "Recevez des conseils personnalises"
+
+#~ msgid "Your appointment has been submitted!"
+#~ msgstr "Votre rendez-vous a ete soumis !"
+
+#~ msgid "Confirmation Number"
+#~ msgstr "Numero de confirmation"
+
+#~ msgid "Gather any relevant documents related to your immigration goals."
+#~ msgstr ""
+#~ "Rassemblez tous les documents pertinents lies a vos objectifs d "
+#~ "immigration."
+
+#~ msgid "On the Day"
+#~ msgstr "Le jour J"
+
+#~ msgid "Personalized Guidance"
+#~ msgstr "Conseils personnalises"
+
+#~ msgid ""
+#~ "Receive tailored recommendations and next steps for your immigration "
+#~ "journey."
+#~ msgstr "Assistance complète à chaque étape de votre parcours d'immigration"
+
+#~ msgid "Required Documents"
+#~ msgstr "Documents requis"
+
+#~ msgid "Check what documents you'll need for your specific pathway."
+#~ msgstr "Verifiez les documents necessaires pour votre parcours specifique."
+
+#~ msgid "View Documents"
+#~ msgstr "Voir les documents"
+
+#~ msgid "Common Questions"
+#~ msgstr "Questions frequentes"
+
+#~ msgid "Browse our FAQs for answers to common immigration questions."
+#~ msgstr ""
+#~ "Consultez nos FAQ pour les questions d immigration les plus courantes."
+
+#~ msgid "Resources"
+#~ msgstr "Ressources"
+
+#~ msgid "Live Chat"
+#~ msgstr "Chat en direct"
+
+#~ msgid "Chat support coming soon"
+#~ msgstr "Support chat bientot disponible"
+
+#~ msgid "Find Us"
+#~ msgstr "Nous trouver"
+
+#~ msgid "Map integration coming soon"
+#~ msgstr "Integration de carte bientot disponible"
+
+#~ msgid "Connect With Us"
+#~ msgstr "Connectez-vous avec nous"
+
+#~ msgid "FAQs - Njari Immigration"
+#~ msgstr "FAQ - Njari Immigration"
+
+#~ msgid "Find answers to common questions about immigration to Canada"
+#~ msgstr ""
+#~ "Trouvez des reponses aux questions courantes sur l immigration au Canada"
+
+#~ msgid "Categories"
+#~ msgstr "Categories"
+
+#~ msgid "Immigration Pathways"
+#~ msgstr "Parcours d immigration"
+
+#~ msgid "Showing FAQs for:"
+#~ msgstr "FAQ affichees pour :"
+
+#~ msgid "No FAQs found in this category."
+#~ msgstr "Aucune FAQ trouvee dans cette categorie."
+
+#~ msgid "Couldn't Find Your Answer?"
+#~ msgstr "Vous n avez pas trouve votre reponse ?"
+
+#~ msgid "Related Resources"
+#~ msgstr "Ressources associees"
+
+#~ msgid ""
+#~ "Learn about the comprehensive services we offer for your immigration "
+#~ "journey."
+#~ msgstr "Assistance complète à chaque étape de votre parcours d'immigration"
+
+#~ msgid "Explore"
+#~ msgstr "Explorer"
+
+#~ msgid "View"
+#~ msgstr "Voir"
+
+#~ msgid "Get Updated on Immigration News"
+#~ msgstr "Restez informe des actualites sur l immigration"
+
+#~ msgid ""
+#~ "Subscribe to our newsletter for the latest immigration updates and tips"
+#~ msgstr ""
+#~ "Abonnez-vous a notre newsletter pour recevoir les dernieres actualites et "
+#~ "conseils d immigration"
+
+#~ msgid "Enter your email"
+#~ msgstr "Entrez votre e-mail"
+
+#~ msgid "Subscribe"
+#~ msgstr "S abonner"
+
+#~ msgid "Your Journey to Canada Starts Here"
+#~ msgstr "Votre Voyage au Canada Commence Ici"
+
+#~ msgid ""
+#~ "Professional Immigration Consultancy for Work, Study, and Family "
+#~ "Immigration"
+#~ msgstr ""
+#~ "Conseil en Immigration Professionnelle pour l'Immigration pour le "
+#~ "Travail, les Études et la Famille"
+
+#~ msgid "Comprehensive assistance at every step of your immigration journey"
+#~ msgstr "Assistance complète à chaque étape de votre parcours d'immigration"
+
+#~ msgid ""
+#~ "Schedule a paid consultation with our immigration experts - payment "
+#~ "required to confirm"
+#~ msgstr ""
+#~ "Programmez une consultation 1 à 1 payante avec nos experts en immigration "
+#~ "— le paiement est requis pour confirmer"
+
+#~ msgid "Email@example.com"
+#~ msgstr "Email@exemple.com"
+
+#~ msgid "+1 (XXX) XXX-XXXX"
+#~ msgstr "+1 (XXX) XXX-XXXX"
+
+#~ msgid "Select Type"
+#~ msgstr "Selectionner un type"
+
+#~ msgid "Complete Booking"
+#~ msgstr "Finaliser la reservation"
+
+#~ msgid "Years of expertise in Canadian immigration"
+#~ msgstr "Des annees d expertise en immigration canadienne"
+
+#~ msgid "Secure & Confidential"
+#~ msgstr "Securise et confidentiel"
+
+#~ msgid "Your information is protected"
+#~ msgstr "Vos informations sont protegees"
+
+#~ msgid "Fast Processing"
+#~ msgstr "Traitement rapide"
+
+#~ msgid "Efficient and timely support"
+#~ msgstr "Support efficace et rapide"
+
+#~ msgid "Dedicated Support"
+#~ msgstr "Support dedie"
+
+#~ msgid "Available to assist you 24/7"
+#~ msgstr "Disponible pour vous aider 24h/24 7j/7"
+
+#~ msgid ""
+#~ "Check the documents you'll need for your specific immigration pathway"
+#~ msgstr ""
+#~ "Verifiez les documents necessaires pour votre parcours d immigration "
+#~ "specifique"
+
+#~ msgid "Filter by Pathway"
+#~ msgstr "Filtrer par parcours"
+
+#~ msgid "All Documents"
+#~ msgstr "Tous les documents"
+
+#~ msgid "Documents for:"
+#~ msgstr "Documents pour :"
+
+#~ msgid "Required Documents (Mandatory)"
+#~ msgstr "Documents requis (obligatoires)"
+
+#~ msgid "Optional Documents"
+#~ msgstr "Documents optionnels"
+
+#~ msgid "No specific documents found for this selection."
+#~ msgstr "Aucun document specifique trouve pour cette selection."
+
+#~ msgid "Document Preparation Checklist"
+#~ msgstr "Liste de preparation des documents"
+
+#~ msgid "Reviewed all required documents"
+#~ msgstr "Passe en revue tous les documents requis"
+
+#~ msgid "for your immigration pathway"
+#~ msgstr "pour votre parcours d immigration"
+
+#~ msgid "Obtained all mandatory documents"
+#~ msgstr "Obtenu tous les documents obligatoires"
+
+#~ msgid "and arranged optional ones"
+#~ msgstr "et prepare les documents optionnels"
+
+#~ msgid "Verified document authenticity"
+#~ msgstr "Verifie l authenticite des documents"
+
+#~ msgid "and obtained certified copies where needed"
+#~ msgstr "et obtenu des copies certifiees si necessaire"
+
+#~ msgid "Translated documents"
+#~ msgstr "Documents traduits"
+
+#~ msgid "(if not in English or French) with certified translations"
+#~ msgstr "(si non en anglais ou francais) avec traductions certifiees"
+
+#~ msgid "Organized documents"
+#~ msgstr "Documents organises"
+
+#~ msgid "in the order specified by immigration requirements"
+#~ msgstr "dans l ordre exige par l immigration"
+
+#~ msgid "Made digital copies"
+#~ msgstr "Copies numeriques effectuees"
+
+#~ msgid "for backup and submission purposes"
+#~ msgstr "pour sauvegarde et soumission"
+
+#~ msgid "Had documents reviewed"
+#~ msgstr "Documents verifies"
+
+#~ msgid "by our immigration consultants for completeness"
+#~ msgstr "par nos consultants en immigration pour verifier la completude"
+
+#~ msgid "Ready to submit application"
+#~ msgstr "Pret a soumettre la demande"
+
+#~ msgid "Document Submission Tips"
+#~ msgstr "Conseils de soumission des documents"
+
+#~ msgid "File Format"
+#~ msgstr "Format de fichier"
+
+#~ msgid "Translation"
+#~ msgstr "Traduction"
+
+#~ msgid "Certification"
+#~ msgstr "Certification"
+
+#~ msgid "Validity"
+#~ msgstr "Validite"
+
+#~ msgid "Organization"
+#~ msgstr "Organisation"
+
+#~ msgid "Need Help with Your Documents?"
+#~ msgstr "Besoin d aide pour vos documents ?"
+
+#~ msgid "Book a Document Review"
+#~ msgstr "Reserver une revision de documents"
+
+#~ msgid "Your City, Canada"
+#~ msgstr "Votre ville, Canada"
+
+#~ msgid "Quick Help"
+#~ msgstr "Aide rapide"
+
+#~ msgid "Check out our FAQs for quick answers to common questions."
+#~ msgstr "Consultez nos FAQ pour des reponses rapides."

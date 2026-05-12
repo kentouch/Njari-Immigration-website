@@ -1,0 +1,21 @@
+{% extends "njari/emails/base.html" %}
+{% load i18n %}
+{% block body %}
+<p style="margin-top:0;">{% trans "Hello" %} {{ appointment.client_name }},</p>
+<p>{% trans "Your payment has been verified and your consultation with Njari Immigration is confirmed." %}</p>
+<p>{% trans "Please keep this message for your records. Our team will send any meeting link or preparation instructions before the appointment." %}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:20px 0;">
+  {% for label, value in rows %}
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:40%;">{{ label }}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ value }}</strong></td>
+  </tr>
+  {% endfor %}
+</table>
+<p>{% trans "Our team will contact you with any meeting link, preparation notes, or documents needed before the consultation." %}</p>
+<div style="background:#f8f9fa;border-left:4px solid #A62838;padding:14px 16px;margin:18px 0;line-height:1.6;">
+  <strong>{% trans "Before the consultation" %}:</strong>
+  {% trans "Prepare any immigration documents, refusal letters, application drafts, or questions you would like reviewed." %}
+</div>
+<p style="margin-bottom:0;">{% trans "Thank you for choosing Njari Immigration." %}</p>
+{% endblock %}

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+env/
+venv/
+
+# Django/local runtime
+.env
+db.sqlite3
+staticfiles/
+media/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Project source documents that are not needed at runtime
+*.docx

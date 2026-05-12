@@ -1,0 +1,159 @@
+{% extends 'njari/base.html' %}
+{% load math_extras i18n %}
+{% block title %}{% trans "About Us" %} - Njari Immigration{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container">
+        <h1 class="mb-3"><i class="bi bi-info-circle"></i> {% trans "About Njari Immigration" %}</h1>
+        <p class="lead">{% trans "Experts in helping you achieve your Canadian dream" %}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="card shadow-light border-0 mb-5">
+                    <div class="card-body p-4">
+                        <h2 class="mb-3 text-primary-red">{% trans "Cabinet Identity" %}</h2>
+                        <p class="mb-2"><strong>NJARI IMMIGRATION Inc.</strong> {% trans "is an immigration and Canadian citizenship consultancy firm." %}</p>
+                        <p class="mb-2">{% trans "Canada registration (Corporations Canada):" %} <strong>1554587-1</strong>.</p>
+                        <p class="mb-2">{% trans "Burundi registration (ADB, Tax ID):" %} <strong>4002493197</strong>.</p>
+                        <p class="mb-0">{% trans "Cabinet leadership:" %} <strong>Jean Njari</strong>, {% trans "Regulated Canadian Immigration Consultant (RCIC-CISR), member of the College of Immigration and Citizenship Consultants, No." %} <strong>R731293</strong>.</p>
+                    </div>
+                </div>
+
+                <h2 class="mb-4 text-primary-red">{% trans "Our Mission" %}</h2>
+                <p class="lead mb-4">
+                    {% blocktrans %}At Njari Immigration, we believe that everyone deserves access to professional, reliable immigration guidance. Our mission is to make the Canadian immigration process transparent, understandable, and achievable for qualified individuals and families around the world.{% endblocktrans %}
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="mb-4 text-primary-red">{% trans "Who We Are" %}</h2>
+                <p class="mb-4">
+                    {% blocktrans %}Njari Immigration is a team of experienced immigration consultants dedicated to helping you navigate one of life's most important decisions. With years of experience in Canadian immigration law and procedures, we provide personalized guidance tailored to your unique circumstances.{% endblocktrans %}
+                </p>
+                <p class="mb-4">
+                    {% blocktrans %}Our consultants stay up-to-date with the latest immigration regulations, processing times, and policy changes to ensure you receive accurate, current information.{% endblocktrans %}
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="mb-4 text-primary-red">{% trans "Our Values" %}</h2>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-light border-0 h-100">
+                            <div class="card-body p-4 text-center">
+                                <i class="bi bi-award" style="font-size: 2rem; color: var(--primary-red);"></i>
+                                <h5 class="card-title mt-3">{% trans "Excellence" %}</h5>
+                                <p class="card-text text-muted">
+                                    {% trans "We strive for excellence in every consultation and service we provide." %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-light border-0 h-100">
+                            <div class="card-body p-4 text-center">
+                                <i class="bi bi-heart" style="font-size: 2rem; color: var(--primary-red);"></i>
+                                <h5 class="card-title mt-3">{% trans "Integrity" %}</h5>
+                                <p class="card-text text-muted">
+                                    {% trans "We conduct our business with honesty and transparent communication." %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-light border-0 h-100">
+                            <div class="card-body p-4 text-center">
+                                <i class="bi bi-people" style="font-size: 2rem; color: var(--primary-red);"></i>
+                                <h5 class="card-title mt-3">{% trans "People-First" %}</h5>
+                                <p class="card-text text-muted">
+                                    {% trans "Your success and satisfaction are at the heart of everything we do." %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-light border-0 h-100">
+                            <div class="card-body p-4 text-center">
+                                <i class="bi bi-lightbulb" style="font-size: 2rem; color: var(--primary-red);"></i>
+                                <h5 class="card-title mt-3">{% trans "Innovation" %}</h5>
+                                <p class="card-text text-muted">
+                                    {% trans "We use the latest tools and methods to serve you better." %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <h2 class="mb-4 text-primary-red">{% trans "Why Choose Us?" %}</h2>
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <i class="bi bi-check text-success" style="font-size: 1.5rem;"></i>
+                        <strong class="ms-2">{% trans "Expert Knowledge" %}</strong>
+                        <p class="text-muted ms-4">{% trans "Years of experience with Canadian immigration procedures and requirements" %}</p>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check text-success" style="font-size: 1.5rem;"></i>
+                        <strong class="ms-2">{% trans "Personalized Service" %}</strong>
+                        <p class="text-muted ms-4">{% trans "Customized solutions for your specific immigration goals" %}</p>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check text-success" style="font-size: 1.5rem;"></i>
+                        <strong class="ms-2">{% trans "Transparent Communication" %}</strong>
+                        <p class="text-muted ms-4">{% trans "Clear, honest guidance every step of the way" %}</p>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check text-success" style="font-size: 1.5rem;"></i>
+                        <strong class="ms-2">{% trans "Proven Track Record" %}</strong>
+                        <p class="text-muted ms-4">{% trans "High success rate with satisfied clients worldwide" %}</p>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check text-success" style="font-size: 1.5rem;"></i>
+                        <strong class="ms-2">{% trans "Ongoing Support" %}</strong>
+                        <p class="text-muted ms-4">{% trans "We're here for you from application to settlement" %}</p>
+                    </li>
+                </ul>
+
+                <hr class="my-5">
+
+                <h2 class="mb-4 text-primary-red">{% trans "Our Team" %}</h2>
+                <p class="mb-4">
+                    {% blocktrans %}Our team consists of certified immigration consultants with extensive knowledge of Canadian federal and provincial immigration programs. We are committed to staying current with the ever-changing immigration landscape to provide you with the most up-to-date guidance.{% endblocktrans %}
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="mb-4 text-primary-red">{% trans "Get in Touch" %}</h2>
+                <p class="mb-3">
+                    {% trans "Ready to start your immigration journey? Contact us today to schedule a free consultation." %}
+                </p>
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="{% url 'njari:appointment_booking' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-calendar3"></i> {% trans "Book Consultation" %}
+                    </a>
+                    <a href="{% url 'njari:contact_inquiry' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-chat-left-dots"></i> {% trans "Send Message" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4">{% trans "Your Journey Starts Here" %}</h2>
+        <p class="lead mb-4">{% trans "Let us help you achieve your Canadian immigration goals" %}</p>
+        <a href="{% url 'njari:appointment_booking' %}" class="btn btn-light btn-lg">
+            <i class="bi bi-calendar3"></i> {% trans "Schedule Your Free Consultation" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "njari/emails/base.html" %}
+{% load i18n %}
+{% block body %}
+<p style="margin-top:0;">{% trans "A consultation payment has been verified." %}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:20px 0;">
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:40%;">{% trans "Client" %}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ appointment.client_name }}</strong></td>
+  </tr>
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:40%;">{% trans "Email" %}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ appointment.client_email }}</strong></td>
+  </tr>
+  {% for label, value in rows %}
+  <tr>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;color:#6c757d;width:40%;">{{ label }}</td>
+    <td style="padding:10px;border-bottom:1px solid #edf0f2;"><strong>{{ value }}</strong></td>
+  </tr>
+  {% endfor %}
+</table>
+<div style="background:#f8f9fa;border-left:4px solid #A62838;padding:14px 16px;margin:18px 0;line-height:1.6;">
+  {% trans "Please prepare the confirmed consultation and send any meeting instructions needed." %}
+</div>
+<p style="margin-bottom:0;">{% trans "Confirm that the meeting link, preparation notes, and internal appointment status are up to date." %}</p>
+{% endblock %}

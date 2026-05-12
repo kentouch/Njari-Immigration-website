@@ -1,0 +1,11 @@
+{% load i18n %}
+{{ title }}
+
+{% trans "Hello," %}
+
+{% trans "This is a test message from the Njari Immigration website email system." %}
+
+{% trans "Recipient" %}: {{ recipient }}
+{% trans "Backend" %}: {{ backend }}
+
+{% trans "If you received this message, outgoing email is active." %}
