@@ -1,7 +1,7 @@
 {% extends 'njari/base.html' %}
 {% load i18n %}
 
-{% block title %}{% trans "Secure Payment" %} - Njari Immigration{% endblock %}
+{% block title %}{% trans "Manual Payment" %} - Njari Immigration{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -10,7 +10,7 @@
         top: 96px;
     }
 
-    .checkout-total {
+    .invoice-total {
         background: #fff7f8;
         border: 1px solid #f1d4da;
         border-radius: 8px;
@@ -28,8 +28,8 @@
 {% block content %}
 <section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
     <div class="container">
-        <h1 class="mb-3"><i class="bi bi-credit-card"></i> {% trans "Complete Your Consultation Payment" %}</h1>
-        <p class="lead">{% trans "Review your appointment details, then continue to secure payment to confirm your booking." %}</p>
+        <h1 class="mb-3"><i class="bi bi-receipt"></i> {% trans "Manual Payment Instructions" %}</h1>
+        <p class="lead">{% trans "Review your appointment details. We will email a proforma invoice and manual payment instructions for secure traceability." %}</p>
     </div>
 </section>
 
@@ -65,7 +65,7 @@
 
                 <div class="card shadow-light border-0">
                     <div class="card-header bg-primary-red text-white py-3">
-                        <h5 class="mb-0"><i class="bi bi-shield-check"></i> {% trans "Payment Details" %}</h5>
+                        <h5 class="mb-0"><i class="bi bi-shield-check"></i> {% trans "Invoice Details" %}</h5>
                     </div>
                     <div class="card-body p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between gap-3 border-bottom pb-3 mb-3">
@@ -90,13 +90,7 @@
 
                         <div class="alert alert-info mt-4 mb-0">
                             <i class="bi bi-info-circle"></i>
-                            {% if flutterwave_enabled %}
-                                {% trans "Use the secure payment button on this page to continue to Flutterwave." %}
-                            {% elif flutterwave_config_message %}
-                                {{ flutterwave_config_message }}
-                            {% else %}
-                                {% trans "Online payment is currently disabled. Our team can assist using your payment reference." %}
-                            {% endif %}
+                            {% trans "A proforma invoice and manual payment instructions will be sent to your email. Our team confirms the appointment after payment is verified." %}
                         </div>
                     </div>
                 </div>
@@ -106,39 +100,26 @@
                 <div class="payment-action-panel">
                 <div class="card shadow-light border-0 mb-4">
                     <div class="card-header bg-primary-red text-white py-3">
-                        <h5 class="mb-0"><i class="bi bi-lock"></i> {% trans "Payment Action" %}</h5>
+                        <h5 class="mb-0"><i class="bi bi-envelope-check"></i> {% trans "Email Invoice" %}</h5>
                     </div>
                     <div class="card-body p-4">
-                        <div class="checkout-total mb-3">
+                        <div class="invoice-total mb-3">
                             <small class="text-muted d-block">{% trans "Total due today" %}</small>
                             <strong class="h3 text-primary-red">{{ payment.amount }} {{ payment.currency }}</strong>
                         </div>
                         <form method="post">
                             {% csrf_token %}
-                            {% if flutterwave_enabled %}
                             <button type="submit" class="btn btn-primary btn-lg w-100">
-                                <i class="bi bi-lock"></i> {% trans "Pay Now" %}
+                                <i class="bi bi-envelope"></i> {% trans "Send Invoice Instructions" %}
                             </button>
-                            <small class="text-muted d-block text-center mt-2">{% trans "You will be redirected to Flutterwave to complete payment securely." %}</small>
-                            {% else %}
-                            <button type="submit" class="btn btn-outline-primary btn-lg w-100">
-                                <i class="bi bi-envelope"></i> {% trans "Request Payment Support" %}
-                            </button>
-                            <small class="text-muted d-block text-center mt-2">
-                                {% if flutterwave_config_message %}
-                                    {{ flutterwave_config_message }}
-                                {% else %}
-                                    {% trans "Online payment is currently disabled. Our team can assist using your payment reference." %}
-                                {% endif %}
-                            </small>
-                            {% endif %}
+                            <small class="text-muted d-block text-center mt-2">{% trans "No online payment is collected on this page." %}</small>
                         </form>
                     </div>
                 </div>
 
                 <div class="card shadow-light border-0 mb-4">
                     <div class="card-body p-4">
-                        <h5 class="text-primary-red mb-3">{% trans "Checkout Steps" %}</h5>
+                        <h5 class="text-primary-red mb-3">{% trans "Invoice Steps" %}</h5>
                         <div class="d-flex gap-3 mb-3">
                             <span class="badge bg-success rounded-circle d-inline-flex align-items-center justify-content-center" style="width:32px;height:32px;">1</span>
                             <div>
@@ -149,8 +130,8 @@
                         <div class="d-flex gap-3 mb-3">
                             <span class="badge badge-primary-red rounded-circle d-inline-flex align-items-center justify-content-center" style="width:32px;height:32px;">2</span>
                             <div>
-                                <strong>{% trans "Secure payment" %}</strong>
-                                <small class="text-muted d-block">{% trans "Complete payment to confirm the booking." %}</small>
+                                <strong>{% trans "Manual payment" %}</strong>
+                                <small class="text-muted d-block">{% trans "Use the emailed invoice instructions and reference." %}</small>
                             </div>
                         </div>
                         <div class="d-flex gap-3">

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Njari Immigration is a Django 4.2 website for a Canadian immigration consultancy. It supports public service pages, bilingual content, contact inquiries, team/testimonial management, appointment booking, branded email notifications, and optional Flutterwave checkout.
+Njari Immigration is a Django 4.2 website for a Canadian immigration consultancy. It supports public service pages, bilingual content, contact inquiries, team/testimonial management, appointment booking, manual payment tracking, and branded email notifications.
 
 The codebase is prepared for both development and production:
 
@@ -16,7 +16,7 @@ The codebase is prepared for both development and production:
 - Content management: services, FAQs, testimonies, team members, appointments, inquiries, and availability are managed through Django admin.
 - Bilingual content: French is the default language, English is available through the language switcher, and database-backed content uses manual French fields.
 - Appointment booking: users choose generated one-hour slots based on active availability and existing pending/confirmed appointments.
-- Payment workflow: appointments start as `pending_payment`; Flutterwave can create secure checkout links when enabled and correctly configured.
+- Payment workflow: appointments start as `pending_payment`; clients receive invoice/proforma details and manual payment instructions by email for traceability.
 - Email workflow: appointment and contact flows send branded HTML emails with text fallbacks to clients and admin recipients.
 
 ## Configuration
@@ -40,11 +40,11 @@ EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
 EMAIL_USE_TLS=True
 EMAIL_USE_SSL=False
-EMAIL_HOST_USER=yourgmail@gmail.com
-EMAIL_HOST_PASSWORD=your_gmail_app_password
+EMAIL_HOST_USER=info@njari-immigration.ca
+EMAIL_HOST_PASSWORD=your_smtp_password
 DEFAULT_FROM_EMAIL=info@njari-immigration.ca
 REPLY_TO_EMAIL=info@njari-immigration.ca
-NOTIFICATION_EMAIL_RECIPIENTS=owner@example.com,admin@example.com
+NOTIFICATION_EMAIL_RECIPIENTS=info@njari-immigration.ca
 ```
 
 Payment values:
@@ -52,11 +52,8 @@ Payment values:
 ```env
 CONSULTATION_FEE_AMOUNT=215.00
 CONSULTATION_FEE_CURRENCY=CAD
-PAYMENT_EMAIL=payments@example.com
-FLUTTERWAVE_ENABLED=False
-FLUTTERWAVE_PUBLIC_KEY=
-FLUTTERWAVE_SECRET_KEY=
-FLUTTERWAVE_API_BASE_URL=https://api.flutterwave.com/v3
+PAYMENT_EMAIL=info@njari-immigration.ca
+PAYMENT_NOTE=Manual payment instructions and a proforma invoice are sent by email for secure traceability.
 ```
 
 When `DEBUG=False`, Django security settings enable HTTPS redirect, secure cookies, HSTS, and proxy SSL handling.
@@ -68,11 +65,11 @@ When `DEBUG=False`, Django security settings enable HTTPS redirect, secure cooki
 3. The backend validates that the selected slot is at least one hour in the future, fits an active availability window, and does not overlap pending or confirmed appointments.
 4. A valid booking is saved as `pending_payment` with a unique reference such as `NJARI-20260510-00012`.
 5. The client and admin receive booking emails.
-6. The client reviews the payment page.
-7. If Flutterwave is enabled and keys are valid, the app creates a new checkout session.
-8. Flutterwave redirects back to the callback URL and the app verifies transaction ID, reference, currency, amount, and success status.
-9. Verified payments mark the appointment `paid=True` and `status=confirmed`, then send confirmation emails.
-10. Failed or unverified payments remain pending for staff review in Django admin.
+6. The client reviews the manual payment page.
+7. The app emails invoice/proforma details with the payment reference and manual payment instructions.
+8. Staff verifies manual payment using the reference, then marks the appointment confirmed and paid in Django admin.
+9. Confirmed payments mark the appointment `paid=True` and `status=confirmed`, then send confirmation emails.
+10. Unverified payments remain pending for staff review and follow-up.
 
 ## Email Process
 
@@ -119,7 +116,7 @@ python manage.py compilemessages -l fr
 
 Use Django admin at `/admin/` for operational management.
 
-- Appointments: filter by status, paid state, provider, type, and date.
+- Appointments: filter by status, paid state, type, and date.
 - Appointments can be bulk marked confirmed and paid when payment is verified manually.
 - Inquiries: track new, read, responded, and archived states.
 - Availability: maintain active consultation windows.
@@ -181,7 +178,7 @@ Suggested branch policy:
 - Production database configured and migrated
 - `python manage.py collectstatic`
 - SMTP credentials verified
-- Flutterwave live keys configured only after test checkout succeeds
+- Manual payment instructions and monitored inbox configured for `info@njari-immigration.ca`
 - Domain email authentication configured
 - Admin password changed and staff accounts reviewed
 - Backups enabled for database and media uploads
@@ -200,7 +197,7 @@ python manage.py collectstatic
 
 ### 2026-05-10
 
-- Removed hard-coded email and Flutterwave credentials from settings.
+- Removed hard-coded email and online payment credentials from settings.
 - Added environment-driven production settings.
 - Added `.gitignore` and `requirements.txt`.
 - Removed unused custom admin views and the frontend activity logging table.

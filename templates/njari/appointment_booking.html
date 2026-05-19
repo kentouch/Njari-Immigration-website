@@ -81,7 +81,7 @@
 <section class="py-5" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--secondary-red) 100%); color: white;">
     <div class="container">
         <h1 class="mb-3"><i class="bi bi-calendar3"></i> {% trans "Book Your Consultation" %}</h1>
-        <p class="lead">{% trans "Select an available consultation slot. Payment is required before the appointment is confirmed." %}</p>
+        <p class="lead">{% trans "Select an available consultation slot. Manual payment instructions are sent by email before the appointment is confirmed." %}</p>
     </div>
 </section>
 
@@ -218,8 +218,8 @@
                             <div class="payment-summary mb-3">
                                 <div class="d-flex justify-content-between align-items-center gap-3">
                                     <div>
-                                        <strong>{% trans "Consultation payment" %}</strong>
-                                        <small class="d-block text-muted">{% trans "Your slot is held as pending payment. We confirm it after payment is received." %}</small>
+                                        <strong>{% trans "Manual payment and proforma invoice" %}</strong>
+                                        <small class="d-block text-muted">{% trans "Your slot is held while we email the invoice and payment instructions for traceability." %}</small>
                                     </div>
                                     <div class="text-end">
                                         <span class="h5 mb-0 text-primary-red">{{ payment.amount }} {{ payment.currency }}</span>
@@ -228,7 +228,7 @@
                             </div>
 
                             <button type="submit" class="btn btn-primary btn-lg w-100" {% if not slots_by_date %}disabled{% endif %}>
-                                <i class="bi bi-credit-card"></i> {% trans "Continue to Payment" %}
+                                <i class="bi bi-receipt"></i> {% trans "Review Invoice Details" %}
                             </button>
                         </form>
                     </div>
@@ -327,15 +327,15 @@
                 <div style="background: var(--primary-red); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">
                     2
                 </div>
-                <h5>{% trans "Payment Reference" %}</h5>
-                <p class="text-muted small">{% trans "Review your request and continue to secure payment." %}</p>
+                <h5>{% trans "Invoice Email" %}</h5>
+                <p class="text-muted small">{% trans "Receive manual payment instructions and a proforma invoice by email." %}</p>
             </div>
             <div class="col-md-3 text-center mb-4">
                 <div style="background: var(--primary-red); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">
                     3
                 </div>
                 <h5>{% trans "Confirmation" %}</h5>
-                <p class="text-muted small">{% trans "We confirm the appointment after payment is verified." %}</p>
+                <p class="text-muted small">{% trans "We confirm the appointment after manual payment is verified." %}</p>
             </div>
             <div class="col-md-3 text-center mb-4">
                 <div style="background: var(--primary-red); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">

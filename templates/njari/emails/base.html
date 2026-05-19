@@ -31,6 +31,9 @@
               <strong>{{ brand_name }}</strong><br>
               <span>{{ contact_email }}</span><br>
               <span>{{ phone }}</span><br>
+              {% for location in locations %}
+              <span>{{ location.icon }} {{ location.label }}: {{ location.address }}</span><br>
+              {% endfor %}
               <span style="color:#7b8490;">{% trans "This message was sent about your Njari Immigration request. You can reply directly to this email." %}</span>
             </td>
           </tr>

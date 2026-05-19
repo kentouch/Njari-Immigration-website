@@ -80,8 +80,6 @@ class Appointment(models.Model):
     paid = models.BooleanField(default=False)
     payment_reference = models.CharField(max_length=200, blank=True)
     payment_provider = models.CharField(max_length=50, blank=True)
-    payment_checkout_url = models.URLField(blank=True)
-    payment_transaction_id = models.CharField(max_length=100, blank=True)
     payment_status = models.CharField(max_length=50, blank=True)
     admin_notification_sent_at = models.DateTimeField(null=True, blank=True)
     client_notification_sent_at = models.DateTimeField(null=True, blank=True)

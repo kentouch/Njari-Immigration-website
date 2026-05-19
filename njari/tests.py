@@ -6,7 +6,6 @@ from django.utils import timezone
 
 from .forms import AppointmentBookingForm
 from .models import Appointment, Availability
-from .views import _flutterwave_enabled
 
 
 class AppointmentBookingFormTests(TestCase):
@@ -67,12 +66,28 @@ class AppointmentBookingFormTests(TestCase):
 
 
 class PaymentFlowTests(TestCase):
-    @override_settings(FLUTTERWAVE_ENABLED=False, FLUTTERWAVE_PUBLIC_KEY="", FLUTTERWAVE_SECRET_KEY="")
-    def test_flutterwave_disabled_without_keys(self):
-        self.assertFalse(_flutterwave_enabled())
+    @override_settings(
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+        SECURE_SSL_REDIRECT=False,
+    )
+    def test_manual_payment_page_emails_invoice_instructions(self):
+        slot = timezone.now() + timedelta(days=2)
+        appointment = Appointment.objects.create(
+            client_name="Manual Client",
+            client_email="manual@example.com",
+            client_phone="+15145550126",
+            consultation_type="general",
+            appointment_date=slot,
+            status="pending_payment",
+            payment_reference="NJARI-TEST-00001",
+            payment_provider="manual",
+            payment_status="invoice_sent",
+        )
 
-    @override_settings(SECURE_SSL_REDIRECT=False)
-    def test_flutterwave_callback_without_reference_returns_to_booking(self):
-        response = self.client.get("/appointments/payment/flutterwave/")
+        response = self.client.post(reverse("njari:appointment_payment", args=[appointment.pk]))
 
-        self.assertRedirects(response, reverse("njari:appointment_booking"), fetch_redirect_response=False)
+        self.assertRedirects(response, reverse("njari:appointment_confirmation", args=[appointment.pk]))
+        appointment.refresh_from_db()
+        self.assertEqual(appointment.payment_provider, "manual")
+        self.assertEqual(appointment.payment_status, "invoice_sent")
+        self.assertTrue(appointment.payment_followup_sent_at)

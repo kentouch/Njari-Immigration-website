@@ -19,7 +19,6 @@ urlpatterns = [
     path('appointments/book/', views.appointment_booking, name='appointment_booking'),
     path('appointments/<int:pk>/payment/', views.appointment_payment, name='appointment_payment'),
     path('appointments/<int:pk>/confirmation/', views.appointment_confirmation, name='appointment_confirmation'),
-    path('appointments/payment/flutterwave/', views.flutterwave_payment_callback, name='flutterwave_payment_callback'),
     
     # Contact
     path('contact/', views.contact_inquiry, name='contact_inquiry'),

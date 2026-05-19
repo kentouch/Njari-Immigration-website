@@ -5,14 +5,13 @@
 
 {% trans "Thank you for requesting a consultation with Njari Immigration. Your selected slot is being held while payment is pending." %}
 
-{% trans "Please review the details below and complete payment from the secure link so our team can confirm the appointment." %}
+{% trans "Please review the invoice and proforma details below. Manual payment instructions are included for security and easy traceability." %}
 
 {% for label, value in rows %}{{ label }}: {{ value }}
 {% endfor %}
-{% if payment_link %}{% trans "Payment link" %}: {{ payment_link }}
-{% endif %}
-{% trans "Once payment is received, our team will confirm your appointment by email." %}
 
-{% trans "Next step" %}: {% trans "Keep your payment reference available. It helps us locate your request quickly if you need support." %}
+{% trans "Please send payment manually using the payment reference shown above. Once payment is received, our team will confirm your appointment by email." %}
+
+{% trans "Manual payment note" %}: {% trans "Use the invoice/proforma number and payment reference in your transfer or payment message. You may reply to this email with payment proof." %}
 
 {% trans "You can reply directly to this email if you have questions." %}

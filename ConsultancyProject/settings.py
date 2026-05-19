@@ -203,15 +203,8 @@ CONSULTATION_FEE_CURRENCY = os.getenv('CONSULTATION_FEE_CURRENCY', 'CAD')
 PAYMENT_EMAIL = os.getenv('PAYMENT_EMAIL', DEFAULT_FROM_EMAIL)
 PAYMENT_NOTE = os.getenv(
     'PAYMENT_NOTE',
-    _('Secure online payment is processed through Flutterwave when payment keys are configured.')
+    _('Manual payment instructions and a proforma invoice are sent by email for secure traceability.')
 )
-
-# Flutterwave Standard checkout. Leave the keys empty in development to keep
-# the manual payment-reference flow available.
-FLUTTERWAVE_SECRET_KEY = os.getenv('FLUTTERWAVE_SECRET_KEY', '')
-FLUTTERWAVE_PUBLIC_KEY = os.getenv('FLUTTERWAVE_PUBLIC_KEY', '')
-FLUTTERWAVE_API_BASE_URL = os.getenv('FLUTTERWAVE_API_BASE_URL', 'https://api.flutterwave.com/v3')
-FLUTTERWAVE_ENABLED = _env_bool('FLUTTERWAVE_ENABLED', 'False')
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = _env_bool('SECURE_SSL_REDIRECT', 'True')

@@ -28,9 +28,9 @@ class ServiceAdmin(admin.ModelAdmin):
 
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):
-    list_display = ['client_name', 'consultation_type', 'appointment_date', 'status_badge', 'payment_state', 'payment_provider', 'payment_reference', 'client_email', 'created_at']
-    list_filter = ['status', 'paid', 'payment_provider', 'consultation_type', 'appointment_date', 'created_at']
-    search_fields = ['client_name', 'client_email', 'client_phone', 'payment_reference', 'payment_transaction_id']
+    list_display = ['client_name', 'consultation_type', 'appointment_date', 'status_badge', 'payment_state', 'payment_reference', 'client_email', 'created_at']
+    list_filter = ['status', 'paid', 'consultation_type', 'appointment_date', 'created_at']
+    search_fields = ['client_name', 'client_email', 'client_phone', 'payment_reference']
     ordering = ['-appointment_date']
     readonly_fields = ['created_at', 'updated_at', 'client_info']
     actions = ['mark_confirmed_paid']
@@ -47,9 +47,6 @@ class AppointmentAdmin(admin.ModelAdmin):
                 'status',
                 'paid',
                 'payment_reference',
-                'payment_provider',
-                'payment_checkout_url',
-                'payment_transaction_id',
                 'payment_status',
                 'admin_notification_sent_at',
                 'client_notification_sent_at',

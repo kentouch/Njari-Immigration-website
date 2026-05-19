@@ -13,6 +13,23 @@ def brand_context(request=None):
         "logo_url": logo_url,
         "contact_email": getattr(settings, "REPLY_TO_EMAIL", "info@njari-immigration.ca"),
         "phone": "+1 514 210 3279 | +1 418 520 6776",
+        "locations": [
+            {
+                "icon": "🇨🇦",
+                "label": "Canada",
+                "address": "T500 – 3055 Saint-Martin Ouest, Laval, Quebec, H7T 0J3, Canada",
+            },
+            {
+                "icon": "🇧🇮",
+                "label": "Bujumbura",
+                "address": "20 Avenue Kunkiko, Bureau no. 11, Quartier Rohero II, Bujumbura, Burundi, en face de EMERAUDE Hôtel.",
+            },
+            {
+                "icon": "🇧🇮",
+                "label": "Ngozi",
+                "address": "RN 6, Building SOCABU, Rez-de-Chaussée bureau numéro 9, Ngozi, Burundi",
+            },
+        ],
     }
 
 

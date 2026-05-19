@@ -3,15 +3,13 @@
 
 {% trans "Hello" %} {{ appointment.client_name }},
 
-{% trans "Your consultation request has been saved. Please complete the secure payment so we can confirm your selected appointment slot." %}
+{% trans "Your consultation request has been saved. Please use the manual payment instructions below so we can confirm your selected appointment slot." %}
 
-{% trans "If the payment page was closed or interrupted, use the payment link below to continue from the same appointment request." %}
+{% trans "This message serves as your invoice and proforma for the consultation request." %}
 
 {% for label, value in rows %}{{ label }}: {{ value }}
 {% endfor %}
-{% if payment_link %}{% trans "Payment link" %}: {{ payment_link }}
-{% endif %}
 
-{% trans "Your appointment remains pending until payment is verified." %}
-{% trans "For assistance, reply to this email or contact us by phone at +1 514 210 3279 | +1 418 520 6776." %}
-{% trans "If you already completed payment, no extra action is needed." %}
+{% trans "Your appointment remains pending until manual payment is verified." %}
+{% trans "Use the invoice/proforma number and payment reference in your transfer or payment message. For assistance, reply to this email or contact us by phone at +1 514 210 3279 | +1 418 520 6776." %}
+{% trans "If you already completed manual payment, please reply with proof of payment for review." %}

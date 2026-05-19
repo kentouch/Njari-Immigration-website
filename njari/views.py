@@ -5,10 +5,6 @@ from django.conf import settings
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from datetime import datetime, timedelta
-from decimal import Decimal, InvalidOperation
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
-import json
 import logging
 
 from .models import (
@@ -33,125 +29,6 @@ def _consultation_fee():
 
 def _generate_payment_reference(appointment):
     return f"NJARI-{appointment.created_at:%Y%m%d}-{appointment.pk:05d}"
-
-
-def _flutterwave_enabled():
-    return bool(getattr(settings, "FLUTTERWAVE_ENABLED", False) and _flutterwave_config_ready())
-
-
-def _is_placeholder_flutterwave_key(value):
-    value = (value or "").strip()
-    placeholders = ("", "FLWPUBK_TEST-SANDBOXDEMOKEY-X", "FLWSECK_TEST-SANDBOXDEMOKEY-X")
-    return value in placeholders or "xxxxxxxx" in value.lower()
-
-
-def _flutterwave_config_ready():
-    public_key = getattr(settings, "FLUTTERWAVE_PUBLIC_KEY", "")
-    secret_key = getattr(settings, "FLUTTERWAVE_SECRET_KEY", "")
-    return not (
-        _is_placeholder_flutterwave_key(public_key)
-        or _is_placeholder_flutterwave_key(secret_key)
-    )
-
-
-def _flutterwave_config_message():
-    if not getattr(settings, "FLUTTERWAVE_ENABLED", False):
-        return _("Online payment is currently disabled.")
-    if not _flutterwave_config_ready():
-        return _(
-            "Flutterwave is enabled, but the configured keys are placeholders. "
-            "Please add real Flutterwave test or live keys before starting checkout."
-        )
-    return ""
-
-
-def _flutterwave_headers():
-    return {
-        "Authorization": f"Bearer {settings.FLUTTERWAVE_SECRET_KEY}",
-        "Content-Type": "application/json",
-    }
-
-
-def _flutterwave_request(path, method="GET", payload=None):
-    body = None
-    if payload is not None:
-        body = json.dumps(payload).encode("utf-8")
-
-    request = Request(
-        f"{settings.FLUTTERWAVE_API_BASE_URL.rstrip('/')}/{path.lstrip('/')}",
-        data=body,
-        headers=_flutterwave_headers(),
-        method=method,
-    )
-
-    try:
-        with urlopen(request, timeout=20) as response:
-            return json.loads(response.read().decode("utf-8"))
-    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
-        logger.exception("Flutterwave API request failed: %s", exc)
-        return None
-
-
-def _create_flutterwave_payment(request, appointment):
-    if not _flutterwave_config_ready():
-        appointment.payment_provider = "flutterwave"
-        appointment.payment_checkout_url = ""
-        appointment.payment_status = "config_invalid"
-        appointment.save(update_fields=["payment_provider", "payment_checkout_url", "payment_status"])
-        return ""
-
-    fee = _consultation_fee()
-    tx_ref = appointment.payment_reference
-    callback_url = request.build_absolute_uri(
-        reverse("njari:flutterwave_payment_callback")
-    )
-    payload = {
-        "tx_ref": tx_ref,
-        "amount": str(fee["amount"]),
-        "currency": fee["currency"],
-        "redirect_url": callback_url,
-        "customer": {
-            "email": appointment.client_email,
-            "phonenumber": appointment.client_phone,
-            "name": appointment.client_name,
-        },
-        "customizations": {
-            "title": "Njari Immigration",
-            "description": _("Consultation payment"),
-        },
-        "meta": {
-            "appointment_id": appointment.pk,
-            "payment_reference": tx_ref,
-        },
-    }
-
-    response = _flutterwave_request("payments", method="POST", payload=payload)
-    payment_link = (response or {}).get("data", {}).get("link")
-    if payment_link:
-        appointment.payment_provider = "flutterwave"
-        appointment.payment_checkout_url = payment_link
-        appointment.payment_status = (response or {}).get("status", "")
-        appointment.save(update_fields=["payment_provider", "payment_checkout_url", "payment_status"])
-        return payment_link
-    appointment.payment_provider = "flutterwave"
-    appointment.payment_status = "checkout_failed"
-    appointment.save(update_fields=["payment_provider", "payment_status"])
-    return ""
-
-
-def _amount_matches(received_amount, expected_amount):
-    try:
-        received = Decimal(str(received_amount)).quantize(Decimal("0.01"))
-        expected = Decimal(str(expected_amount)).quantize(Decimal("0.01"))
-        return received >= expected
-    except (InvalidOperation, TypeError):
-        return False
-
-
-def _verify_flutterwave_transaction(transaction_id):
-    if not transaction_id:
-        return None
-    return _flutterwave_request(f"transactions/{transaction_id}/verify")
 
 
 def _available_consultation_slots(days=21, duration_minutes=60):
@@ -208,8 +85,10 @@ def _appointment_payment_url(request, appointment):
 def _appointment_rows(appointment, fee):
     return [
         (_("Appointment"), timezone.localtime(appointment.appointment_date).strftime("%Y-%m-%d %H:%M")),
+        (_("Invoice / Proforma"), f"PRO-{appointment.payment_reference}"),
         (_("Payment Reference"), appointment.payment_reference),
         (_("Consultation Fee"), f"{fee['amount']} {fee['currency']}"),
+        (_("Payment Email"), fee["payment_email"]),
     ]
 
 
@@ -305,13 +184,12 @@ def _send_appointment_submission_notifications(request, appointment):
     client_sent = _send_appointment_email_once(
         appointment,
         "client_notification_sent_at",
-        _("Appointment received - payment required"),
+        _("Appointment received - proforma invoice"),
         "appointment_client",
         {
             "title": _("Appointment received"),
             "appointment": appointment,
             "rows": _appointment_rows(appointment, fee),
-            "payment_link": _appointment_payment_url(request, appointment),
         },
         [appointment.client_email],
         request=request,
@@ -323,13 +201,12 @@ def _send_payment_followup_email(request, appointment):
     return _send_appointment_email_once(
         appointment,
         "payment_followup_sent_at",
-        _("Secure payment link for your Njari consultation"),
+        _("Manual payment instructions for your Njari consultation"),
         "appointment_payment_followup",
         {
-            "title": _("Secure payment link"),
+            "title": _("Proforma invoice and payment instructions"),
             "appointment": appointment,
             "rows": _appointment_rows(appointment, _consultation_fee()),
-            "payment_link": appointment.payment_checkout_url or _appointment_payment_url(request, appointment),
         },
         [appointment.client_email],
         request=request,
@@ -424,6 +301,8 @@ def appointment_booking(request):
             # mark as pending payment until payment is completed
             appointment.status = 'pending_payment'
             appointment.paid = False
+            appointment.payment_provider = "manual"
+            appointment.payment_status = "invoice_sent"
             appointment.save()
             appointment.payment_reference = _generate_payment_reference(appointment)
             appointment.save(update_fields=["payment_reference"])
@@ -452,38 +331,31 @@ def appointment_booking(request):
 
 
 def appointment_payment(request, pk):
-    """Checkout step after booking and before final confirmation."""
+    """Manual payment and proforma invoice step after booking."""
     appointment = get_object_or_404(Appointment, pk=pk)
 
     if appointment.paid:
         return redirect("njari:appointment_confirmation", pk=appointment.pk)
 
     if request.method == "POST":
-        if _flutterwave_enabled():
-            # Always create a fresh checkout session so stale links from old or
-            # invalid Flutterwave keys are not reused.
-            payment_link = _create_flutterwave_payment(request, appointment)
-            if payment_link:
-                _send_payment_followup_email(request, appointment)
-                return redirect(payment_link)
-            messages.warning(
+        appointment.payment_provider = "manual"
+        appointment.payment_status = "invoice_sent"
+        appointment.save(update_fields=["payment_provider", "payment_status", "updated_at"])
+        if _send_payment_followup_email(request, appointment):
+            messages.success(
                 request,
-                _("We could not start secure payment. Please try again or contact us with your payment reference."),
+                _("Manual payment instructions and your proforma invoice have been emailed to you."),
             )
         else:
-            message = _flutterwave_config_message() or _(
-                "Online payment is not enabled yet. Please use the payment reference shown below when contacting our team."
-            )
-            messages.info(
+            messages.warning(
                 request,
-                message,
+                _("Appointment saved, but email delivery failed. Please contact us with your payment reference."),
             )
+        return redirect("njari:appointment_confirmation", pk=appointment.pk)
 
     context = {
         "appointment": appointment,
         "payment": _consultation_fee(),
-        "flutterwave_enabled": _flutterwave_enabled(),
-        "flutterwave_config_message": _flutterwave_config_message(),
     }
     return render(request, "njari/appointment_payment.html", context)
 
@@ -497,72 +369,6 @@ def appointment_confirmation(request, pk):
         'payment': _consultation_fee(),
     }
     return render(request, 'njari/appointment_confirmation.html', context)
-
-
-def flutterwave_payment_callback(request):
-    """Handle Flutterwave redirect after a consultation payment attempt."""
-    transaction_id = request.GET.get("transaction_id") or request.GET.get("id")
-    tx_ref = request.GET.get("tx_ref", "")
-    callback_status = request.GET.get("status", "")
-
-    if not tx_ref:
-        messages.warning(
-            request,
-            _("Payment callback was missing a payment reference. Please contact us if you completed payment."),
-        )
-        return redirect("njari:appointment_booking")
-
-    appointment = get_object_or_404(Appointment, payment_reference=tx_ref)
-    appointment.payment_provider = "flutterwave"
-    appointment.payment_transaction_id = transaction_id or appointment.payment_transaction_id
-    appointment.payment_status = callback_status or appointment.payment_status
-
-    verification = _verify_flutterwave_transaction(transaction_id)
-    data = (verification or {}).get("data", {})
-    fee = _consultation_fee()
-
-    verified = (
-        (verification or {}).get("status") == "success"
-        and data.get("status") == "successful"
-        and data.get("tx_ref") == appointment.payment_reference
-        and data.get("currency") == fee["currency"]
-        and _amount_matches(data.get("amount"), fee["amount"])
-    )
-
-    if verified:
-        appointment.paid = True
-        appointment.status = "confirmed"
-        appointment.payment_status = "successful"
-        appointment.save(
-            update_fields=[
-                "paid",
-                "status",
-                "payment_provider",
-                "payment_transaction_id",
-                "payment_status",
-                "updated_at",
-            ]
-        )
-        _send_payment_confirmation_notifications(request, appointment)
-    else:
-        appointment.payment_status = data.get("status") or callback_status or "unverified"
-        messages.warning(
-            request,
-            _("We could not verify the payment automatically. Please contact us with your payment reference."),
-        )
-
-    if not verified:
-        appointment.save(
-            update_fields=[
-                "paid",
-                "status",
-                "payment_provider",
-                "payment_transaction_id",
-                "payment_status",
-                "updated_at",
-            ]
-        )
-    return redirect("njari:appointment_confirmation", pk=appointment.pk)
 
 
 def contact_inquiry(request):

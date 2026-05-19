@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Njari Immigration 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-10 20:31+0200\n"
+"POT-Creation-Date: 2026-05-19 19:14+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: French <fr@li.org>\n"
@@ -26,11 +26,9 @@ msgstr "Anglais"
 
 #: .\ConsultancyProject\settings.py:206
 msgid ""
-"Secure online payment is processed through Flutterwave when payment keys are "
-"configured."
+"Manual payment instructions and a proforma invoice are sent by email for "
+"secure traceability."
 msgstr ""
-"Le paiement sécurisé en ligne est traité par Flutterwave lorsque les clés de "
-"paiement sont configurées."
 
 #: .\njari\forms.py:17 .\njari\forms.py:111
 #: .\templates\njari\appointment_booking.html:111
@@ -75,7 +73,7 @@ msgstr ""
 "Ce créneau de consultation vient d’être réservé. Veuillez choisir une autre "
 "heure disponible."
 
-#: .\njari\forms.py:128 .\njari\views.py:581
+#: .\njari\forms.py:128 .\njari\views.py:387
 #: .\templates\njari\contact_confirmation.html:60
 #: .\templates\njari\contact_inquiry.html:92
 #: .\templates\njari\emails\contact_client.html:12
@@ -259,11 +257,11 @@ msgstr "Jeudi"
 msgid "Friday"
 msgstr "Vendredi"
 
-#: .\njari\models.py:255 .\templates\njari\contact_inquiry.html:190
+#: .\njari\models.py:255 .\templates\njari\contact_inquiry.html:189
 msgid "Saturday"
 msgstr "Samedi"
 
-#: .\njari\models.py:256 .\templates\njari\contact_inquiry.html:194
+#: .\njari\models.py:256 .\templates\njari\contact_inquiry.html:193
 msgid "Sunday"
 msgstr "Dimanche"
 
@@ -271,48 +269,38 @@ msgstr "Dimanche"
 msgid "Availabilities"
 msgstr "Disponibilités"
 
-#: .\njari\views.py:30
+#: .\njari\views.py:26
 msgid "Payment instructions will be confirmed by email."
 msgstr "Les instructions de paiement seront confirmées par courriel."
 
-#: .\njari\views.py:59
-msgid "Online payment is currently disabled."
-msgstr "Le paiement en ligne est actuellement désactivé."
-
-#: .\njari\views.py:62
-msgid ""
-"Flutterwave is enabled, but the configured keys are placeholders. Please add "
-"real Flutterwave test or live keys before starting checkout."
-msgstr ""
-"Flutterwave est activé, mais les clés configurées sont des valeurs de test "
-"non valides. Veuillez ajouter de vraies clés Flutterwave de test ou de "
-"production avant de lancer le paiement."
-
-#: .\njari\views.py:120 .\templates\njari\appointment_booking.html:221
-msgid "Consultation payment"
-msgstr "Paiement de la consultation"
-
-#: .\njari\views.py:210
+#: .\njari\views.py:87
 msgid "Appointment"
 msgstr "Rendez-vous"
 
-#: .\njari\views.py:211 .\njari\views.py:291
-#: .\templates\njari\appointment_booking.html:330
+#: .\njari\views.py:88
+msgid "Invoice / Proforma"
+msgstr "Facture / proforma"
+
+#: .\njari\views.py:89 .\njari\views.py:170
 #: .\templates\njari\appointment_confirmation.html:50
 msgid "Payment Reference"
 msgstr "Référence de paiement"
 
-#: .\njari\views.py:212
+#: .\njari\views.py:90
 msgid "Consultation Fee"
 msgstr "Frais de consultation"
 
-#: .\njari\views.py:286 .\njari\views.py:577
+#: .\njari\views.py:91 .\templates\njari\appointment_confirmation.html:54
+msgid "Payment Email"
+msgstr "Courriel de paiement"
+
+#: .\njari\views.py:165 .\njari\views.py:383
 #: .\templates\njari\appointment_confirmation.html:83
 #: .\templates\njari\contact_confirmation.html:34
 msgid "Name"
 msgstr "Nom complet"
 
-#: .\njari\views.py:287 .\njari\views.py:578
+#: .\njari\views.py:166 .\njari\views.py:384
 #: .\templates\njari\appointment_confirmation.html:87
 #: .\templates\njari\appointment_payment.html:51
 #: .\templates\njari\contact_confirmation.html:38
@@ -322,144 +310,133 @@ msgstr "Nom complet"
 msgid "Email"
 msgstr "E-mail"
 
-#: .\njari\views.py:288 .\njari\views.py:579
+#: .\njari\views.py:167 .\njari\views.py:385
 #: .\templates\njari\appointment_confirmation.html:94
 #: .\templates\njari\contact_confirmation.html:45
 #: .\templates\njari\contact_inquiry.html:145
 msgid "Phone"
 msgstr "Téléphone"
 
-#: .\njari\views.py:289 .\templates\njari\appointment_booking.html:153
+#: .\njari\views.py:168 .\templates\njari\appointment_booking.html:153
 #: .\templates\njari\appointment_confirmation.html:109
 #: .\templates\njari\appointment_payment.html:55
 msgid "Consultation Type"
 msgstr "Type de consultation"
 
-#: .\njari\views.py:290 .\templates\njari\appointment_confirmation.html:120
+#: .\njari\views.py:169 .\templates\njari\appointment_confirmation.html:120
 #: .\templates\njari\appointment_payment.html:59
 msgid "Date & Time"
 msgstr "Date et heure"
 
-#: .\njari\views.py:292 .\templates\njari\appointment_confirmation.html:46
+#: .\njari\views.py:171 .\templates\njari\appointment_confirmation.html:46
 msgid "Amount Due"
 msgstr "Montant dû"
 
-#: .\njari\views.py:293 .\templates\njari\appointment_confirmation.html:98
+#: .\njari\views.py:172 .\templates\njari\appointment_confirmation.html:98
 msgid "Status"
 msgstr "Statut"
 
-#: .\njari\views.py:293
+#: .\njari\views.py:172
 msgid "Pending payment"
 msgstr "Paiement en attente"
 
-#: .\njari\views.py:298
+#: .\njari\views.py:177
 #, python-format
 msgid "New appointment request from %(name)s"
 msgstr "Nouvelle demande de rendez-vous de %(name)s"
 
-#: .\njari\views.py:300
+#: .\njari\views.py:179
 msgid "New appointment request"
 msgstr "Nouvelle demande de rendez-vous"
 
-#: .\njari\views.py:308
-msgid "Appointment received - payment required"
+#: .\njari\views.py:187
+#, fuzzy
+#| msgid "Appointment received - payment required"
+msgid "Appointment received - proforma invoice"
 msgstr "Rendez-vous reçu - paiement requis"
 
-#: .\njari\views.py:311
+#: .\njari\views.py:190
 msgid "Appointment received"
 msgstr "Rendez-vous reçu"
 
-#: .\njari\views.py:326
-msgid "Secure payment link for your Njari consultation"
+#: .\njari\views.py:204
+#, fuzzy
+#| msgid "Secure payment link for your Njari consultation"
+msgid "Manual payment instructions for your Njari consultation"
 msgstr "Lien de paiement sécurisé pour votre consultation Njari"
 
-#: .\njari\views.py:329
-msgid "Secure payment link"
-msgstr "Lien de paiement sécurisé"
+#: .\njari\views.py:207
+msgid "Proforma invoice and payment instructions"
+msgstr ""
 
-#: .\njari\views.py:345
+#: .\njari\views.py:222
 msgid "Your Njari consultation is confirmed"
 msgstr "Votre consultation avec Njari est confirmée"
 
-#: .\njari\views.py:348
+#: .\njari\views.py:225
 msgid "Appointment confirmed"
 msgstr "Rendez-vous confirmé"
 
-#: .\njari\views.py:359
+#: .\njari\views.py:236
 #, python-format
 msgid "Payment received for %(name)s"
 msgstr "Paiement reçu pour %(name)s"
 
-#: .\njari\views.py:362
+#: .\njari\views.py:239
 msgid "Payment received"
 msgstr "Paiement reçu"
 
-#: .\njari\views.py:436
+#: .\njari\views.py:315
 msgid ""
 "Appointment saved, but email delivery failed. Please verify SMTP settings."
 msgstr ""
 "Le rendez-vous a été enregistré, mais l’envoi du courriel a échoué. Veuillez "
 "vérifier les paramètres SMTP."
 
-#: .\njari\views.py:471
+#: .\njari\views.py:347
 msgid ""
-"We could not start secure payment. Please try again or contact us with your "
+"Manual payment instructions and your proforma invoice have been emailed to "
+"you."
+msgstr ""
+
+#: .\njari\views.py:352
+#, fuzzy
+#| msgid ""
+#| "Appointment saved, but email delivery failed. Please verify SMTP settings."
+msgid ""
+"Appointment saved, but email delivery failed. Please contact us with your "
 "payment reference."
 msgstr ""
-"Nous n’avons pas pu lancer le paiement sécurisé. Veuillez réessayer ou nous "
-"contacter avec votre référence de paiement."
+"Le rendez-vous a été enregistré, mais l’envoi du courriel a échoué. Veuillez "
+"vérifier les paramètres SMTP."
 
-#: .\njari\views.py:475
-msgid ""
-"Online payment is not enabled yet. Please use the payment reference shown "
-"below when contacting our team."
-msgstr ""
-"Le paiement en ligne n’est pas encore activé. Veuillez utiliser la référence "
-"de paiement ci-dessous lorsque vous contactez notre équipe."
-
-#: .\njari\views.py:511
-msgid ""
-"Payment callback was missing a payment reference. Please contact us if you "
-"completed payment."
-msgstr ""
-"Le retour de paiement ne contenait pas de référence. Veuillez nous contacter "
-"si vous avez effectué le paiement."
-
-#: .\njari\views.py:551
-msgid ""
-"We could not verify the payment automatically. Please contact us with your "
-"payment reference."
-msgstr ""
-"Nous n’avons pas pu vérifier le paiement automatiquement. Veuillez nous "
-"contacter avec votre référence de paiement."
-
-#: .\njari\views.py:575
+#: .\njari\views.py:381
 #, python-format
 msgid "New contact inquiry: %(subject)s"
 msgstr "Nouvelle demande de contact : %(subject)s"
 
-#: .\njari\views.py:579 .\templates\njari\contact_confirmation.html:49
+#: .\njari\views.py:385 .\templates\njari\contact_confirmation.html:49
 msgid "Not provided"
 msgstr "Non fourni"
 
-#: .\njari\views.py:580 .\templates\njari\contact_confirmation.html:53
+#: .\njari\views.py:386 .\templates\njari\contact_confirmation.html:53
 #: .\templates\njari\contact_inquiry.html:78
 msgid "Inquiry Type"
 msgstr "Type de demande"
 
-#: .\njari\views.py:586
+#: .\njari\views.py:392
 msgid "New contact inquiry"
 msgstr "Nouvelle demande de contact"
 
-#: .\njari\views.py:591
+#: .\njari\views.py:397
 msgid "We received your inquiry"
 msgstr "Nous avons reçu votre demande"
 
-#: .\njari\views.py:595
+#: .\njari\views.py:401
 msgid "Inquiry received"
 msgstr "Demande reçue"
 
-#: .\njari\views.py:603
+#: .\njari\views.py:409
 msgid "Inquiry saved, but email delivery failed. Please verify SMTP settings."
 msgstr ""
 "La demande a été enregistrée, mais l’envoi du courriel a échoué. Veuillez "
@@ -699,9 +676,13 @@ msgid "Book Your Consultation"
 msgstr "Réservez votre consultation"
 
 #: .\templates\njari\appointment_booking.html:84
+#, fuzzy
+#| msgid ""
+#| "Select an available consultation slot. Payment is required before the "
+#| "appointment is confirmed."
 msgid ""
-"Select an available consultation slot. Payment is required before the "
-"appointment is confirmed."
+"Select an available consultation slot. Manual payment instructions are sent "
+"by email before the appointment is confirmed."
 msgstr ""
 "Sélectionnez un créneau de consultation disponible. Le paiement est requis "
 "avant la confirmation du rendez-vous."
@@ -763,17 +744,21 @@ msgstr ""
 "J’accepte que Njari Immigration me contacte au numéro de téléphone et à "
 "l’adresse courriel fournis"
 
+#: .\templates\njari\appointment_booking.html:221
+msgid "Manual payment and proforma invoice"
+msgstr ""
+
 #: .\templates\njari\appointment_booking.html:222
 msgid ""
-"Your slot is held as pending payment. We confirm it after payment is "
-"received."
+"Your slot is held while we email the invoice and payment instructions for "
+"traceability."
 msgstr ""
-"Votre créneau est conservé avec le statut paiement en attente. Nous le "
-"confirmons après réception du paiement."
 
 #: .\templates\njari\appointment_booking.html:231
-msgid "Continue to Payment"
-msgstr "Continuer vers le paiement"
+#, fuzzy
+#| msgid "Service Details"
+msgid "Review Invoice Details"
+msgstr "Services"
 
 #: .\templates\njari\appointment_booking.html:243
 msgid "Our Availability"
@@ -852,17 +837,25 @@ msgstr "Remplir le formulaire"
 msgid "Choose a free slot and share your contact details."
 msgstr "Choisissez un créneau libre et indiquez vos coordonnées."
 
+#: .\templates\njari\appointment_booking.html:330
+msgid "Invoice Email"
+msgstr ""
+
 #: .\templates\njari\appointment_booking.html:331
-msgid "Review your request and continue to secure payment."
-msgstr "Vérifiez votre demande et continuez vers le paiement sécurisé."
+#, fuzzy
+#| msgid "Payment instructions will be confirmed by email."
+msgid "Receive manual payment instructions and a proforma invoice by email."
+msgstr "Les instructions de paiement seront confirmées par courriel."
 
 #: .\templates\njari\appointment_booking.html:337
-#: .\templates\njari\appointment_payment.html:159
+#: .\templates\njari\appointment_payment.html:140
 msgid "Confirmation"
 msgstr "Confirmation"
 
 #: .\templates\njari\appointment_booking.html:338
-msgid "We confirm the appointment after payment is verified."
+#, fuzzy
+#| msgid "We confirm the appointment after payment is verified."
+msgid "We confirm the appointment after manual payment is verified."
 msgstr "Nous confirmons le rendez-vous après vérification du paiement."
 
 #: .\templates\njari\appointment_booking.html:344
@@ -904,8 +897,12 @@ msgid "Your payment has been verified and your consultation is confirmed."
 msgstr "Votre paiement a ete verifie et votre consultation est confirmee."
 
 #: .\templates\njari\appointment_confirmation.html:14
+#, fuzzy
+#| msgid ""
+#| "Your consultation request has been received and is pending payment "
+#| "confirmation."
 msgid ""
-"Your consultation request has been received and is pending payment "
+"Your consultation request has been received and is pending manual payment "
 "confirmation."
 msgstr ""
 "Votre demande de consultation a été reçue et reste en attente de "
@@ -924,31 +921,34 @@ msgstr ""
 "instructions de préparation."
 
 #: .\templates\njari\appointment_confirmation.html:33
-msgid "Payment is required to confirm your appointment."
+#, fuzzy
+#| msgid "Payment is required to confirm your appointment."
+msgid "Manual payment is required to confirm your appointment."
 msgstr "Le paiement est requis pour confirmer votre rendez-vous."
 
 #: .\templates\njari\appointment_confirmation.html:34
+#, fuzzy
+#| msgid ""
+#| "Please continue to payment so our team can confirm this consultation "
+#| "request."
 msgid ""
-"Please continue to payment so our team can confirm this consultation request."
+"Please use the emailed proforma invoice and payment reference so our team "
+"can confirm this consultation request."
 msgstr ""
 "Veuillez utiliser la référence de paiement ci-dessous afin que notre équipe "
 "puisse associer votre paiement à cette demande de consultation."
 
 #: .\templates\njari\appointment_confirmation.html:41
-msgid "Payment Request"
-msgstr "Demande de paiement"
-
-#: .\templates\njari\appointment_confirmation.html:54
-msgid "Payment Email"
-msgstr "Courriel de paiement"
+msgid "Proforma Invoice"
+msgstr ""
 
 #: .\templates\njari\appointment_confirmation.html:60
 msgid "Payment received and verified."
 msgstr "Paiement reçu et vérifié."
 
 #: .\templates\njari\appointment_confirmation.html:68
-msgid "Continue Payment"
-msgstr "Continuer le paiement"
+msgid "Email Invoice Instructions"
+msgstr ""
 
 #: .\templates\njari\appointment_confirmation.html:113
 msgid "Duration"
@@ -975,9 +975,13 @@ msgid "Payment Review"
 msgstr "Vérification du paiement"
 
 #: .\templates\njari\appointment_confirmation.html:161
+#, fuzzy
+#| msgid ""
+#| "Complete payment using your reference. Our team will review it before "
+#| "confirming the consultation."
 msgid ""
-"Complete payment using your reference. Our team will review it before "
-"confirming the consultation."
+"Complete manual payment using your invoice reference. Our team will review "
+"it before confirming the consultation."
 msgstr ""
 "Effectuez le paiement en utilisant votre référence. Notre équipe le "
 "vérifiera avant de confirmer la consultation."
@@ -1063,20 +1067,21 @@ msgid "Read Client Testimonies"
 msgstr "Lire les témoignages clients"
 
 #: .\templates\njari\appointment_payment.html:4
-msgid "Secure Payment"
-msgstr "Paiement sécurisé"
+msgid "Manual Payment"
+msgstr "Paiement manuel"
 
 #: .\templates\njari\appointment_payment.html:31
-msgid "Complete Your Consultation Payment"
-msgstr "Effectuer le paiement de votre consultation"
+msgid "Manual Payment Instructions"
+msgstr "Instructions de paiement manuel"
 
 #: .\templates\njari\appointment_payment.html:32
 msgid ""
-"Review your appointment details, then continue to secure payment to confirm "
-"your booking."
+"Review your appointment details. We will email a proforma invoice and manual "
+"payment instructions for secure traceability."
 msgstr ""
-"Vérifiez les détails de votre rendez-vous, puis passez au paiement sécurisé "
-"pour confirmer votre réservation."
+"Vérifiez les détails de votre rendez-vous. Nous vous enverrons par courriel "
+"une facture proforma et des instructions de paiement manuel pour une "
+"traçabilité sécurisée."
 
 #: .\templates\njari\appointment_payment.html:42
 msgid "Order Summary"
@@ -1089,8 +1094,8 @@ msgid "Client"
 msgstr "Client"
 
 #: .\templates\njari\appointment_payment.html:68
-msgid "Payment Details"
-msgstr "Détails du paiement"
+msgid "Invoice Details"
+msgstr "Détails de la facture"
 
 #: .\templates\njari\appointment_payment.html:73
 msgid "Consultation fee"
@@ -1108,68 +1113,58 @@ msgstr "Référence de paiement"
 msgid "Keep this reference for follow-up."
 msgstr "Conservez cette référence pour le suivi."
 
-#: .\templates\njari\appointment_payment.html:94
-msgid "Use the secure payment button on this page to continue to Flutterwave."
-msgstr ""
-"Utilisez le bouton de paiement sécurisé sur cette page pour continuer vers "
-"Flutterwave."
-
-#: .\templates\njari\appointment_payment.html:98
-#: .\templates\njari\appointment_payment.html:131
+#: .\templates\njari\appointment_payment.html:93
 msgid ""
-"Online payment is currently disabled. Our team can assist using your payment "
-"reference."
+"A proforma invoice and manual payment instructions will be sent to your "
+"email. Our team confirms the appointment after payment is verified."
 msgstr ""
-"Le paiement en ligne est actuellement désactivé. Notre équipe peut vous "
-"assister à l’aide de votre référence de paiement."
+"Une facture proforma et les instructions de paiement manuel seront envoyées "
+"à votre adresse courriel. Notre équipe confirmera le rendez-vous après "
+"vérification du paiement."
 
-#: .\templates\njari\appointment_payment.html:109
-msgid "Payment Action"
-msgstr "Action de paiement"
+#: .\templates\njari\appointment_payment.html:103
+msgid "Email Invoice"
+msgstr "Envoyer la facture par courriel"
 
-#: .\templates\njari\appointment_payment.html:113
+#: .\templates\njari\appointment_payment.html:107
 msgid "Total due today"
 msgstr "Total à payer aujourd’hui"
 
-#: .\templates\njari\appointment_payment.html:120
-msgid "Pay Now"
-msgstr "Payer maintenant"
+#: .\templates\njari\appointment_payment.html:113
+msgid "Send Invoice Instructions"
+msgstr "Envoyer les instructions de facturation"
+
+#: .\templates\njari\appointment_payment.html:115
+msgid "No online payment is collected on this page."
+msgstr "Aucun paiement en ligne n'est encaissé sur cette page."
 
 #: .\templates\njari\appointment_payment.html:122
-msgid "You will be redirected to Flutterwave to complete payment securely."
-msgstr ""
-"Vous serez redirigé vers Flutterwave pour effectuer le paiement en toute "
-"sécurité."
+msgid "Invoice Steps"
+msgstr "Étapes de facturation"
 
-#: .\templates\njari\appointment_payment.html:125
-msgid "Request Payment Support"
-msgstr "Demander une assistance pour le paiement"
-
-#: .\templates\njari\appointment_payment.html:141
-msgid "Checkout Steps"
-msgstr "Étapes du paiement"
-
-#: .\templates\njari\appointment_payment.html:145
+#: .\templates\njari\appointment_payment.html:126
 msgid "Appointment details"
 msgstr "Détails du rendez-vous"
 
-#: .\templates\njari\appointment_payment.html:146
+#: .\templates\njari\appointment_payment.html:127
 msgid "Your consultation slot is reserved pending payment."
 msgstr "Votre créneau de consultation est réservé en attente du paiement."
 
-#: .\templates\njari\appointment_payment.html:152
-msgid "Secure payment"
-msgstr "Paiement sécurisé"
+#: .\templates\njari\appointment_payment.html:133
+#, fuzzy
+#| msgid "Consultation payment"
+msgid "Manual payment"
+msgstr "Paiement de la consultation"
 
-#: .\templates\njari\appointment_payment.html:153
-msgid "Complete payment to confirm the booking."
-msgstr "Effectuez le paiement pour confirmer la réservation."
+#: .\templates\njari\appointment_payment.html:134
+msgid "Use the emailed invoice instructions and reference."
+msgstr ""
 
-#: .\templates\njari\appointment_payment.html:160
+#: .\templates\njari\appointment_payment.html:141
 msgid "You receive confirmation after payment verification."
 msgstr "Nous confirmons le rendez-vous après vérification du paiement."
 
-#: .\templates\njari\appointment_payment.html:167
+#: .\templates\njari\appointment_payment.html:148
 msgid "Change Appointment Details"
 msgstr "Modifier les détails du rendez-vous"
 
@@ -1277,7 +1272,7 @@ msgstr "Lire des témoignages clients"
 msgid "Contact Info"
 msgstr "Contact"
 
-#: .\templates\njari\base.html:799
+#: .\templates\njari\base.html:800
 msgid ""
 "Njari Immigration. All rights reserved. | Privacy Policy | Terms of Service"
 msgstr ""
@@ -1397,61 +1392,69 @@ msgstr "CRIC-CISR :"
 msgid "Available 9 AM - 5 PM EST"
 msgstr "Disponible de 9 h à 17 h HNE"
 
-#: .\templates\njari\contact_inquiry.html:154
+#: .\templates\njari\contact_inquiry.html:153
 msgid "Response within 24 hours"
 msgstr "Réponse sous 24 heures"
 
-#: .\templates\njari\contact_inquiry.html:157
-msgid "Office Location"
-msgstr "Adresse du bureau"
+#: .\templates\njari\contact_inquiry.html:156
+#, fuzzy
+#| msgid "Canada Registration"
+msgid "Canada Location"
+msgstr "Enregistrement au Canada"
 
-#: .\templates\njari\contact_inquiry.html:159
+#: .\templates\njari\contact_inquiry.html:158
 msgid "Monday - Friday, 9 AM - 5 PM"
 msgstr "Lundi - Vendredi, 9h - 17h"
 
-#: .\templates\njari\contact_inquiry.html:166
-msgid "Burundi Office"
-msgstr "Bureau du Burundi"
+#: .\templates\njari\contact_inquiry.html:165
+#, fuzzy
+#| msgid "Office Location"
+msgid "Burundi Location"
+msgstr "Adresse du bureau"
 
+#: .\templates\njari\contact_inquiry.html:168
 #: .\templates\njari\contact_inquiry.html:169
-#: .\templates\njari\contact_inquiry.html:170
 msgid "Email:"
 msgstr "E-mail :"
 
+#: .\templates\njari\contact_inquiry.html:170
 #: .\templates\njari\contact_inquiry.html:171
-#: .\templates\njari\contact_inquiry.html:172
 msgid "WhatsApp:"
 msgstr "WhatsApp :"
 
-#: .\templates\njari\contact_inquiry.html:173
+#: .\templates\njari\contact_inquiry.html:172
 msgid "Bujumbura Address:"
-msgstr "Adresse E-mail"
+msgstr "Adresse de Bujumbura :"
+
+#: .\templates\njari\contact_inquiry.html:173
+msgid ""
+"20 Avenue Kunkiko, Bureau no. 11, Quartier Rohero II, Bujumbura, Burundi, en "
+"face de EMERAUDE Hôtel."
+msgstr ""
+"20 Avenue Kunkiko, Bureau no. 11, Quartier Rohero II, Bujumbura, Burundi, en "
+"face de EMERAUDE Hôtel."
 
 #: .\templates\njari\contact_inquiry.html:174
-msgid "Avenue Kunkiko No. 11, Rohero II, Bujumbura"
-msgstr "Avenue Kunkiko no 11, Rohero II, Bujumbura"
+msgid "Ngozi Address:"
+msgstr "Adresse de Ngozi :"
 
 #: .\templates\njari\contact_inquiry.html:175
-msgid "Ngozi Address:"
-msgstr "Adresse E-mail"
+msgid "RN 6, Building SOCABU, Rez-de-Chaussée bureau numéro 9, Ngozi, Burundi"
+msgstr "RN 6, Building SOCABU, Rez-de-Chaussée bureau numéro 9, Ngozi, Burundi"
 
-#: .\templates\njari\contact_inquiry.html:176
-msgid "RN 6, Building SOCABU, Ground floor, Office 9"
-msgstr "RN 6, Immeuble SOCABU, rez-de-chaussee, bureau 9"
-
-#: .\templates\njari\contact_inquiry.html:182
+#: .\templates\njari\contact_inquiry.html:181
 msgid "Service Hours"
 msgstr "Services"
 
-#: .\templates\njari\contact_inquiry.html:186
+#: .\templates\njari\contact_inquiry.html:185
 msgid "Monday - Friday"
 msgstr "Lundi - Vendredi"
 
-#: .\templates\njari\contact_inquiry.html:195
+#: .\templates\njari\contact_inquiry.html:194
 msgid "Closed"
 msgstr "Ferme"
 
-#: .\templates\njari\contact_inquiry.html:197
+#: .\templates\njari\contact_inquiry.html:196
 msgid "All times in EST"
 msgstr "Toutes les heures sont en EST"
 
@@ -1501,49 +1504,44 @@ msgstr ""
 #: .\templates\njari\emails\appointment_client.html:6
 #: .\templates\njari\emails\appointment_client.txt:8
 msgid ""
-"Please review the details below and complete payment from the secure link so "
-"our team can confirm the appointment."
+"Please review the invoice and proforma details below. Manual payment "
+"instructions are included for security and easy traceability."
 msgstr ""
-"Veuillez vérifier les détails ci-dessous et effectuer le paiement à partir "
-"du lien sécurisé afin que notre équipe puisse confirmer le rendez-vous."
+"Veuillez consulter les détails de la facture et du proforma ci-dessous. Les "
+"instructions de paiement manuel sont incluses pour la sécurité et une "
+"traçabilité facile."
+
+#: .\templates\njari\emails\appointment_client.html:15
+#: .\templates\njari\emails\appointment_client.txt:13
+msgid ""
+"Please send payment manually using the payment reference shown above. Once "
+"payment is received, our team will confirm your appointment by email."
+msgstr ""
+"Veuillez effectuer le paiement manuellement en utilisant la référence de "
+"paiement indiquée ci-dessus. Dès réception du paiement, notre équipe "
+"confirmera votre rendez-vous par courriel."
 
 #: .\templates\njari\emails\appointment_client.html:17
-msgid "Pay securely"
-msgstr "Payer de façon sécurisée"
+#: .\templates\njari\emails\appointment_client.txt:15
+msgid "Manual payment note"
+msgstr "Note de paiement manuel"
+
+#: .\templates\njari\emails\appointment_client.html:18
+#: .\templates\njari\emails\appointment_client.txt:15
+msgid ""
+"Use the invoice/proforma number and payment reference in your transfer or "
+"payment message. You may reply to this email with payment proof."
+msgstr ""
+"Utilisez le numéro de facture/proforma et la référence de paiement dans "
+"votre virement ou message de paiement. Vous pouvez répondre à ce courriel "
+"avec une preuve de paiement."
 
 #: .\templates\njari\emails\appointment_client.html:20
-#: .\templates\njari\emails\appointment_client.txt:14
-msgid ""
-"Once payment is received, our team will confirm your appointment by email."
-msgstr ""
-"Dès réception du paiement, notre équipe confirmera votre rendez-vous par "
-"courriel."
-
-#: .\templates\njari\emails\appointment_client.html:22
-#: .\templates\njari\emails\appointment_client.txt:16
-msgid "Next step"
-msgstr "Prochaine étape"
-
-#: .\templates\njari\emails\appointment_client.html:23
-#: .\templates\njari\emails\appointment_client.txt:16
-msgid ""
-"Keep your payment reference available. It helps us locate your request "
-"quickly if you need support."
-msgstr ""
-"Gardez votre référence de paiement à portée de main. Elle nous aide à "
-"retrouver rapidement votre demande si vous avez besoin d’assistance."
-
-#: .\templates\njari\emails\appointment_client.html:25
 msgid "You may reply directly to this email if you have questions."
 msgstr ""
 "Vous pouvez répondre directement à ce courriel si vous avez des questions."
 
-#: .\templates\njari\emails\appointment_client.txt:12
-#: .\templates\njari\emails\appointment_payment_followup.txt:12
-msgid "Payment link"
-msgstr "Lien de paiement"
-
-#: .\templates\njari\emails\appointment_client.txt:18
+#: .\templates\njari\emails\appointment_client.txt:17
 msgid "You can reply directly to this email if you have questions."
 msgstr ""
 "Vous pouvez répondre directement à ce courriel si vous avez des questions."
@@ -1620,55 +1618,52 @@ msgstr ""
 #: .\templates\njari\emails\appointment_payment_followup.html:5
 #: .\templates\njari\emails\appointment_payment_followup.txt:6
 msgid ""
-"Your consultation request has been saved. Please complete the secure payment "
-"so we can confirm your selected appointment slot."
+"Your consultation request has been saved. Please use the manual payment "
+"instructions below so we can confirm your selected appointment slot."
 msgstr ""
-"Votre demande de consultation a été enregistrée. Veuillez effectuer le "
-"paiement sécurisé afin que nous puissions confirmer le créneau choisi."
+"Votre demande de consultation a été enregistrée. Veuillez utiliser les "
+"instructions de paiement manuel ci-dessous afin que nous puissions confirmer "
+"le créneau choisi."
 
 #: .\templates\njari\emails\appointment_payment_followup.html:6
+#: .\templates\njari\emails\appointment_payment_followup.txt:8
 msgid ""
-"If the payment page was closed or interrupted, use the button below to "
-"continue from the same appointment request."
+"This message serves as your invoice and proforma for the consultation "
+"request."
 msgstr ""
-"Si la page de paiement a été fermée ou interrompue, utilisez le bouton ci-"
-"dessous pour reprendre à partir de la même demande de rendez-vous."
+"Ce message tient lieu de facture et de proforma pour la demande de "
+"consultation."
+
+#: .\templates\njari\emails\appointment_payment_followup.html:15
+#: .\templates\njari\emails\appointment_payment_followup.txt:13
+msgid "Your appointment remains pending until manual payment is verified."
+msgstr ""
+"Votre rendez-vous reste en attente jusqu’à la vérification du paiement "
+"manuel."
 
 #: .\templates\njari\emails\appointment_payment_followup.html:17
-msgid "Complete secure payment"
-msgstr "Effectuer le paiement sécurisé"
-
-#: .\templates\njari\emails\appointment_payment_followup.html:20
-#: .\templates\njari\emails\appointment_payment_followup.txt:15
-msgid "Your appointment remains pending until payment is verified."
-msgstr ""
-"Votre rendez-vous reste en attente jusqu’à la vérification du paiement."
-
-#: .\templates\njari\emails\appointment_payment_followup.html:22
-#: .\templates\njari\emails\appointment_payment_followup.txt:16
+#: .\templates\njari\emails\appointment_payment_followup.txt:14
 msgid ""
-"For assistance, reply to this email or contact us by phone at +1 514 210 "
-"3279 | +1 418 520 6776."
+"Use the invoice/proforma number and payment reference in your transfer or "
+"payment message. For assistance, reply to this email or contact us by phone "
+"at +1 514 210 3279 | +1 418 520 6776."
 msgstr ""
-"Pour obtenir de l’assistance, répondez à ce courriel ou contactez-nous par "
-"téléphone au +1 514 210 3279 | +1 418 520 6776."
+"Utilisez le numéro de facture/proforma et la référence de paiement dans "
+"votre virement ou message de paiement. Pour obtenir de l’assistance, "
+"répondez à ce courriel ou contactez-nous par téléphone au +1 514 210 3279 | "
+"+1 418 520 6776."
 
-#: .\templates\njari\emails\appointment_payment_followup.html:24
-#: .\templates\njari\emails\appointment_payment_followup.txt:17
-msgid "If you already completed payment, no extra action is needed."
+#: .\templates\njari\emails\appointment_payment_followup.html:19
+#: .\templates\njari\emails\appointment_payment_followup.txt:15
+#, fuzzy
+#| msgid "If you already completed payment, no extra action is needed."
+msgid ""
+"If you already completed manual payment, please reply with proof of payment "
+"for review."
 msgstr ""
 "Si vous avez déjà effectué le paiement, aucune autre action n’est requise."
 
-#: .\templates\njari\emails\appointment_payment_followup.txt:8
-msgid ""
-"If the payment page was closed or interrupted, use the payment link below to "
-"continue from the same appointment request."
-msgstr ""
-"Si la page de paiement a été fermée ou interrompue, utilisez le lien de "
-"paiement ci-dessous pour reprendre à partir de la même demande de rendez-"
-"vous."
-
-#: .\templates\njari\emails\base.html:34
+#: .\templates\njari\emails\base.html:37
 msgid ""
 "This message was sent about your Njari Immigration request. You can reply "
 "directly to this email."
@@ -1738,13 +1733,15 @@ msgstr ""
 "informations à votre demande."
 
 #: .\templates\njari\emails\email_test.html:4
+#: .\templates\njari\emails\email_test.txt:4
 msgid "Hello,"
 msgstr "Bonjour,"
 
 #: .\templates\njari\emails\email_test.html:5
 #: .\templates\njari\emails\email_test.txt:6
 msgid "This is a test message from the Njari Immigration website email system."
-msgstr "Ceci est un message de test du système courriel du site Njari Immigration."
+msgstr ""
+"Ceci est un message de test du système courriel du site Njari Immigration."
 
 #: .\templates\njari\emails\email_test.html:8
 #: .\templates\njari\emails\email_test.txt:8
@@ -1934,7 +1931,9 @@ msgstr "Prêt à commencer votre parcours ?"
 #: .\templates\njari\home.html:210
 msgid ""
 "Let our experts guide you through every step of your immigration process"
-msgstr "Laissez nos experts vous guider à chaque étape de votre processus d’immigration"
+msgstr ""
+"Laissez nos experts vous guider à chaque étape de votre processus "
+"d’immigration"
 
 #: .\templates\njari\home.html:212
 msgid "Book Your Consultation Today"
@@ -2155,704 +2154,3 @@ msgid ""
 msgstr ""
 "Laissez nos experts evaluer votre admissibilite et creer un plan de parcours "
 "personnalise"
-
-#~ msgid "All Status"
-#~ msgstr "Tous les statuts"
-
-#~ msgid "All Types"
-#~ msgstr "Tous les types"
-
-#~ msgid "Work Immigration"
-#~ msgstr "Immigration de travail"
-
-#~ msgid "Study in Canada"
-#~ msgstr "Etudier au Canada"
-
-#~ msgid "Join Your Family"
-#~ msgstr "Rejoindre votre famille"
-
-#~ msgid "Business Immigration"
-#~ msgstr "Immigration d affaires"
-
-#~ msgid "Skilled Immigration"
-#~ msgstr "Immigration qualifiee"
-
-#~ msgid "Approximate processing time in months"
-#~ msgstr "Delai de traitement approximatif en mois"
-
-#~ msgid "Bootstrap icon name"
-#~ msgstr "Nom de l icone Bootstrap"
-
-#~ msgid "Immigration Paths"
-#~ msgstr "Parcours d immigration"
-
-#~ msgid "Passport"
-#~ msgstr "Passeport"
-
-#~ msgid "Visa Documents"
-#~ msgstr "Documents de visa"
-
-#~ msgid "Diploma/Degree"
-#~ msgstr "Diplome"
-
-#~ msgid "Job Offer Letter"
-#~ msgstr "Lettre d offre d emploi"
-
-#~ msgid "Police Certificate"
-#~ msgstr "Certificat de police"
-
-#~ msgid "Medical Exam"
-#~ msgstr "Examen medical"
-
-#~ msgid "Financial Documents"
-#~ msgstr "Documents financiers"
-
-#~ msgid "Other"
-#~ msgstr "Autre"
-
-#~ msgid "Frontend activities"
-#~ msgstr "Activites du site public"
-
-#~ msgid "Payment received. Your appointment is now confirmed."
-#~ msgstr "Paiement recu. Votre rendez-vous est maintenant confirme."
-
-#~ msgid "Thank you for your inquiry! A confirmation email has been sent."
-#~ msgstr "Merci pour votre demande ! Un e-mail de confirmation a ete envoye."
-
-#, python-format
-#~ msgid "Appointment status updated to %(status)s."
-#~ msgstr "Le statut du rendez-vous a ete mis a jour en %(status)s."
-
-#~ msgid "Response saved and inquiry marked as responded."
-#~ msgstr "Reponse enregistree et demande marquee comme repondue."
-
-#~ msgid "Please verify payment before confirming the appointment."
-#~ msgstr "Le paiement est requis pour confirmer votre rendez-vous."
-
-#~ msgid "Continue to Secure Payment"
-#~ msgstr "Continuer vers le paiement securise"
-
-#~ msgid "Thank you for your inquiry!"
-#~ msgstr "Merci d avoir reserve avec nous !"
-
-#~ msgid "Request Appointment and Payment Reference"
-#~ msgstr "Demander le rendez-vous et la référence de paiement"
-
-#~ msgid "Use your unique reference when completing payment."
-#~ msgstr "Utilisez votre référence unique lors du paiement."
-
-#~ msgid "Pay securely with Flutterwave"
-#~ msgstr "Payer securise avec Flutterwave"
-
-#~ msgid "Leadership Team"
-#~ msgstr "Equipe de direction"
-
-#~ msgid "The team that assists you throughout your immigration journey."
-#~ msgstr ""
-#~ "Nous vous accompagnons à chaque étape de votre parcours d'immigration."
-
-#~ msgid "Agent in charge of development and operations follow-up in Burundi"
-#~ msgstr "Agent charge du developpement et du suivi des operations au Burundi"
-
-#~ msgid "Advisor and agent in charge of Canada operations"
-#~ msgstr "Conseiller et agent charge des operations au Canada"
-
-#, python-format
-#~ msgid ""
-#~ "A new appointment was requested:\n"
-#~ "\n"
-#~ "Name: %(name)s\n"
-#~ "Email: %(email)s\n"
-#~ "Phone: %(phone)s\n"
-#~ "Type: %(consultation_type)s\n"
-#~ "Date: %(appointment_date)s\n"
-#~ "\n"
-#~ "Payment reference: %(payment_reference)s\n"
-#~ "Status: Pending payment\n"
-#~ "\n"
-#~ "Please verify payment before confirming this appointment."
-#~ msgstr ""
-#~ "Une nouvelle demande de rendez-vous a été reçue :\n"
-#~ "\n"
-#~ "Nom : %(name)s\n"
-#~ "Courriel : %(email)s\n"
-#~ "Téléphone : %(phone)s\n"
-#~ "Type : %(consultation_type)s\n"
-#~ "Date : %(appointment_date)s\n"
-#~ "\n"
-#~ "Référence de paiement : %(payment_reference)s\n"
-#~ "Statut : paiement en attente\n"
-#~ "\n"
-#~ "Veuillez vérifier le paiement avant de confirmer ce rendez-vous."
-
-#, python-format
-#~ msgid ""
-#~ "Hello %(name)s,\n"
-#~ "\n"
-#~ "Thank you for requesting a consultation with Njari Immigration. Your "
-#~ "selected slot is being held while payment is pending.\n"
-#~ "\n"
-#~ "Appointment: %(appointment_date)s\n"
-#~ "Payment reference: %(payment_reference)s\n"
-#~ "Consultation fee: %(amount)s %(currency)s\n"
-#~ "\n"
-#~ "Please include the payment reference with your payment. Once payment is "
-#~ "received, our team will confirm your appointment by email.\n"
-#~ "\n"
-#~ "If you have questions reply to this email.\n"
-#~ "\n"
-#~ "Best regards,\n"
-#~ "Njari Immigration"
-#~ msgstr ""
-#~ "Bonjour %(name)s,\n"
-#~ "\n"
-#~ "Merci d’avoir demandé une consultation avec Njari Immigration. Le créneau "
-#~ "sélectionné est réservé temporairement pendant que le paiement est en "
-#~ "attente.\n"
-#~ "\n"
-#~ "Rendez-vous : %(appointment_date)s\n"
-#~ "Référence de paiement : %(payment_reference)s\n"
-#~ "Frais de consultation : %(amount)s %(currency)s\n"
-#~ "\n"
-#~ "Veuillez indiquer la référence de paiement lors du règlement. Dès "
-#~ "réception du paiement, notre équipe confirmera votre rendez-vous par "
-#~ "courriel.\n"
-#~ "\n"
-#~ "Si vous avez des questions, répondez à ce courriel.\n"
-#~ "\n"
-#~ "Cordialement,\n"
-#~ "Njari Immigration"
-
-#, python-format
-#~ msgid ""
-#~ "Name: %(name)s\n"
-#~ "Email: %(email)s\n"
-#~ "Phone: %(phone)s\n"
-#~ "Type: %(inquiry_type)s\n"
-#~ "\n"
-#~ "Message:\n"
-#~ "%(message)s"
-#~ msgstr ""
-#~ "Nom : %(name)s\n"
-#~ "E-mail : %(email)s\n"
-#~ "Telephone : %(phone)s\n"
-#~ "Type : %(inquiry_type)s\n"
-#~ "\n"
-#~ "Message :\n"
-#~ "%(message)s"
-
-#~ msgid "X (Twitter)"
-#~ msgstr "Twitter"
-
-#~ msgid "LinkedIn"
-#~ msgstr "LinkedIn"
-
-#~ msgid "Instagram"
-#~ msgstr "Instagram"
-
-#~ msgid "Prepare your immigration documents"
-#~ msgstr "Preparez vos documents"
-
-#~ msgid "Read Client Stories"
-#~ msgstr "Lire des témoignages clients"
-
-#~ msgid "See how other clients navigated their immigration journey."
-#~ msgstr ""
-#~ "Découvrez comment d'autres clients ont avancé dans leur parcours "
-#~ "d'immigration."
-
-#~ msgid "View Stories"
-#~ msgstr "Voir les témoignages"
-
-#~ msgid "Plan your consultation appointment"
-#~ msgstr "Planifiez votre rendez-vous de consultation"
-
-#~ msgid "Reserve a slot and discuss your case in detail."
-#~ msgstr "Reservez un creneau et discutez de votre dossier en detail."
-
-#~ msgid "Book Now"
-#~ msgstr "Reserver maintenant"
-
-#~ msgid "Learn about our immigration advisors"
-#~ msgstr "Prêt à commencer votre parcours d'immigration ?"
-
-#~ msgid "Meet Advisors"
-#~ msgstr "Rencontrer les conseillers"
-
-#~ msgid "See the professionals who will support your process."
-#~ msgstr ""
-#~ "Obtenez un accompagnement professionnel tout au long de votre parcours"
-
-#~ msgid "View Team"
-#~ msgstr "Équipe"
-
-#~ msgid "Ask a Quick Question"
-#~ msgstr "Poser une question"
-
-#~ msgid ""
-#~ "Sponsorship and family reunification, study permits, visitor visas, "
-#~ "asylum claims, permanent residence, and Canadian citizenship applications."
-#~ msgstr ""
-#~ "Parrainage et reunification familiale, permis d'etudes, visas de "
-#~ "visiteur, demandes d'asile, residence permanente et demandes de "
-#~ "citoyennete canadienne."
-
-#~ msgid "Get What You Need Fast"
-#~ msgstr "Accédez rapidement à ce dont vous avez besoin"
-
-#~ msgid "Jump directly to the next step in under one minute."
-#~ msgstr "Passez directement à l'étape suivante en moins d'une minute."
-
-#~ msgid "Book immigration consultation"
-#~ msgstr "Réserver Votre Consultation"
-
-#~ msgid "Pick a date and secure a paid consultation with an expert."
-#~ msgstr ""
-#~ "Choisissez une date et réservez une consultation payante avec un expert."
-
-#~ msgid "Explore immigration services and options"
-#~ msgstr "Explorer les services et options d'immigration"
-
-#~ msgid "Review the support options that match your immigration goal."
-#~ msgstr ""
-#~ "Consultez les options d'accompagnement adaptées à votre objectif "
-#~ "d'immigration."
-
-#~ msgid "Contact immigration support team"
-#~ msgstr "Contacter l'equipe d'accompagnement en immigration"
-
-#~ msgid "Send your inquiry and get a response from our team."
-#~ msgstr "Envoyez votre demande et recevez une réponse de notre équipe."
-
-#~ msgid "Contact Team"
-#~ msgstr "Contact"
-
-#~ msgid "Frequently Asked Questions"
-#~ msgstr "Questions frequentes"
-
-#~ msgid "No FAQs available yet."
-#~ msgstr "Aucune FAQ disponible pour le moment."
-
-#~ msgid "Still Need Help? Contact Us"
-#~ msgstr "Encore besoin d'aide ? Contactez-nous"
-
-#~ msgid "Our Process"
-#~ msgstr "Notre methode d accompagnement"
-
-#~ msgid "Initial Consultation"
-#~ msgstr "Consultation initiale"
-
-#~ msgid ""
-#~ "We start with a thorough assessment of your immigration goals, "
-#~ "background, and eligibility. This helps us understand your unique "
-#~ "situation and recommend the best pathway forward."
-#~ msgstr ""
-#~ "Nous commencons par une evaluation approfondie de vos objectifs "
-#~ "d'immigration, de votre parcours et de votre admissibilite. Cela nous "
-#~ "aide a comprendre votre situation unique et a recommander la meilleure "
-#~ "voie."
-
-#~ msgid "Profile Development"
-#~ msgstr "Construction de votre profil"
-
-#~ msgid ""
-#~ "We work with you to develop a comprehensive immigration profile. This "
-#~ "includes reviewing your qualifications, education, work experience, and "
-#~ "other relevant information."
-#~ msgstr ""
-#~ "Nous travaillons avec vous pour developper un profil d'immigration "
-#~ "complet. Cela inclut l'examen de vos qualifications, de votre formation, "
-#~ "de votre experience professionnelle et d'autres informations pertinentes."
-
-#~ msgid ""
-#~ "We carefully review and proofread all your documents, ensuring they meet "
-#~ "Canadian standards and immigration requirements. We provide guidance on "
-#~ "any missing or required documents."
-#~ msgstr ""
-#~ "Nous examinons et relisons soigneusement tous vos documents afin de nous "
-#~ "assurer qu'ils respectent les normes canadiennes et les exigences "
-#~ "d'immigration. Nous vous conseillons sur les documents manquants ou "
-#~ "requis."
-
-#~ msgid ""
-#~ "We develop a customized action plan, highlighting critical timelines and "
-#~ "strategic steps for your specific pathway. You'll know exactly what to "
-#~ "expect and when."
-#~ msgstr ""
-#~ "Nous elaborons un plan d'action personnalise, avec les delais importants "
-#~ "et les etapes strategiques propres a votre parcours. Vous saurez "
-#~ "exactement a quoi vous attendre et quand."
-
-#~ msgid ""
-#~ "Once approved, we provide post-arrival support including orientation, "
-#~ "housing assistance, and guidance on adapting to life in Canada."
-#~ msgstr ""
-#~ "Une fois votre demande approuvee, nous offrons un soutien apres "
-#~ "l'arrivee, notamment l'orientation, l'aide au logement et des conseils "
-#~ "pour vous adapter a la vie au Canada."
-
-#~ msgid "Immigration consulting specialists"
-#~ msgstr "Specialistes du conseil en immigration"
-
-#~ msgid "Immigration process and planning support"
-#~ msgstr "Soutien au processus et a la planification d'immigration"
-
-#~ msgid "Client communication and support channels"
-#~ msgstr "Communication client et canaux de soutien"
-
-#~ msgid "Confidentiality"
-#~ msgstr "Confidentialité"
-
-#~ msgid ""
-#~ "Your personal information is kept secure and confidential at all times."
-#~ msgstr ""
-#~ "Vos informations personnelles restent protégées et traitées en toute "
-#~ "confidentialité en tout temps."
-
-#~ msgid "Quick Turnaround"
-#~ msgstr "Traitement rapide"
-
-#~ msgid ""
-#~ "We work efficiently to get your application processed as quickly as "
-#~ "possible."
-#~ msgstr ""
-#~ "Nous travaillons efficacement pour faire traiter votre demande le plus "
-#~ "rapidement possible."
-
-#~ msgid "Clear Communication"
-#~ msgstr "Communication claire"
-
-#~ msgid "We keep you informed every step of the way with regular updates."
-#~ msgstr ""
-#~ "Nous vous tenons informé à chaque étape avec des mises à jour régulières."
-
-#~ msgid "Making Your Canadian Immigration Process Easier and Efficient"
-#~ msgstr ""
-#~ "Rendre votre processus d'immigration canadienne plus simple et plus "
-#~ "efficace"
-
-#~ msgid ""
-#~ "At NJARI IMMIGRATION INC., we simplify your immigration process with "
-#~ "expert guidance, strategy, and personalized support."
-#~ msgstr ""
-#~ "Chez NJARI IMMIGRATION INC., nous simplifions votre processus "
-#~ "d'immigration grace a des conseils d'experts, une strategie claire et un "
-#~ "accompagnement personnalise."
-
-#~ msgid "Company"
-#~ msgstr "Entreprise"
-
-#~ msgid ""
-#~ "Immigration and citizenship consulting, case preparation, profile "
-#~ "building, documentary correctness checks, and consultation."
-#~ msgstr ""
-#~ "Conseil en immigration et citoyennete, preparation de dossiers, "
-#~ "construction de profil, verification documentaire et consultation."
-
-#~ msgid ""
-#~ "Schedule a paid 1-on-1 consultation with our immigration experts - "
-#~ "payment required to confirm"
-#~ msgstr ""
-#~ "Programmez une consultation 1 à 1 payante avec nos experts en immigration "
-#~ "— le paiement est requis pour confirmer"
-
-#~ msgid "Preferred Date & Time"
-#~ msgstr "Date et Heure Préférées"
-
-#~ msgid ""
-#~ "Please select a date at least 1 hour in the future, between 9 AM and 5 PM"
-#~ msgstr ""
-#~ "Veuillez sélectionner une date au moins 1 heure dans le futur, entre 9 h "
-#~ "et 17 h"
-
-#~ msgid "Confirm Appointment"
-#~ msgstr "Confirmer la Consultation"
-
-#~ msgid "Overview of your options and initial assessment"
-#~ msgstr "Vue d ensemble de vos options et evaluation initiale"
-
-#~ msgid "Individual assessment of your immigration profile"
-#~ msgstr "Evaluation individuelle de votre profil d immigration"
-
-#~ msgid "Review and guidance on required documents"
-#~ msgstr "Revue et conseils sur les documents requis"
-
-#~ msgid "Post-arrival orientation and settlement support"
-#~ msgstr "Orientation apres arrivee et soutien a l installation"
-
-#~ msgid "Complete your appointment details"
-#~ msgstr "Détails de la Consultation"
-
-#~ msgid "Receive confirmation via email"
-#~ msgstr "Recevez la confirmation par e-mail"
-
-#~ msgid "Meet with our expert consultant"
-#~ msgstr "Rencontrez notre consultant expert"
-
-#~ msgid "Receive personalized guidance"
-#~ msgstr "Recevez des conseils personnalises"
-
-#~ msgid "Your appointment has been submitted!"
-#~ msgstr "Votre rendez-vous a ete soumis !"
-
-#~ msgid "Confirmation Number"
-#~ msgstr "Numero de confirmation"
-
-#~ msgid "Gather any relevant documents related to your immigration goals."
-#~ msgstr ""
-#~ "Rassemblez tous les documents pertinents lies a vos objectifs d "
-#~ "immigration."
-
-#~ msgid "On the Day"
-#~ msgstr "Le jour J"
-
-#~ msgid "Personalized Guidance"
-#~ msgstr "Conseils personnalises"
-
-#~ msgid ""
-#~ "Receive tailored recommendations and next steps for your immigration "
-#~ "journey."
-#~ msgstr "Assistance complète à chaque étape de votre parcours d'immigration"
-
-#~ msgid "Required Documents"
-#~ msgstr "Documents requis"
-
-#~ msgid "Check what documents you'll need for your specific pathway."
-#~ msgstr "Verifiez les documents necessaires pour votre parcours specifique."
-
-#~ msgid "View Documents"
-#~ msgstr "Voir les documents"
-
-#~ msgid "Common Questions"
-#~ msgstr "Questions frequentes"
-
-#~ msgid "Browse our FAQs for answers to common immigration questions."
-#~ msgstr ""
-#~ "Consultez nos FAQ pour les questions d immigration les plus courantes."
-
-#~ msgid "Resources"
-#~ msgstr "Ressources"
-
-#~ msgid "Live Chat"
-#~ msgstr "Chat en direct"
-
-#~ msgid "Chat support coming soon"
-#~ msgstr "Support chat bientot disponible"
-
-#~ msgid "Find Us"
-#~ msgstr "Nous trouver"
-
-#~ msgid "Map integration coming soon"
-#~ msgstr "Integration de carte bientot disponible"
-
-#~ msgid "Connect With Us"
-#~ msgstr "Connectez-vous avec nous"
-
-#~ msgid "FAQs - Njari Immigration"
-#~ msgstr "FAQ - Njari Immigration"
-
-#~ msgid "Find answers to common questions about immigration to Canada"
-#~ msgstr ""
-#~ "Trouvez des reponses aux questions courantes sur l immigration au Canada"
-
-#~ msgid "Categories"
-#~ msgstr "Categories"
-
-#~ msgid "Immigration Pathways"
-#~ msgstr "Parcours d immigration"
-
-#~ msgid "Showing FAQs for:"
-#~ msgstr "FAQ affichees pour :"
-
-#~ msgid "No FAQs found in this category."
-#~ msgstr "Aucune FAQ trouvee dans cette categorie."
-
-#~ msgid "Couldn't Find Your Answer?"
-#~ msgstr "Vous n avez pas trouve votre reponse ?"
-
-#~ msgid "Related Resources"
-#~ msgstr "Ressources associees"
-
-#~ msgid ""
-#~ "Learn about the comprehensive services we offer for your immigration "
-#~ "journey."
-#~ msgstr "Assistance complète à chaque étape de votre parcours d'immigration"
-
-#~ msgid "Explore"
-#~ msgstr "Explorer"
-
-#~ msgid "View"
-#~ msgstr "Voir"
-
-#~ msgid "Get Updated on Immigration News"
-#~ msgstr "Restez informe des actualites sur l immigration"
-
-#~ msgid ""
-#~ "Subscribe to our newsletter for the latest immigration updates and tips"
-#~ msgstr ""
-#~ "Abonnez-vous a notre newsletter pour recevoir les dernieres actualites et "
-#~ "conseils d immigration"
-
-#~ msgid "Enter your email"
-#~ msgstr "Entrez votre e-mail"
-
-#~ msgid "Subscribe"
-#~ msgstr "S abonner"
-
-#~ msgid "Your Journey to Canada Starts Here"
-#~ msgstr "Votre Voyage au Canada Commence Ici"
-
-#~ msgid ""
-#~ "Professional Immigration Consultancy for Work, Study, and Family "
-#~ "Immigration"
-#~ msgstr ""
-#~ "Conseil en Immigration Professionnelle pour l'Immigration pour le "
-#~ "Travail, les Études et la Famille"
-
-#~ msgid "Comprehensive assistance at every step of your immigration journey"
-#~ msgstr "Assistance complète à chaque étape de votre parcours d'immigration"
-
-#~ msgid ""
-#~ "Schedule a paid consultation with our immigration experts - payment "
-#~ "required to confirm"
-#~ msgstr ""
-#~ "Programmez une consultation 1 à 1 payante avec nos experts en immigration "
-#~ "— le paiement est requis pour confirmer"
-
-#~ msgid "Email@example.com"
-#~ msgstr "Email@exemple.com"
-
-#~ msgid "+1 (XXX) XXX-XXXX"
-#~ msgstr "+1 (XXX) XXX-XXXX"
-
-#~ msgid "Select Type"
-#~ msgstr "Selectionner un type"
-
-#~ msgid "Complete Booking"
-#~ msgstr "Finaliser la reservation"
-
-#~ msgid "Years of expertise in Canadian immigration"
-#~ msgstr "Des annees d expertise en immigration canadienne"
-
-#~ msgid "Secure & Confidential"
-#~ msgstr "Securise et confidentiel"
-
-#~ msgid "Your information is protected"
-#~ msgstr "Vos informations sont protegees"
-
-#~ msgid "Fast Processing"
-#~ msgstr "Traitement rapide"
-
-#~ msgid "Efficient and timely support"
-#~ msgstr "Support efficace et rapide"
-
-#~ msgid "Dedicated Support"
-#~ msgstr "Support dedie"
-
-#~ msgid "Available to assist you 24/7"
-#~ msgstr "Disponible pour vous aider 24h/24 7j/7"
-
-#~ msgid ""
-#~ "Check the documents you'll need for your specific immigration pathway"
-#~ msgstr ""
-#~ "Verifiez les documents necessaires pour votre parcours d immigration "
-#~ "specifique"
-
-#~ msgid "Filter by Pathway"
-#~ msgstr "Filtrer par parcours"
-
-#~ msgid "All Documents"
-#~ msgstr "Tous les documents"
-
-#~ msgid "Documents for:"
-#~ msgstr "Documents pour :"
-
-#~ msgid "Required Documents (Mandatory)"
-#~ msgstr "Documents requis (obligatoires)"
-
-#~ msgid "Optional Documents"
-#~ msgstr "Documents optionnels"
-
-#~ msgid "No specific documents found for this selection."
-#~ msgstr "Aucun document specifique trouve pour cette selection."
-
-#~ msgid "Document Preparation Checklist"
-#~ msgstr "Liste de preparation des documents"
-
-#~ msgid "Reviewed all required documents"
-#~ msgstr "Passe en revue tous les documents requis"
-
-#~ msgid "for your immigration pathway"
-#~ msgstr "pour votre parcours d immigration"
-
-#~ msgid "Obtained all mandatory documents"
-#~ msgstr "Obtenu tous les documents obligatoires"
-
-#~ msgid "and arranged optional ones"
-#~ msgstr "et prepare les documents optionnels"
-
-#~ msgid "Verified document authenticity"
-#~ msgstr "Verifie l authenticite des documents"
-
-#~ msgid "and obtained certified copies where needed"
-#~ msgstr "et obtenu des copies certifiees si necessaire"
-
-#~ msgid "Translated documents"
-#~ msgstr "Documents traduits"
-
-#~ msgid "(if not in English or French) with certified translations"
-#~ msgstr "(si non en anglais ou francais) avec traductions certifiees"
-
-#~ msgid "Organized documents"
-#~ msgstr "Documents organises"
-
-#~ msgid "in the order specified by immigration requirements"
-#~ msgstr "dans l ordre exige par l immigration"
-
-#~ msgid "Made digital copies"
-#~ msgstr "Copies numeriques effectuees"
-
-#~ msgid "for backup and submission purposes"
-#~ msgstr "pour sauvegarde et soumission"
-
-#~ msgid "Had documents reviewed"
-#~ msgstr "Documents verifies"
-
-#~ msgid "by our immigration consultants for completeness"
-#~ msgstr "par nos consultants en immigration pour verifier la completude"
-
-#~ msgid "Ready to submit application"
-#~ msgstr "Pret a soumettre la demande"
-
-#~ msgid "Document Submission Tips"
-#~ msgstr "Conseils de soumission des documents"
-
-#~ msgid "File Format"
-#~ msgstr "Format de fichier"
-
-#~ msgid "Translation"
-#~ msgstr "Traduction"
-
-#~ msgid "Certification"
-#~ msgstr "Certification"
-
-#~ msgid "Validity"
-#~ msgstr "Validite"
-
-#~ msgid "Organization"
-#~ msgstr "Organisation"
-
-#~ msgid "Need Help with Your Documents?"
-#~ msgstr "Besoin d aide pour vos documents ?"
-
-#~ msgid "Book a Document Review"
-#~ msgstr "Reserver une revision de documents"
-
-#~ msgid "Your City, Canada"
-#~ msgstr "Votre ville, Canada"
-
-#~ msgid "Quick Help"
-#~ msgstr "Aide rapide"
-
-#~ msgid "Check out our FAQs for quick answers to common questions."
-#~ msgstr "Consultez nos FAQ pour des reponses rapides."
